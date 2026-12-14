@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -25,60 +25,120 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 1
   22              		.align	2
   25              	adc_buf:
   26 0000 00000000 		.space	4
-  27              		.global	humidity_filtered
-  28              		.section	.bss.humidity_filtered,"aw",%nobits
+  27              		.global	humidity_unfiltered
+  28              		.section	.bss.humidity_unfiltered,"aw",%nobits
   29              		.align	1
-  32              	humidity_filtered:
+  32              	humidity_unfiltered:
   33 0000 0000     		.space	2
-  34              		.global	potentiometer_filtered
-  35              		.section	.bss.potentiometer_filtered,"aw",%nobits
+  34              		.global	humidity_filtered
+  35              		.section	.bss.humidity_filtered,"aw",%nobits
   36              		.align	1
-  39              	potentiometer_filtered:
+  39              	humidity_filtered:
   40 0000 0000     		.space	2
-  41              		.global	Mode
-  42              		.section	.data.Mode,"aw"
-  45              	Mode:
-  46 0000 01       		.byte	1
-  47              		.global	Status
-  48              		.section	.data.Status,"aw"
-  51              	Status:
-  52 0000 01       		.byte	1
-  53              		.global	Manual
-  54              		.section	.data.Manual,"aw"
-  57              	Manual:
-  58 0000 01       		.byte	1
-  59              		.global	Set_Status
-  60              		.section	.data.Set_Status,"aw"
-  63              	Set_Status:
-  64 0000 01       		.byte	1
-  65              		.global	Parameter
-  66              		.section	.bss.Parameter,"aw",%nobits
-  69              	Parameter:
-  70 0000 00       		.space	1
-  71              		.text
-  72              	.Letext0:
-  73              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 2
+  41              		.global	potentiometer_unfiltered
+  42              		.section	.bss.potentiometer_unfiltered,"aw",%nobits
+  43              		.align	1
+  46              	potentiometer_unfiltered:
+  47 0000 0000     		.space	2
+  48              		.global	potentiometer_filtered
+  49              		.section	.bss.potentiometer_filtered,"aw",%nobits
+  50              		.align	1
+  53              	potentiometer_filtered:
+  54 0000 0000     		.space	2
+  55              		.global	true_humidity
+  56              		.section	.bss.true_humidity,"aw",%nobits
+  59              	true_humidity:
+  60 0000 00       		.space	1
+  61              		.global	BtnManualPressed
+  62              		.section	.bss.BtnManualPressed,"aw",%nobits
+  65              	BtnManualPressed:
+  66 0000 00       		.space	1
+  67              		.global	humidity_threshold
+  68              		.section	.data.humidity_threshold,"aw"
+  69              		.align	2
+  72              	humidity_threshold:
+  73 0000 00004842 		.word	1112014848
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s 			page 2
 
 
-  74              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
-  75              		.file 4 "Core/Inc/variables.h"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 3
+  74              		.global	duration_water
+  75              		.section	.data.duration_water,"aw"
+  76              		.align	2
+  79              	duration_water:
+  80 0000 00004843 		.word	1128792064
+  81              		.global	duration_pause
+  82              		.section	.data.duration_pause,"aw"
+  83              		.align	2
+  86              	duration_pause:
+  87 0000 00004843 		.word	1128792064
+  88              		.global	time
+  89              		.section	.bss.time,"aw",%nobits
+  90              		.align	1
+  93              	time:
+  94 0000 0000     		.space	2
+  95              		.global	Led_state
+  96              		.section	.bss.Led_state,"aw",%nobits
+  99              	Led_state:
+ 100 0000 00       		.space	1
+ 101              		.global	Mode
+ 102              		.section	.data.Mode,"aw"
+ 105              	Mode:
+ 106 0000 01       		.byte	1
+ 107              		.global	Status
+ 108              		.section	.data.Status,"aw"
+ 111              	Status:
+ 112 0000 01       		.byte	1
+ 113              		.global	Manual
+ 114              		.section	.data.Manual,"aw"
+ 117              	Manual:
+ 118 0000 01       		.byte	1
+ 119              		.global	Set_Status
+ 120              		.section	.data.Set_Status,"aw"
+ 123              	Set_Status:
+ 124 0000 01       		.byte	1
+ 125              		.global	Parameter
+ 126              		.section	.bss.Parameter,"aw",%nobits
+ 129              	Parameter:
+ 130 0000 00       		.space	1
+ 131              		.text
+ 132              	.Letext0:
+ 133              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ 134              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 135              		.file 4 "Core/Inc/variables.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s 			page 3
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 variables.c
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:25     .bss.adc_buf:00000000 adc_buf
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:22     .bss.adc_buf:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:32     .bss.humidity_filtered:00000000 humidity_filtered
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:29     .bss.humidity_filtered:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:39     .bss.potentiometer_filtered:00000000 potentiometer_filtered
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:36     .bss.potentiometer_filtered:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:45     .data.Mode:00000000 Mode
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:51     .data.Status:00000000 Status
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:57     .data.Manual:00000000 Manual
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:63     .data.Set_Status:00000000 Set_Status
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:69     .bss.Parameter:00000000 Parameter
-C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:70     .bss.Parameter:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:25     .bss.adc_buf:00000000 adc_buf
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:22     .bss.adc_buf:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:32     .bss.humidity_unfiltered:00000000 humidity_unfiltered
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:29     .bss.humidity_unfiltered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:39     .bss.humidity_filtered:00000000 humidity_filtered
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:36     .bss.humidity_filtered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:46     .bss.potentiometer_unfiltered:00000000 potentiometer_unfiltered
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:43     .bss.potentiometer_unfiltered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:53     .bss.potentiometer_filtered:00000000 potentiometer_filtered
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:50     .bss.potentiometer_filtered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:59     .bss.true_humidity:00000000 true_humidity
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:60     .bss.true_humidity:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:65     .bss.BtnManualPressed:00000000 BtnManualPressed
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:66     .bss.BtnManualPressed:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:72     .data.humidity_threshold:00000000 humidity_threshold
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:69     .data.humidity_threshold:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:79     .data.duration_water:00000000 duration_water
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:76     .data.duration_water:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:86     .data.duration_pause:00000000 duration_pause
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:83     .data.duration_pause:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:93     .bss.time:00000000 time
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:90     .bss.time:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:99     .bss.Led_state:00000000 Led_state
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:100    .bss.Led_state:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:105    .data.Mode:00000000 Mode
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:111    .data.Status:00000000 Status
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:117    .data.Manual:00000000 Manual
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:123    .data.Set_Status:00000000 Set_Status
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:129    .bss.Parameter:00000000 Parameter
+C:\Users\Arthur\AppData\Local\Temp\ccgPFK1d.s:130    .bss.Parameter:00000000 $d
 
 NO UNDEFINED SYMBOLS

@@ -128,7 +128,7 @@ void GPIO_Init(void){
     MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER1_Msk, GPIO_MODER_MODER1_0);   // PB1  - Состояние системы
     MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER7_Msk, GPIO_MODER_MODER7_0);   // PB7  - Ручной режим
     MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER13_Msk, GPIO_MODER_MODER13_0); // PB13 - Состояние режима настройки
-    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER14_Msk, GPIO_MODER_MODER14_0); // PA14 - Экономичный режим
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER14_Msk, GPIO_MODER_MODER14_0); // PB14 - Экономичный режим
     MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER15_Msk, GPIO_MODER_MODER15_0); // PB15 - Имитация насоса
     
     // Настраиваем кнопки на вход
@@ -239,6 +239,7 @@ void ITR_Init(void){
     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR13);
     // Настраиваем кнопку PC13 (Manual) на спад
     SET_BIT(EXTI->FTSR, EXTI_FTSR_TR5);
+    SET_BIT(EXTI->FTSR, EXTI_FTSR_TR6);
     SET_BIT(EXTI->FTSR, EXTI_FTSR_TR13);
 
     

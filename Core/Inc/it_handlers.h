@@ -1,7 +1,5 @@
 #include "init.h"
 
-#define POWERON_PERIOD              6000 * 2  // Изначально была в main.c, но данная переменная нужна в it_handkers.c
-
 /**
  * @brief Вспомогательная функция, которая нужна для включения светодиодов после включения системы
  */
@@ -22,6 +20,8 @@ void EXTI15_10_IRQHandler(void);
  */
 void DMA2_Stream0_IRQHandler(void);
 
-// Прерывание таймера, которое просто считывает секунды
+/**
+ * @brief ИСключение при срабатывании таймера
+ */
 void SysTick_Handler(void);
 
