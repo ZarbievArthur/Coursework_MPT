@@ -1,0 +1,55 @@
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"variables.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/variables.c"
+  20              		.global	adc_buf
+  21              		.section	.bss.adc_buf,"aw",%nobits
+  22              		.align	2
+  25              	adc_buf:
+  26 0000 00000000 		.space	4
+  27              		.global	humidity_filtered
+  28              		.section	.bss.humidity_filtered,"aw",%nobits
+  29              		.align	1
+  32              	humidity_filtered:
+  33 0000 0000     		.space	2
+  34              		.global	potentiometer_filtered
+  35              		.section	.bss.potentiometer_filtered,"aw",%nobits
+  36              		.align	1
+  39              	potentiometer_filtered:
+  40 0000 0000     		.space	2
+  41              		.text
+  42              	.Letext0:
+  43              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+  44              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+  45              		.file 4 "Core/Inc/variables.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s 			page 2
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 variables.c
+C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:25     .bss.adc_buf:00000000 adc_buf
+C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:22     .bss.adc_buf:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:32     .bss.humidity_filtered:00000000 humidity_filtered
+C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:29     .bss.humidity_filtered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:39     .bss.potentiometer_filtered:00000000 potentiometer_filtered
+C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:36     .bss.potentiometer_filtered:00000000 $d
+
+NO UNDEFINED SYMBOLS

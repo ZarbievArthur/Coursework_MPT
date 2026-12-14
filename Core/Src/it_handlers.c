@@ -1,39 +1,13 @@
 // Здесь будут описаны все прерывания, которые мы определим
 #include "it_handlers.h"
 
-// Исключение при нажатии кнопка
-extern uint8_t LedState;            // Хранит состояние светодиода во втором режиме. Нужна для построения графиков
 extern uint32_t GlobalTickCount;    // Счетчик, который отвечает за включение и выключение светодиодов
-extern long Flicker_Led1Frequency;       // Частота мигания светодиода - задается в main.c
-extern long Flicker_Led2Frequency;
-extern long Flicker_Led3Frequency;       // Частота мигания светодиода - задается в main.c
-extern long Flicker_Led4Frequency;
-extern long Flicker_Led5Frequency;       // Частота мигания светодиода - задается в main.c
-extern long Flicker_Led6Frequency;
 
-extern uint8_t Btn1_State;          // Состояние первой кнопки
-extern uint8_t Btn2_State;          // Состояние второй кнопки
-extern uint8_t Btn3_State;          // Состояние третьей кнопки
 
-extern uint8_t Led1_State;
-extern uint8_t Led2_State;
-extern uint8_t Led3_State;
-extern uint8_t Led4_State;
-extern uint8_t Led5_State;
-extern uint8_t Led6_State;
+void EXTI9_5_IRQHandler(void){
 
-uint32_t Flicker_Led1Count;              // Счетчик для включения и выключения 1-ого светодиода
-uint32_t Flicker_Led2Count;              // Счетчик для включения и выключения 2-ого светодиода
-uint32_t Flicker_Led3Count;              // Счетчик для включения и выключения 3-ого светодиода
-uint32_t Flicker_Led4Count;              // Счетчик для включения и выключения 4-ого светодиода
-uint32_t Flicker_Led5Count;              // Счетчик для включения и выключения 5-ого светодиода
-uint32_t Flicker_Led6Count;              // Счетчик для включения и выключения 6-ого светодиода
+}
 
-/**
- * @brief Исключение при нажатии кнопки на PC13
- */
-#define DELAY_BUTTON_FILTER 500
-uint16_t ExternInterruptTickCount;
 void EXTI15_10_IRQHandler(void)
 {
     if (EXTI->PR & EXTI_PR_PR15) {
@@ -55,10 +29,57 @@ void EXTI15_10_IRQHandler(void)
     if (EXTI->PR & EXTI_PR_PR13){
         EXTI->PR = EXTI_PR_PR13;
         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда пройдёт 100 мс с момента обнуления данной переменной
-            Btn2_State++;
-            if (Btn2_State > 2){
-                Btn2_State = 0;
+            if (!Btn1_State){
+               Btn2_State++;
+                if (Btn2_State > 2){
+                    Btn2_State = 0;
+                }
             }
+            else {
+                if (Btn3_State == 0){
+                    Mode_Led1++;{
+                        if (Mode_Led1 > 2){
+                            Mode_Led1 = 0;
+                        }
+                    }
+                }
+                else if (Btn3_State == 1){
+                    Mode_Led2++;{
+                        if (Mode_Led2 > 2){
+                            Mode_Led2 = 0;
+                        }
+                    }
+                }
+                else if (Btn3_State == 2){
+                    Mode_Led3++;{
+                        if (Mode_Led3 > 2){
+                            Mode_Led3 = 0;
+                        }
+                    }
+                }
+                else if (Btn3_State == 3){
+                    Mode_Led4++;{
+                        if (Mode_Led4 > 2){
+                            Mode_Led4 = 0;
+                        }
+                    }
+                }
+                else if (Btn3_State == 4){
+                    Mode_Led5++;{
+                        if (Mode_Led5 > 2){
+                            Mode_Led5 = 0;
+                        }
+                    }
+                }
+                else {
+                    Mode_Led6++;{
+                        if (Mode_Led6 > 2){
+                            Mode_Led6 = 0;
+                        }
+                    }
+                }
+            }
+
             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
         }
     }
@@ -74,6 +95,29 @@ void EXTI15_10_IRQHandler(void)
     }
 }
 
+void DMA2_Stream0_IRQHandler(void){
+    if (READ_BIT(DMA2->LISR, DMA_LISR_TCIF0)){
+        DMA2->LIFCR = DMA_LIFCR_CTCIF0;
+    
+    // Внутренние переменные функции
+    // static нужен для того, чтобы значения этих переменных между
+    // вызовами прерывания сохранялись и не пересоздавались
+    static uint8_t first_run = 1;
+
+    if (first_run){
+        humidity_filtered = adc_buf[0];
+        potentiometer_filtered = adc_buf[1];
+        first_run = 0;
+    } else {
+        // Фильтр для датчика влажности (K = 64 -> сдвиг на 6)
+        humidity_filtered = humidity_filtered - (humidity_filtered >> 6) + (adc_buf[0] >> 6) ;
+        
+        // Фильтр для потенциометра (K = 32 -> сдвиг на 5)
+        potentiometer_filtered = potentiometer_filtered - (potentiometer_filtered >> 5) + (adc_buf[1] >> 5);
+    }
+}
+}
+
 
 /**
  * @brief ИСключение при срабатывании таймера
@@ -81,126 +125,5 @@ void EXTI15_10_IRQHandler(void)
 void SysTick_Handler(void){
     GlobalTickCount++;
     
-    // Реализуем счетчик для каждого светодиода
-    // Каждый счетчик будет производит нужное количество отсчетов для включения или выключения соответствующего светодиода
-    if (Btn1_State & (GlobalTickCount > 0)) Flicker_Led1Count++; // Иначе Flicker_Led1Count никогда не обнулится
-    else {
-        Flicker_Led1Count = 0;
-        Led1_State = 0;
-    }
-    if (Btn1_State & (GlobalTickCount >= (POWERON_PERIOD / 6))) Flicker_Led2Count++;
-    else {
-        Flicker_Led2Count = 0;
-        Led2_State = 0;
-    }
-    if (Btn1_State & (GlobalTickCount >= (2 * POWERON_PERIOD / 6))) Flicker_Led3Count++;
-    else {
-        Flicker_Led3Count = 0;
-        Led3_State = 0;
-    }
-    if (Btn1_State & (GlobalTickCount >= (3 * POWERON_PERIOD / 6))) Flicker_Led4Count++;
-    else {
-        Flicker_Led4Count = 0;
-        Led4_State = 0;
-    }
-    if (Btn1_State & (GlobalTickCount >= (4 * POWERON_PERIOD / 6))) Flicker_Led5Count++;
-    else {
-        Flicker_Led5Count = 0;
-        Led5_State = 0;
-    }
-    if (Btn1_State & (GlobalTickCount >= (5 * POWERON_PERIOD / 6))) Flicker_Led6Count++;
-    else {
-        Flicker_Led6Count = 0;
-        Led6_State = 0;
-    }
-
-    // А теперь настраиваем включение и выключение каждого светодиода
-    // PC6 - 1-ый светодиод
-    if ((Flicker_Led1Count > 0) & (Flicker_Led1Count < Flicker_Led1Frequency)) {
-        SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS6);
-        Led1_State = 1;
-    }
-    else if ((Flicker_Led1Count >= Flicker_Led1Frequency) & ((Flicker_Led1Count < 2 * Flicker_Led1Frequency))) {
-        SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
-        Led1_State = 0;
-    }
-    else {
-        Flicker_Led1Count = 0;
-        Led1_State = 0;
-    }
-    // PC7 - 2-ой светодиод
-    if ((Flicker_Led2Count > 0) & (Flicker_Led2Count < Flicker_Led2Frequency)) {
-        SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS7);
-        Led2_State = 1;
-    }
-    else if ((Flicker_Led2Count >= Flicker_Led2Frequency) & ((Flicker_Led2Count < 2 * Flicker_Led2Frequency))) {
-        SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
-        Led2_State = 0;
-    }
-    else {
-        Flicker_Led2Count = 0;
-        Led2_State = 0;
-    }    
-    // PB5 - 3-ий светодиод
-    if ((Flicker_Led3Count > 0) & (Flicker_Led3Count < Flicker_Led3Frequency)) {
-        SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS5); 
-        Led3_State = 1;
-    }
-    else if ((Flicker_Led3Count >= Flicker_Led3Frequency) & ((Flicker_Led3Count < 2 * Flicker_Led3Frequency))) {
-        SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5); 
-        Led3_State = 0;
-    }
-    else {
-        Flicker_Led3Count = 0;
-        Led3_State = 0;
-    }
-    // PB3
-    if ((Flicker_Led4Count > 0) & (Flicker_Led4Count < Flicker_Led4Frequency)) {
-        SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS3); 
-        Led4_State = 1;
-    }
-    else if ((Flicker_Led4Count >= Flicker_Led4Frequency) & ((Flicker_Led4Count < 2 * Flicker_Led4Frequency))) {
-        SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3); 
-        Led4_State = 0;
-    }
-    else {
-        Flicker_Led4Count = 0;
-        Led4_State = 0;
-    }
-    //PA4
-    if ((Flicker_Led5Count > 0) & (Flicker_Led5Count < Flicker_Led5Frequency)) {
-        SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BS4);
-        Led5_State = 1;
-    }
-    else if ((Flicker_Led5Count >= Flicker_Led5Frequency) & ((Flicker_Led5Count < 2 * Flicker_Led5Frequency))) {
-        SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
-        Led5_State = 0;
-    }
-    else {
-        Flicker_Led5Count = 0;
-        Led5_State = 0;
-    }
-    // PB4
-    if ((Flicker_Led6Count > 0) & (Flicker_Led6Count < Flicker_Led6Frequency)) {
-        SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS4);
-        Led6_State = 1;
-    }
-    else if ((Flicker_Led6Count >= Flicker_Led6Frequency) & ((Flicker_Led6Count < 2 * Flicker_Led6Frequency))) {
-        SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
-        Led6_State = 0;
-    }
-    else {
-        Flicker_Led6Count = 0;
-        Led6_State = 0;
-    }
-    ExternInterruptTickCount++;
-
 }
 
-// Прерывание-задержка
-uint16_t DelayTickCount;
-
-void User_Delay(uint32_t delay){
-    while(DelayTickCount < delay){} //Цикл, благодаря которому происходит задержка программы
-    if(DelayTickCount >= delay) DelayTickCount = 0; //Обнуление переменной
-}

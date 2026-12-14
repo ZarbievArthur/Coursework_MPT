@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 1
   73              	Led3_State:
   74 0000 00       		.space	1
   75              		.global	Led4_State
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 2
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 2
 
 
   76              		.section	.bss.Led4_State,"aw",%nobits
@@ -72,44 +72,71 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 1
   88              		.section	.bss.Led6_State,"aw",%nobits
   91              	Led6_State:
   92 0000 00       		.space	1
-  93              		.global	Flicker_Led1Frequency
-  94              		.section	.data.Flicker_Led1Frequency,"aw"
-  95              		.align	2
-  98              	Flicker_Led1Frequency:
-  99 0000 CA020000 		.word	714
- 100              		.global	Flicker_Led2Frequency
- 101              		.section	.data.Flicker_Led2Frequency,"aw"
- 102              		.align	2
- 105              	Flicker_Led2Frequency:
- 106 0000 CA020000 		.word	714
- 107              		.global	Flicker_Led3Frequency
- 108              		.section	.data.Flicker_Led3Frequency,"aw"
- 109              		.align	2
- 112              	Flicker_Led3Frequency:
- 113 0000 CA020000 		.word	714
- 114              		.global	Flicker_Led4Frequency
- 115              		.section	.data.Flicker_Led4Frequency,"aw"
- 116              		.align	2
- 119              	Flicker_Led4Frequency:
- 120 0000 CA020000 		.word	714
- 121              		.global	Flicker_Led5Frequency
- 122              		.section	.data.Flicker_Led5Frequency,"aw"
- 123              		.align	2
- 126              	Flicker_Led5Frequency:
- 127 0000 CA020000 		.word	714
- 128              		.global	Flicker_Led6Frequency
- 129              		.section	.data.Flicker_Led6Frequency,"aw"
- 130              		.align	2
- 133              	Flicker_Led6Frequency:
- 134 0000 CA020000 		.word	714
- 135              		.section	.text.main,"ax",%progbits
- 136              		.align	1
- 137              		.global	main
- 138              		.syntax unified
- 139              		.thumb
- 140              		.thumb_func
- 142              	main:
- 143              	.LFB130:
+  93              		.global	Mode_Led1
+  94              		.section	.bss.Mode_Led1,"aw",%nobits
+  97              	Mode_Led1:
+  98 0000 00       		.space	1
+  99              		.global	Mode_Led2
+ 100              		.section	.bss.Mode_Led2,"aw",%nobits
+ 103              	Mode_Led2:
+ 104 0000 00       		.space	1
+ 105              		.global	Mode_Led3
+ 106              		.section	.bss.Mode_Led3,"aw",%nobits
+ 109              	Mode_Led3:
+ 110 0000 00       		.space	1
+ 111              		.global	Mode_Led4
+ 112              		.section	.bss.Mode_Led4,"aw",%nobits
+ 115              	Mode_Led4:
+ 116 0000 00       		.space	1
+ 117              		.global	Mode_Led5
+ 118              		.section	.bss.Mode_Led5,"aw",%nobits
+ 121              	Mode_Led5:
+ 122 0000 00       		.space	1
+ 123              		.global	Mode_Led6
+ 124              		.section	.bss.Mode_Led6,"aw",%nobits
+ 127              	Mode_Led6:
+ 128 0000 00       		.space	1
+ 129              		.global	Flicker_Led1Frequency
+ 130              		.section	.data.Flicker_Led1Frequency,"aw"
+ 131              		.align	2
+ 134              	Flicker_Led1Frequency:
+ 135 0000 050D0000 		.word	3333
+ 136              		.global	Flicker_Led2Frequency
+ 137              		.section	.data.Flicker_Led2Frequency,"aw"
+ 138              		.align	2
+ 141              	Flicker_Led2Frequency:
+ 142 0000 050D0000 		.word	3333
+ 143              		.global	Flicker_Led3Frequency
+ 144              		.section	.data.Flicker_Led3Frequency,"aw"
+ 145              		.align	2
+ 148              	Flicker_Led3Frequency:
+ 149 0000 050D0000 		.word	3333
+ 150              		.global	Flicker_Led4Frequency
+ 151              		.section	.data.Flicker_Led4Frequency,"aw"
+ 152              		.align	2
+ 155              	Flicker_Led4Frequency:
+ 156 0000 050D0000 		.word	3333
+ 157              		.global	Flicker_Led5Frequency
+ 158              		.section	.data.Flicker_Led5Frequency,"aw"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 3
+
+
+ 159              		.align	2
+ 162              	Flicker_Led5Frequency:
+ 163 0000 050D0000 		.word	3333
+ 164              		.global	Flicker_Led6Frequency
+ 165              		.section	.data.Flicker_Led6Frequency,"aw"
+ 166              		.align	2
+ 169              	Flicker_Led6Frequency:
+ 170 0000 050D0000 		.word	3333
+ 171              		.section	.text.main,"ax",%progbits
+ 172              		.align	1
+ 173              		.global	main
+ 174              		.syntax unified
+ 175              		.thumb
+ 176              		.thumb_func
+ 178              	main:
+ 179              	.LFB130:
    1:Core/Src/main.c **** #include "init.h"
    2:Core/Src/main.c **** #include "it_handlers.h"
    3:Core/Src/main.c **** #define FREQUENCY_0_5_HZ_MS         1000 / 0.5  // 2000 мс      = 2 с
@@ -118,9 +145,6 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 1
    6:Core/Src/main.c **** #define FLICKER_PERIOD_0_3_HZ_MS    1000 / 0.3  // 3333 мс      = 3,3 c
    7:Core/Src/main.c **** #define FLICKER_PERIOD_0_8_HZ_MS    1000 / 0.8  // 1250 мс      = 1,25 с
    8:Core/Src/main.c **** #define FLICKER_PERIOD_1_4_HZ_MS    1000 / 1.4  // 714,29 мс    = 0,714 с
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 3
-
-
    9:Core/Src/main.c **** 
   10:Core/Src/main.c **** uint32_t GlobalTickCount;
   11:Core/Src/main.c **** uint8_t LedState = 0;
@@ -135,1397 +159,133 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 1
   20:Core/Src/main.c **** uint8_t Led5_State = 0;
   21:Core/Src/main.c **** uint8_t Led6_State = 0;
   22:Core/Src/main.c **** 
-  23:Core/Src/main.c **** long Flicker_Led1Frequency = FLICKER_PERIOD_1_4_HZ_MS;
-  24:Core/Src/main.c **** long Flicker_Led2Frequency = FLICKER_PERIOD_1_4_HZ_MS;
-  25:Core/Src/main.c **** long Flicker_Led3Frequency = FLICKER_PERIOD_1_4_HZ_MS;
-  26:Core/Src/main.c **** long Flicker_Led4Frequency = FLICKER_PERIOD_1_4_HZ_MS;
-  27:Core/Src/main.c **** long Flicker_Led5Frequency = FLICKER_PERIOD_1_4_HZ_MS;
-  28:Core/Src/main.c **** long Flicker_Led6Frequency = FLICKER_PERIOD_1_4_HZ_MS;
+  23:Core/Src/main.c **** uint8_t Mode_Led1 = 0;
+  24:Core/Src/main.c **** uint8_t Mode_Led2 = 0;
+  25:Core/Src/main.c **** uint8_t Mode_Led3 = 0;
+  26:Core/Src/main.c **** uint8_t Mode_Led4 = 0;
+  27:Core/Src/main.c **** uint8_t Mode_Led5 = 0;
+  28:Core/Src/main.c **** uint8_t Mode_Led6 = 0;
   29:Core/Src/main.c **** 
-  30:Core/Src/main.c **** int main(void) {
- 144              		.loc 1 30 16
- 145              		.cfi_startproc
- 146              		@ args = 0, pretend = 0, frame = 0
- 147              		@ frame_needed = 1, uses_anonymous_args = 0
- 148 0000 80B5     		push	{r7, lr}
- 149              	.LCFI0:
- 150              		.cfi_def_cfa_offset 8
- 151              		.cfi_offset 7, -8
- 152              		.cfi_offset 14, -4
- 153 0002 00AF     		add	r7, sp, #0
- 154              	.LCFI1:
- 155              		.cfi_def_cfa_register 7
-  31:Core/Src/main.c ****     GPIO_Init();
- 156              		.loc 1 31 5
- 157 0004 FFF7FEFF 		bl	GPIO_Init
-  32:Core/Src/main.c ****     RCC_Init();
- 158              		.loc 1 32 5
- 159 0008 FFF7FEFF 		bl	RCC_Init
-  33:Core/Src/main.c ****     ITR_Init();
- 160              		.loc 1 33 5
- 161 000c FFF7FEFF 		bl	ITR_Init
-  34:Core/Src/main.c ****     SysTick_Init();
- 162              		.loc 1 34 5
- 163 0010 FFF7FEFF 		bl	SysTick_Init
- 164              	.L43:
-  35:Core/Src/main.c **** 
-  36:Core/Src/main.c ****     while (1){
-  37:Core/Src/main.c ****         if (!Btn1_State){
- 165              		.loc 1 37 13
- 166 0014 934B     		ldr	r3, .L44
- 167 0016 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 168              		.loc 1 37 12
- 169 0018 002B     		cmp	r3, #0
- 170 001a 40F03F82 		bne	.L2
-  38:Core/Src/main.c ****             Flicker_Led1Frequency = FLICKER_PERIOD_1_4_HZ_MS;
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 4
+  30:Core/Src/main.c **** long Flicker_Led1Frequency = FLICKER_PERIOD_0_3_HZ_MS;
+  31:Core/Src/main.c **** long Flicker_Led2Frequency = FLICKER_PERIOD_0_3_HZ_MS;
+  32:Core/Src/main.c **** long Flicker_Led3Frequency = FLICKER_PERIOD_0_3_HZ_MS;
+  33:Core/Src/main.c **** long Flicker_Led4Frequency = FLICKER_PERIOD_0_3_HZ_MS;
+  34:Core/Src/main.c **** long Flicker_Led5Frequency = FLICKER_PERIOD_0_3_HZ_MS;
+  35:Core/Src/main.c **** long Flicker_Led6Frequency = FLICKER_PERIOD_0_3_HZ_MS;
+  36:Core/Src/main.c **** 
+  37:Core/Src/main.c **** int main(void) {
+ 180              		.loc 1 37 16
+ 181              		.cfi_startproc
+ 182              		@ args = 0, pretend = 0, frame = 0
+ 183              		@ frame_needed = 1, uses_anonymous_args = 0
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 4
 
 
- 171              		.loc 1 38 35
- 172 001e 924B     		ldr	r3, .L44+4
- 173 0020 40F2CA22 		movw	r2, #714
- 174 0024 1A60     		str	r2, [r3]
-  39:Core/Src/main.c ****             Flicker_Led2Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 175              		.loc 1 39 35
- 176 0026 914B     		ldr	r3, .L44+8
- 177 0028 40F2CA22 		movw	r2, #714
- 178 002c 1A60     		str	r2, [r3]
-  40:Core/Src/main.c ****             Flicker_Led3Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 179              		.loc 1 40 35
- 180 002e 904B     		ldr	r3, .L44+12
- 181 0030 40F2CA22 		movw	r2, #714
- 182 0034 1A60     		str	r2, [r3]
-  41:Core/Src/main.c ****             Flicker_Led4Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 183              		.loc 1 41 35
- 184 0036 8F4B     		ldr	r3, .L44+16
- 185 0038 40F2CA22 		movw	r2, #714
- 186 003c 1A60     		str	r2, [r3]
-  42:Core/Src/main.c ****             Flicker_Led5Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 187              		.loc 1 42 35
- 188 003e 8E4B     		ldr	r3, .L44+20
- 189 0040 40F2CA22 		movw	r2, #714
- 190 0044 1A60     		str	r2, [r3]
-  43:Core/Src/main.c ****             Flicker_Led6Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 191              		.loc 1 43 35
- 192 0046 8D4B     		ldr	r3, .L44+24
- 193 0048 40F2CA22 		movw	r2, #714
- 194 004c 1A60     		str	r2, [r3]
-  44:Core/Src/main.c ****             if (Btn2_State == 0){
- 195              		.loc 1 44 28
- 196 004e 8C4B     		ldr	r3, .L44+28
- 197 0050 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 198              		.loc 1 44 16
- 199 0052 002B     		cmp	r3, #0
- 200 0054 40F0B580 		bne	.L3
-  45:Core/Src/main.c ****                 if (GlobalTickCount == 0){
- 201              		.loc 1 45 37
- 202 0058 8A4B     		ldr	r3, .L44+32
- 203 005a 1B68     		ldr	r3, [r3]
- 204              		.loc 1 45 20
- 205 005c 002B     		cmp	r3, #0
- 206 005e 24D1     		bne	.L4
-  46:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 207              		.loc 1 46 21
- 208 0060 894B     		ldr	r3, .L44+36
- 209 0062 9B69     		ldr	r3, [r3, #24]
- 210 0064 884A     		ldr	r2, .L44+36
- 211 0066 43F48003 		orr	r3, r3, #4194304
- 212 006a 9361     		str	r3, [r2, #24]
-  47:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 213              		.loc 1 47 21
- 214 006c 864B     		ldr	r3, .L44+36
- 215 006e 9B69     		ldr	r3, [r3, #24]
- 216 0070 854A     		ldr	r2, .L44+36
- 217 0072 43F40003 		orr	r3, r3, #8388608
- 218 0076 9361     		str	r3, [r2, #24]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 5
-
-
-  48:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 219              		.loc 1 48 21
- 220 0078 844B     		ldr	r3, .L44+40
- 221 007a 9B69     		ldr	r3, [r3, #24]
- 222 007c 834A     		ldr	r2, .L44+40
- 223 007e 43F40013 		orr	r3, r3, #2097152
- 224 0082 9361     		str	r3, [r2, #24]
-  49:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 225              		.loc 1 49 21
- 226 0084 814B     		ldr	r3, .L44+40
- 227 0086 9B69     		ldr	r3, [r3, #24]
- 228 0088 804A     		ldr	r2, .L44+40
- 229 008a 43F40023 		orr	r3, r3, #524288
- 230 008e 9361     		str	r3, [r2, #24]
-  50:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 231              		.loc 1 50 21
- 232 0090 7F4B     		ldr	r3, .L44+44
- 233 0092 9B69     		ldr	r3, [r3, #24]
- 234 0094 7E4A     		ldr	r2, .L44+44
- 235 0096 43F48013 		orr	r3, r3, #1048576
- 236 009a 9361     		str	r3, [r2, #24]
-  51:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 237              		.loc 1 51 21
- 238 009c 7B4B     		ldr	r3, .L44+40
- 239 009e 9B69     		ldr	r3, [r3, #24]
- 240 00a0 7A4A     		ldr	r2, .L44+40
- 241 00a2 43F48013 		orr	r3, r3, #1048576
- 242 00a6 9361     		str	r3, [r2, #24]
-  52:Core/Src/main.c ****                     continue;
- 243              		.loc 1 52 21
- 244 00a8 40E3     		b	.L5
- 245              	.L4:
-  53:Core/Src/main.c ****                 }
-  54:Core/Src/main.c ****                 if ((GlobalTickCount > 0) & (GlobalTickCount <= FREQUENCY_0_5_HZ_MS)){
- 246              		.loc 1 54 43
- 247 00aa 764B     		ldr	r3, .L44+32
- 248 00ac 1B68     		ldr	r3, [r3]
- 249 00ae 013B     		subs	r3, r3, #1
- 250              		.loc 1 54 20
- 251 00b0 B3F5FA6F 		cmp	r3, #2000
- 252 00b4 1BD2     		bcs	.L6
-  55:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR6);
- 253              		.loc 1 55 21
- 254 00b6 744B     		ldr	r3, .L44+36
- 255 00b8 9B69     		ldr	r3, [r3, #24]
- 256 00ba 734A     		ldr	r2, .L44+36
- 257 00bc 43F48003 		orr	r3, r3, #4194304
- 258 00c0 9361     		str	r3, [r2, #24]
-  56:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR4);
- 259              		.loc 1 56 21
- 260 00c2 724B     		ldr	r3, .L44+40
- 261 00c4 9B69     		ldr	r3, [r3, #24]
- 262 00c6 714A     		ldr	r2, .L44+40
- 263 00c8 43F48013 		orr	r3, r3, #1048576
- 264 00cc 9361     		str	r3, [r2, #24]
-  57:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS5);
- 265              		.loc 1 57 21
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 6
-
-
- 266 00ce 6F4B     		ldr	r3, .L44+40
- 267 00d0 9B69     		ldr	r3, [r3, #24]
- 268 00d2 6E4A     		ldr	r2, .L44+40
- 269 00d4 43F02003 		orr	r3, r3, #32
- 270 00d8 9361     		str	r3, [r2, #24]
-  58:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS3);
- 271              		.loc 1 58 21
- 272 00da 6C4B     		ldr	r3, .L44+40
- 273 00dc 9B69     		ldr	r3, [r3, #24]
- 274 00de 6B4A     		ldr	r2, .L44+40
- 275 00e0 43F00803 		orr	r3, r3, #8
- 276 00e4 9361     		str	r3, [r2, #24]
-  59:Core/Src/main.c ****                     PairLedState = 0;
- 277              		.loc 1 59 34
- 278 00e6 6B4B     		ldr	r3, .L44+48
- 279 00e8 0022     		movs	r2, #0
- 280 00ea 1A70     		strb	r2, [r3]
- 281 00ec 69E0     		b	.L3
- 282              	.L6:
-  60:Core/Src/main.c ****                 }
-  61:Core/Src/main.c ****                 else if (GlobalTickCount <= 2 * FREQUENCY_0_5_HZ_MS){
- 283              		.loc 1 61 42
- 284 00ee 654B     		ldr	r3, .L44+32
- 285 00f0 1B68     		ldr	r3, [r3]
- 286              		.loc 1 61 25
- 287 00f2 B3F57A6F 		cmp	r3, #4000
- 288 00f6 1BD8     		bhi	.L7
-  62:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR5);
- 289              		.loc 1 62 21
- 290 00f8 644B     		ldr	r3, .L44+40
- 291 00fa 9B69     		ldr	r3, [r3, #24]
- 292 00fc 634A     		ldr	r2, .L44+40
- 293 00fe 43F40013 		orr	r3, r3, #2097152
- 294 0102 9361     		str	r3, [r2, #24]
-  63:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR3);
- 295              		.loc 1 63 21
- 296 0104 614B     		ldr	r3, .L44+40
- 297 0106 9B69     		ldr	r3, [r3, #24]
- 298 0108 604A     		ldr	r2, .L44+40
- 299 010a 43F40023 		orr	r3, r3, #524288
- 300 010e 9361     		str	r3, [r2, #24]
-  64:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BS7);
- 301              		.loc 1 64 21
- 302 0110 5D4B     		ldr	r3, .L44+36
- 303 0112 9B69     		ldr	r3, [r3, #24]
- 304 0114 5C4A     		ldr	r2, .L44+36
- 305 0116 43F08003 		orr	r3, r3, #128
- 306 011a 9361     		str	r3, [r2, #24]
-  65:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR, GPIO_BSRR_BS4);
- 307              		.loc 1 65 21
- 308 011c 5C4B     		ldr	r3, .L44+44
- 309 011e 9B69     		ldr	r3, [r3, #24]
- 310 0120 5B4A     		ldr	r2, .L44+44
- 311 0122 43F01003 		orr	r3, r3, #16
- 312 0126 9361     		str	r3, [r2, #24]
-  66:Core/Src/main.c ****                     PairLedState = 1;
- 313              		.loc 1 66 34
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 7
-
-
- 314 0128 5A4B     		ldr	r3, .L44+48
- 315 012a 0122     		movs	r2, #1
- 316 012c 1A70     		strb	r2, [r3]
- 317 012e 48E0     		b	.L3
- 318              	.L7:
-  67:Core/Src/main.c **** 
-  68:Core/Src/main.c ****                 } 
-  69:Core/Src/main.c ****                 else if (GlobalTickCount <= 3 * FREQUENCY_0_5_HZ_MS) {
- 319              		.loc 1 69 42
- 320 0130 544B     		ldr	r3, .L44+32
- 321 0132 1B68     		ldr	r3, [r3]
- 322              		.loc 1 69 25
- 323 0134 41F27072 		movw	r2, #6000
- 324 0138 9342     		cmp	r3, r2
- 325 013a 1BD8     		bhi	.L8
-  70:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR7);
- 326              		.loc 1 70 21
- 327 013c 524B     		ldr	r3, .L44+36
- 328 013e 9B69     		ldr	r3, [r3, #24]
- 329 0140 514A     		ldr	r2, .L44+36
- 330 0142 43F40003 		orr	r3, r3, #8388608
- 331 0146 9361     		str	r3, [r2, #24]
-  71:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR, GPIO_BSRR_BR4);
- 332              		.loc 1 71 21
- 333 0148 514B     		ldr	r3, .L44+44
- 334 014a 9B69     		ldr	r3, [r3, #24]
- 335 014c 504A     		ldr	r2, .L44+44
- 336 014e 43F48013 		orr	r3, r3, #1048576
- 337 0152 9361     		str	r3, [r2, #24]
-  72:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BS6);
- 338              		.loc 1 72 21
- 339 0154 4C4B     		ldr	r3, .L44+36
- 340 0156 9B69     		ldr	r3, [r3, #24]
- 341 0158 4B4A     		ldr	r2, .L44+36
- 342 015a 43F04003 		orr	r3, r3, #64
- 343 015e 9361     		str	r3, [r2, #24]
-  73:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS4);
- 344              		.loc 1 73 21
- 345 0160 4A4B     		ldr	r3, .L44+40
- 346 0162 9B69     		ldr	r3, [r3, #24]
- 347 0164 494A     		ldr	r2, .L44+40
- 348 0166 43F01003 		orr	r3, r3, #16
- 349 016a 9361     		str	r3, [r2, #24]
-  74:Core/Src/main.c ****                     PairLedState = 2;
- 350              		.loc 1 74 34
- 351 016c 494B     		ldr	r3, .L44+48
- 352 016e 0222     		movs	r2, #2
- 353 0170 1A70     		strb	r2, [r3]
- 354 0172 26E0     		b	.L3
- 355              	.L8:
-  75:Core/Src/main.c ****                 }
-  76:Core/Src/main.c ****                 else {
-  77:Core/Src/main.c ****                     GlobalTickCount = 0;
- 356              		.loc 1 77 37
- 357 0174 434B     		ldr	r3, .L44+32
- 358 0176 0022     		movs	r2, #0
- 359 0178 1A60     		str	r2, [r3]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 8
-
-
-  78:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 360              		.loc 1 78 21
- 361 017a 434B     		ldr	r3, .L44+36
- 362 017c 9B69     		ldr	r3, [r3, #24]
- 363 017e 424A     		ldr	r2, .L44+36
- 364 0180 43F48003 		orr	r3, r3, #4194304
- 365 0184 9361     		str	r3, [r2, #24]
-  79:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 366              		.loc 1 79 21
- 367 0186 404B     		ldr	r3, .L44+36
- 368 0188 9B69     		ldr	r3, [r3, #24]
- 369 018a 3F4A     		ldr	r2, .L44+36
- 370 018c 43F40003 		orr	r3, r3, #8388608
- 371 0190 9361     		str	r3, [r2, #24]
-  80:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 372              		.loc 1 80 21
- 373 0192 3E4B     		ldr	r3, .L44+40
- 374 0194 9B69     		ldr	r3, [r3, #24]
- 375 0196 3D4A     		ldr	r2, .L44+40
- 376 0198 43F40013 		orr	r3, r3, #2097152
- 377 019c 9361     		str	r3, [r2, #24]
-  81:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 378              		.loc 1 81 21
- 379 019e 3B4B     		ldr	r3, .L44+40
- 380 01a0 9B69     		ldr	r3, [r3, #24]
- 381 01a2 3A4A     		ldr	r2, .L44+40
- 382 01a4 43F40023 		orr	r3, r3, #524288
- 383 01a8 9361     		str	r3, [r2, #24]
-  82:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 384              		.loc 1 82 21
- 385 01aa 394B     		ldr	r3, .L44+44
- 386 01ac 9B69     		ldr	r3, [r3, #24]
- 387 01ae 384A     		ldr	r2, .L44+44
- 388 01b0 43F48013 		orr	r3, r3, #1048576
- 389 01b4 9361     		str	r3, [r2, #24]
-  83:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 390              		.loc 1 83 21
- 391 01b6 354B     		ldr	r3, .L44+40
- 392 01b8 9B69     		ldr	r3, [r3, #24]
- 393 01ba 344A     		ldr	r2, .L44+40
- 394 01bc 43F48013 		orr	r3, r3, #1048576
- 395 01c0 9361     		str	r3, [r2, #24]
- 396              	.L3:
-  84:Core/Src/main.c ****                 }
-  85:Core/Src/main.c ****             }
-  86:Core/Src/main.c ****             if (Btn2_State == 1){
- 397              		.loc 1 86 28
- 398 01c2 2F4B     		ldr	r3, .L44+28
- 399 01c4 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 400              		.loc 1 86 16
- 401 01c6 012B     		cmp	r3, #1
- 402 01c8 40F0D080 		bne	.L9
-  87:Core/Src/main.c ****                 if (GlobalTickCount == 0){
- 403              		.loc 1 87 37
- 404 01cc 2D4B     		ldr	r3, .L44+32
- 405 01ce 1B68     		ldr	r3, [r3]
- 406              		.loc 1 87 20
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 9
-
-
- 407 01d0 002B     		cmp	r3, #0
- 408 01d2 24D1     		bne	.L10
-  88:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 409              		.loc 1 88 21
- 410 01d4 2C4B     		ldr	r3, .L44+36
- 411 01d6 9B69     		ldr	r3, [r3, #24]
- 412 01d8 2B4A     		ldr	r2, .L44+36
- 413 01da 43F48003 		orr	r3, r3, #4194304
- 414 01de 9361     		str	r3, [r2, #24]
-  89:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 415              		.loc 1 89 21
- 416 01e0 294B     		ldr	r3, .L44+36
- 417 01e2 9B69     		ldr	r3, [r3, #24]
- 418 01e4 284A     		ldr	r2, .L44+36
- 419 01e6 43F40003 		orr	r3, r3, #8388608
- 420 01ea 9361     		str	r3, [r2, #24]
-  90:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 421              		.loc 1 90 21
- 422 01ec 274B     		ldr	r3, .L44+40
- 423 01ee 9B69     		ldr	r3, [r3, #24]
- 424 01f0 264A     		ldr	r2, .L44+40
- 425 01f2 43F40013 		orr	r3, r3, #2097152
- 426 01f6 9361     		str	r3, [r2, #24]
-  91:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 427              		.loc 1 91 21
- 428 01f8 244B     		ldr	r3, .L44+40
- 429 01fa 9B69     		ldr	r3, [r3, #24]
- 430 01fc 234A     		ldr	r2, .L44+40
- 431 01fe 43F40023 		orr	r3, r3, #524288
- 432 0202 9361     		str	r3, [r2, #24]
-  92:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 433              		.loc 1 92 21
- 434 0204 224B     		ldr	r3, .L44+44
- 435 0206 9B69     		ldr	r3, [r3, #24]
- 436 0208 214A     		ldr	r2, .L44+44
- 437 020a 43F48013 		orr	r3, r3, #1048576
- 438 020e 9361     		str	r3, [r2, #24]
-  93:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 439              		.loc 1 93 21
- 440 0210 1E4B     		ldr	r3, .L44+40
- 441 0212 9B69     		ldr	r3, [r3, #24]
- 442 0214 1D4A     		ldr	r2, .L44+40
- 443 0216 43F48013 		orr	r3, r3, #1048576
- 444 021a 9361     		str	r3, [r2, #24]
-  94:Core/Src/main.c ****                     continue;
- 445              		.loc 1 94 21
- 446 021c 86E2     		b	.L5
- 447              	.L10:
-  95:Core/Src/main.c ****                 }
-  96:Core/Src/main.c ****                 if ((GlobalTickCount > 0) & (GlobalTickCount <= FREQUENCY_1_7_HZ_MS)){
- 448              		.loc 1 96 43
- 449 021e 194B     		ldr	r3, .L44+32
- 450 0220 1B68     		ldr	r3, [r3]
- 451 0222 013B     		subs	r3, r3, #1
- 452              		.loc 1 96 20
- 453 0224 B3F5137F 		cmp	r3, #588
- 454 0228 36D2     		bcs	.L11
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 10
-
-
-  97:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR6);
- 455              		.loc 1 97 21
- 456 022a 174B     		ldr	r3, .L44+36
- 457 022c 9B69     		ldr	r3, [r3, #24]
- 458 022e 164A     		ldr	r2, .L44+36
- 459 0230 43F48003 		orr	r3, r3, #4194304
- 460 0234 9361     		str	r3, [r2, #24]
-  98:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR4);
- 461              		.loc 1 98 21
- 462 0236 154B     		ldr	r3, .L44+40
- 463 0238 9B69     		ldr	r3, [r3, #24]
- 464 023a 144A     		ldr	r2, .L44+40
- 465 023c 43F48013 		orr	r3, r3, #1048576
- 466 0240 9361     		str	r3, [r2, #24]
-  99:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS5);
- 467              		.loc 1 99 21
- 468 0242 124B     		ldr	r3, .L44+40
- 469 0244 9B69     		ldr	r3, [r3, #24]
- 470 0246 114A     		ldr	r2, .L44+40
- 471 0248 43F02003 		orr	r3, r3, #32
- 472 024c 9361     		str	r3, [r2, #24]
- 100:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS3);
- 473              		.loc 1 100 21
- 474 024e 0F4B     		ldr	r3, .L44+40
- 475 0250 9B69     		ldr	r3, [r3, #24]
- 476 0252 0E4A     		ldr	r2, .L44+40
- 477 0254 43F00803 		orr	r3, r3, #8
- 478 0258 9361     		str	r3, [r2, #24]
- 101:Core/Src/main.c ****                     PairLedState = 0;
- 479              		.loc 1 101 34
- 480 025a 0E4B     		ldr	r3, .L44+48
- 481 025c 0022     		movs	r2, #0
- 482 025e 1A70     		strb	r2, [r3]
- 483 0260 84E0     		b	.L9
- 484              	.L45:
- 485 0262 00BF     		.align	2
- 486              	.L44:
- 487 0264 00000000 		.word	Btn1_State
- 488 0268 00000000 		.word	Flicker_Led1Frequency
- 489 026c 00000000 		.word	Flicker_Led2Frequency
- 490 0270 00000000 		.word	Flicker_Led3Frequency
- 491 0274 00000000 		.word	Flicker_Led4Frequency
- 492 0278 00000000 		.word	Flicker_Led5Frequency
- 493 027c 00000000 		.word	Flicker_Led6Frequency
- 494 0280 00000000 		.word	Btn2_State
- 495 0284 00000000 		.word	GlobalTickCount
- 496 0288 00080240 		.word	1073874944
- 497 028c 00040240 		.word	1073873920
- 498 0290 00000240 		.word	1073872896
- 499 0294 00000000 		.word	PairLedState
- 500              	.L11:
- 102:Core/Src/main.c ****                 }
- 103:Core/Src/main.c ****                 else if (GlobalTickCount <= 2 * FREQUENCY_1_7_HZ_MS){
- 501              		.loc 1 103 42
- 502 0298 954B     		ldr	r3, .L46
- 503 029a 1B68     		ldr	r3, [r3]
- 504              		.loc 1 103 25
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 11
-
-
- 505 029c B3F5936F 		cmp	r3, #1176
- 506 02a0 1BD8     		bhi	.L12
- 104:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR5);
- 507              		.loc 1 104 21
- 508 02a2 944B     		ldr	r3, .L46+4
- 509 02a4 9B69     		ldr	r3, [r3, #24]
- 510 02a6 934A     		ldr	r2, .L46+4
- 511 02a8 43F40013 		orr	r3, r3, #2097152
- 512 02ac 9361     		str	r3, [r2, #24]
- 105:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR3);
- 513              		.loc 1 105 21
- 514 02ae 914B     		ldr	r3, .L46+4
- 515 02b0 9B69     		ldr	r3, [r3, #24]
- 516 02b2 904A     		ldr	r2, .L46+4
- 517 02b4 43F40023 		orr	r3, r3, #524288
- 518 02b8 9361     		str	r3, [r2, #24]
- 106:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BS7);
- 519              		.loc 1 106 21
- 520 02ba 8F4B     		ldr	r3, .L46+8
- 521 02bc 9B69     		ldr	r3, [r3, #24]
- 522 02be 8E4A     		ldr	r2, .L46+8
- 523 02c0 43F08003 		orr	r3, r3, #128
- 524 02c4 9361     		str	r3, [r2, #24]
- 107:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR, GPIO_BSRR_BS4);
- 525              		.loc 1 107 21
- 526 02c6 8D4B     		ldr	r3, .L46+12
- 527 02c8 9B69     		ldr	r3, [r3, #24]
- 528 02ca 8C4A     		ldr	r2, .L46+12
- 529 02cc 43F01003 		orr	r3, r3, #16
- 530 02d0 9361     		str	r3, [r2, #24]
- 108:Core/Src/main.c ****                     PairLedState = 1;
- 531              		.loc 1 108 34
- 532 02d2 8B4B     		ldr	r3, .L46+16
- 533 02d4 0122     		movs	r2, #1
- 534 02d6 1A70     		strb	r2, [r3]
- 535 02d8 48E0     		b	.L9
- 536              	.L12:
- 109:Core/Src/main.c ****                 } 
- 110:Core/Src/main.c ****                 else if (GlobalTickCount <= 3 * FREQUENCY_1_7_HZ_MS) {
- 537              		.loc 1 110 42
- 538 02da 854B     		ldr	r3, .L46
- 539 02dc 1B68     		ldr	r3, [r3]
- 540              		.loc 1 110 25
- 541 02de 40F2E462 		movw	r2, #1764
- 542 02e2 9342     		cmp	r3, r2
- 543 02e4 1BD8     		bhi	.L13
- 111:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR7);
- 544              		.loc 1 111 21
- 545 02e6 844B     		ldr	r3, .L46+8
- 546 02e8 9B69     		ldr	r3, [r3, #24]
- 547 02ea 834A     		ldr	r2, .L46+8
- 548 02ec 43F40003 		orr	r3, r3, #8388608
- 549 02f0 9361     		str	r3, [r2, #24]
- 112:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR, GPIO_BSRR_BR4);
- 550              		.loc 1 112 21
- 551 02f2 824B     		ldr	r3, .L46+12
- 552 02f4 9B69     		ldr	r3, [r3, #24]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 12
-
-
- 553 02f6 814A     		ldr	r2, .L46+12
- 554 02f8 43F48013 		orr	r3, r3, #1048576
- 555 02fc 9361     		str	r3, [r2, #24]
- 113:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BS6);
- 556              		.loc 1 113 21
- 557 02fe 7E4B     		ldr	r3, .L46+8
- 558 0300 9B69     		ldr	r3, [r3, #24]
- 559 0302 7D4A     		ldr	r2, .L46+8
- 560 0304 43F04003 		orr	r3, r3, #64
- 561 0308 9361     		str	r3, [r2, #24]
- 114:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS4);
- 562              		.loc 1 114 21
- 563 030a 7A4B     		ldr	r3, .L46+4
- 564 030c 9B69     		ldr	r3, [r3, #24]
- 565 030e 794A     		ldr	r2, .L46+4
- 566 0310 43F01003 		orr	r3, r3, #16
- 567 0314 9361     		str	r3, [r2, #24]
- 115:Core/Src/main.c ****                     PairLedState = 2;
- 568              		.loc 1 115 34
- 569 0316 7A4B     		ldr	r3, .L46+16
- 570 0318 0222     		movs	r2, #2
- 571 031a 1A70     		strb	r2, [r3]
- 572 031c 26E0     		b	.L9
- 573              	.L13:
- 116:Core/Src/main.c ****                 }
- 117:Core/Src/main.c ****                 else {
- 118:Core/Src/main.c ****                     GlobalTickCount = 0;
- 574              		.loc 1 118 37
- 575 031e 744B     		ldr	r3, .L46
- 576 0320 0022     		movs	r2, #0
- 577 0322 1A60     		str	r2, [r3]
- 119:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 578              		.loc 1 119 21
- 579 0324 744B     		ldr	r3, .L46+8
- 580 0326 9B69     		ldr	r3, [r3, #24]
- 581 0328 734A     		ldr	r2, .L46+8
- 582 032a 43F48003 		orr	r3, r3, #4194304
- 583 032e 9361     		str	r3, [r2, #24]
- 120:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 584              		.loc 1 120 21
- 585 0330 714B     		ldr	r3, .L46+8
- 586 0332 9B69     		ldr	r3, [r3, #24]
- 587 0334 704A     		ldr	r2, .L46+8
- 588 0336 43F40003 		orr	r3, r3, #8388608
- 589 033a 9361     		str	r3, [r2, #24]
- 121:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 590              		.loc 1 121 21
- 591 033c 6D4B     		ldr	r3, .L46+4
- 592 033e 9B69     		ldr	r3, [r3, #24]
- 593 0340 6C4A     		ldr	r2, .L46+4
- 594 0342 43F40013 		orr	r3, r3, #2097152
- 595 0346 9361     		str	r3, [r2, #24]
- 122:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 596              		.loc 1 122 21
- 597 0348 6A4B     		ldr	r3, .L46+4
- 598 034a 9B69     		ldr	r3, [r3, #24]
- 599 034c 694A     		ldr	r2, .L46+4
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 13
-
-
- 600 034e 43F40023 		orr	r3, r3, #524288
- 601 0352 9361     		str	r3, [r2, #24]
- 123:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 602              		.loc 1 123 21
- 603 0354 694B     		ldr	r3, .L46+12
- 604 0356 9B69     		ldr	r3, [r3, #24]
- 605 0358 684A     		ldr	r2, .L46+12
- 606 035a 43F48013 		orr	r3, r3, #1048576
- 607 035e 9361     		str	r3, [r2, #24]
- 124:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 608              		.loc 1 124 21
- 609 0360 644B     		ldr	r3, .L46+4
- 610 0362 9B69     		ldr	r3, [r3, #24]
- 611 0364 634A     		ldr	r2, .L46+4
- 612 0366 43F48013 		orr	r3, r3, #1048576
- 613 036a 9361     		str	r3, [r2, #24]
- 614              	.L9:
- 125:Core/Src/main.c ****                 }
- 126:Core/Src/main.c ****             }
- 127:Core/Src/main.c ****             if (Btn2_State == 2){
- 615              		.loc 1 127 28
- 616 036c 654B     		ldr	r3, .L46+20
- 617 036e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 618              		.loc 1 127 16
- 619 0370 022B     		cmp	r3, #2
- 620 0372 7FF44FAE 		bne	.L43
- 128:Core/Src/main.c ****                 if (GlobalTickCount == 0){
- 621              		.loc 1 128 37
- 622 0376 5E4B     		ldr	r3, .L46
- 623 0378 1B68     		ldr	r3, [r3]
- 624              		.loc 1 128 20
- 625 037a 002B     		cmp	r3, #0
- 626 037c 24D1     		bne	.L14
- 129:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 627              		.loc 1 129 21
- 628 037e 5E4B     		ldr	r3, .L46+8
- 629 0380 9B69     		ldr	r3, [r3, #24]
- 630 0382 5D4A     		ldr	r2, .L46+8
- 631 0384 43F48003 		orr	r3, r3, #4194304
- 632 0388 9361     		str	r3, [r2, #24]
- 130:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 633              		.loc 1 130 21
- 634 038a 5B4B     		ldr	r3, .L46+8
- 635 038c 9B69     		ldr	r3, [r3, #24]
- 636 038e 5A4A     		ldr	r2, .L46+8
- 637 0390 43F40003 		orr	r3, r3, #8388608
- 638 0394 9361     		str	r3, [r2, #24]
- 131:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 639              		.loc 1 131 21
- 640 0396 574B     		ldr	r3, .L46+4
- 641 0398 9B69     		ldr	r3, [r3, #24]
- 642 039a 564A     		ldr	r2, .L46+4
- 643 039c 43F40013 		orr	r3, r3, #2097152
- 644 03a0 9361     		str	r3, [r2, #24]
- 132:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 645              		.loc 1 132 21
- 646 03a2 544B     		ldr	r3, .L46+4
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 14
-
-
- 647 03a4 9B69     		ldr	r3, [r3, #24]
- 648 03a6 534A     		ldr	r2, .L46+4
- 649 03a8 43F40023 		orr	r3, r3, #524288
- 650 03ac 9361     		str	r3, [r2, #24]
- 133:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 651              		.loc 1 133 21
- 652 03ae 534B     		ldr	r3, .L46+12
- 653 03b0 9B69     		ldr	r3, [r3, #24]
- 654 03b2 524A     		ldr	r2, .L46+12
- 655 03b4 43F48013 		orr	r3, r3, #1048576
- 656 03b8 9361     		str	r3, [r2, #24]
- 134:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 657              		.loc 1 134 21
- 658 03ba 4E4B     		ldr	r3, .L46+4
- 659 03bc 9B69     		ldr	r3, [r3, #24]
- 660 03be 4D4A     		ldr	r2, .L46+4
- 661 03c0 43F48013 		orr	r3, r3, #1048576
- 662 03c4 9361     		str	r3, [r2, #24]
- 135:Core/Src/main.c ****                     continue;
- 663              		.loc 1 135 21
- 664 03c6 B1E1     		b	.L5
- 665              	.L14:
- 136:Core/Src/main.c ****                 }
- 137:Core/Src/main.c ****                 if ((GlobalTickCount > 0) & (GlobalTickCount <= FREQUENCY_2_2_HZ_MS)){
- 666              		.loc 1 137 43
- 667 03c8 494B     		ldr	r3, .L46
- 668 03ca 1B68     		ldr	r3, [r3]
- 669 03cc 013B     		subs	r3, r3, #1
- 670              		.loc 1 137 20
- 671 03ce B3F5E37F 		cmp	r3, #454
- 672 03d2 1BD2     		bcs	.L15
- 138:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR6);
- 673              		.loc 1 138 21
- 674 03d4 484B     		ldr	r3, .L46+8
- 675 03d6 9B69     		ldr	r3, [r3, #24]
- 676 03d8 474A     		ldr	r2, .L46+8
- 677 03da 43F48003 		orr	r3, r3, #4194304
- 678 03de 9361     		str	r3, [r2, #24]
- 139:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR4);
- 679              		.loc 1 139 21
- 680 03e0 444B     		ldr	r3, .L46+4
- 681 03e2 9B69     		ldr	r3, [r3, #24]
- 682 03e4 434A     		ldr	r2, .L46+4
- 683 03e6 43F48013 		orr	r3, r3, #1048576
- 684 03ea 9361     		str	r3, [r2, #24]
- 140:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS5);
- 685              		.loc 1 140 21
- 686 03ec 414B     		ldr	r3, .L46+4
- 687 03ee 9B69     		ldr	r3, [r3, #24]
- 688 03f0 404A     		ldr	r2, .L46+4
- 689 03f2 43F02003 		orr	r3, r3, #32
- 690 03f6 9361     		str	r3, [r2, #24]
- 141:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS3);
- 691              		.loc 1 141 21
- 692 03f8 3E4B     		ldr	r3, .L46+4
- 693 03fa 9B69     		ldr	r3, [r3, #24]
- 694 03fc 3D4A     		ldr	r2, .L46+4
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 15
-
-
- 695 03fe 43F00803 		orr	r3, r3, #8
- 696 0402 9361     		str	r3, [r2, #24]
- 142:Core/Src/main.c ****                     PairLedState = 0;
- 697              		.loc 1 142 34
- 698 0404 3E4B     		ldr	r3, .L46+16
- 699 0406 0022     		movs	r2, #0
- 700 0408 1A70     		strb	r2, [r3]
- 701 040a 03E6     		b	.L43
- 702              	.L15:
- 143:Core/Src/main.c ****                 }
- 144:Core/Src/main.c ****                 else if (GlobalTickCount <= 2 * FREQUENCY_2_2_HZ_MS){
- 703              		.loc 1 144 42
- 704 040c 384B     		ldr	r3, .L46
- 705 040e 1B68     		ldr	r3, [r3]
- 706              		.loc 1 144 25
- 707 0410 40F28D32 		movw	r2, #909
- 708 0414 9342     		cmp	r3, r2
- 709 0416 1BD8     		bhi	.L16
- 145:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR5);
- 710              		.loc 1 145 21
- 711 0418 364B     		ldr	r3, .L46+4
- 712 041a 9B69     		ldr	r3, [r3, #24]
- 713 041c 354A     		ldr	r2, .L46+4
- 714 041e 43F40013 		orr	r3, r3, #2097152
- 715 0422 9361     		str	r3, [r2, #24]
- 146:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR3);
- 716              		.loc 1 146 21
- 717 0424 334B     		ldr	r3, .L46+4
- 718 0426 9B69     		ldr	r3, [r3, #24]
- 719 0428 324A     		ldr	r2, .L46+4
- 720 042a 43F40023 		orr	r3, r3, #524288
- 721 042e 9361     		str	r3, [r2, #24]
- 147:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BS7);
- 722              		.loc 1 147 21
- 723 0430 314B     		ldr	r3, .L46+8
- 724 0432 9B69     		ldr	r3, [r3, #24]
- 725 0434 304A     		ldr	r2, .L46+8
- 726 0436 43F08003 		orr	r3, r3, #128
- 727 043a 9361     		str	r3, [r2, #24]
- 148:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR, GPIO_BSRR_BS4);
- 728              		.loc 1 148 21
- 729 043c 2F4B     		ldr	r3, .L46+12
- 730 043e 9B69     		ldr	r3, [r3, #24]
- 731 0440 2E4A     		ldr	r2, .L46+12
- 732 0442 43F01003 		orr	r3, r3, #16
- 733 0446 9361     		str	r3, [r2, #24]
- 149:Core/Src/main.c ****                     PairLedState = 1;
- 734              		.loc 1 149 34
- 735 0448 2D4B     		ldr	r3, .L46+16
- 736 044a 0122     		movs	r2, #1
- 737 044c 1A70     		strb	r2, [r3]
- 738 044e E1E5     		b	.L43
- 739              	.L16:
- 150:Core/Src/main.c ****                 } 
- 151:Core/Src/main.c ****                 else if (GlobalTickCount <= 3 * FREQUENCY_2_2_HZ_MS) {
- 740              		.loc 1 151 42
- 741 0450 274B     		ldr	r3, .L46
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 16
-
-
- 742 0452 1B68     		ldr	r3, [r3]
- 743              		.loc 1 151 25
- 744 0454 40F25352 		movw	r2, #1363
- 745 0458 9342     		cmp	r3, r2
- 746 045a 1BD8     		bhi	.L17
- 152:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR7);
- 747              		.loc 1 152 21
- 748 045c 264B     		ldr	r3, .L46+8
- 749 045e 9B69     		ldr	r3, [r3, #24]
- 750 0460 254A     		ldr	r2, .L46+8
- 751 0462 43F40003 		orr	r3, r3, #8388608
- 752 0466 9361     		str	r3, [r2, #24]
- 153:Core/Src/main.c ****                     SET_BIT(GPIOA->BSRR, GPIO_BSRR_BR4);
- 753              		.loc 1 153 21
- 754 0468 244B     		ldr	r3, .L46+12
- 755 046a 9B69     		ldr	r3, [r3, #24]
- 756 046c 234A     		ldr	r2, .L46+12
- 757 046e 43F48013 		orr	r3, r3, #1048576
- 758 0472 9361     		str	r3, [r2, #24]
- 154:Core/Src/main.c ****                     SET_BIT(GPIOC->BSRR, GPIO_BSRR_BS6);
- 759              		.loc 1 154 21
- 760 0474 204B     		ldr	r3, .L46+8
- 761 0476 9B69     		ldr	r3, [r3, #24]
- 762 0478 1F4A     		ldr	r2, .L46+8
- 763 047a 43F04003 		orr	r3, r3, #64
- 764 047e 9361     		str	r3, [r2, #24]
- 155:Core/Src/main.c ****                     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS4);
- 765              		.loc 1 155 21
- 766 0480 1C4B     		ldr	r3, .L46+4
- 767 0482 9B69     		ldr	r3, [r3, #24]
- 768 0484 1B4A     		ldr	r2, .L46+4
- 769 0486 43F01003 		orr	r3, r3, #16
- 770 048a 9361     		str	r3, [r2, #24]
- 156:Core/Src/main.c ****                     PairLedState = 2;
- 771              		.loc 1 156 34
- 772 048c 1C4B     		ldr	r3, .L46+16
- 773 048e 0222     		movs	r2, #2
- 774 0490 1A70     		strb	r2, [r3]
- 775 0492 BFE5     		b	.L43
- 776              	.L17:
- 157:Core/Src/main.c ****                 }
- 158:Core/Src/main.c ****                 else {
- 159:Core/Src/main.c ****                     GlobalTickCount = 0;
- 777              		.loc 1 159 37
- 778 0494 164B     		ldr	r3, .L46
- 779 0496 0022     		movs	r2, #0
- 780 0498 1A60     		str	r2, [r3]
- 781 049a BBE5     		b	.L43
- 782              	.L2:
- 160:Core/Src/main.c ****                 }
- 161:Core/Src/main.c ****             }
- 162:Core/Src/main.c ****             // В 1-ом режиме надо включить 3-ий и 4-ый светодиод
- 163:Core/Src/main.c ****             // потом их выключить и включить 2-ой и 5-ый
- 164:Core/Src/main.c ****             // затем 1-ый и 6-ой
- 165:Core/Src/main.c ****         }
- 166:Core/Src/main.c ****         else{
- 167:Core/Src/main.c ****             if (GlobalTickCount == 0){
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 17
-
-
- 783              		.loc 1 167 33
- 784 049c 144B     		ldr	r3, .L46
- 785 049e 1B68     		ldr	r3, [r3]
- 786              		.loc 1 167 16
- 787 04a0 002B     		cmp	r3, #0
- 788 04a2 31D1     		bne	.L18
- 168:Core/Src/main.c ****                 SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 789              		.loc 1 168 17
- 790 04a4 144B     		ldr	r3, .L46+8
- 791 04a6 9B69     		ldr	r3, [r3, #24]
- 792 04a8 134A     		ldr	r2, .L46+8
- 793 04aa 43F48003 		orr	r3, r3, #4194304
- 794 04ae 9361     		str	r3, [r2, #24]
- 169:Core/Src/main.c ****                 SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 795              		.loc 1 169 17
- 796 04b0 114B     		ldr	r3, .L46+8
- 797 04b2 9B69     		ldr	r3, [r3, #24]
- 798 04b4 104A     		ldr	r2, .L46+8
- 799 04b6 43F40003 		orr	r3, r3, #8388608
- 800 04ba 9361     		str	r3, [r2, #24]
- 170:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 801              		.loc 1 170 17
- 802 04bc 0D4B     		ldr	r3, .L46+4
- 803 04be 9B69     		ldr	r3, [r3, #24]
- 804 04c0 0C4A     		ldr	r2, .L46+4
- 805 04c2 43F40013 		orr	r3, r3, #2097152
- 806 04c6 9361     		str	r3, [r2, #24]
- 171:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 807              		.loc 1 171 17
- 808 04c8 0A4B     		ldr	r3, .L46+4
- 809 04ca 9B69     		ldr	r3, [r3, #24]
- 810 04cc 094A     		ldr	r2, .L46+4
- 811 04ce 43F40023 		orr	r3, r3, #524288
- 812 04d2 9361     		str	r3, [r2, #24]
- 172:Core/Src/main.c ****                 SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 813              		.loc 1 172 17
- 814 04d4 094B     		ldr	r3, .L46+12
- 815 04d6 9B69     		ldr	r3, [r3, #24]
- 816 04d8 084A     		ldr	r2, .L46+12
- 817 04da 43F48013 		orr	r3, r3, #1048576
- 818 04de 9361     		str	r3, [r2, #24]
- 173:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 819              		.loc 1 173 17
- 820 04e0 044B     		ldr	r3, .L46+4
- 821 04e2 9B69     		ldr	r3, [r3, #24]
- 822 04e4 034A     		ldr	r2, .L46+4
- 823 04e6 43F48013 		orr	r3, r3, #1048576
- 824 04ea 9361     		str	r3, [r2, #24]
- 174:Core/Src/main.c ****                 continue;
- 825              		.loc 1 174 17
- 826 04ec 1EE1     		b	.L5
- 827              	.L47:
- 828 04ee 00BF     		.align	2
- 829              	.L46:
- 830 04f0 00000000 		.word	GlobalTickCount
- 831 04f4 00040240 		.word	1073873920
- 832 04f8 00080240 		.word	1073874944
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 18
-
-
- 833 04fc 00000240 		.word	1073872896
- 834 0500 00000000 		.word	PairLedState
- 835 0504 00000000 		.word	Btn2_State
- 836              	.L18:
- 175:Core/Src/main.c ****             }
- 176:Core/Src/main.c ****             if (Btn3_State == 0) {
- 837              		.loc 1 176 28
- 838 0508 894B     		ldr	r3, .L48
- 839 050a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 840              		.loc 1 176 16
- 841 050c 002B     		cmp	r3, #0
- 842 050e 16D1     		bne	.L19
- 177:Core/Src/main.c ****                 if (Btn2_State == 0) Flicker_Led1Frequency = FLICKER_PERIOD_0_3_HZ_MS;
- 843              		.loc 1 177 32
- 844 0510 884B     		ldr	r3, .L48+4
- 845 0512 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 846              		.loc 1 177 20
- 847 0514 002B     		cmp	r3, #0
- 848 0516 04D1     		bne	.L20
- 849              		.loc 1 177 60 discriminator 1
- 850 0518 874B     		ldr	r3, .L48+8
- 851 051a 40F60552 		movw	r2, #3333
- 852 051e 1A60     		str	r2, [r3]
- 853 0520 93E0     		b	.L21
- 854              	.L20:
- 178:Core/Src/main.c ****                 else if (Btn2_State == 1) Flicker_Led1Frequency = FLICKER_PERIOD_0_8_HZ_MS;
- 855              		.loc 1 178 37
- 856 0522 844B     		ldr	r3, .L48+4
- 857 0524 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 858              		.loc 1 178 25
- 859 0526 012B     		cmp	r3, #1
- 860 0528 04D1     		bne	.L22
- 861              		.loc 1 178 65 discriminator 1
- 862 052a 834B     		ldr	r3, .L48+8
- 863 052c 40F2E242 		movw	r2, #1250
- 864 0530 1A60     		str	r2, [r3]
- 865 0532 8AE0     		b	.L21
- 866              	.L22:
- 179:Core/Src/main.c ****                 else Flicker_Led1Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 867              		.loc 1 179 44
- 868 0534 804B     		ldr	r3, .L48+8
- 869 0536 40F2CA22 		movw	r2, #714
- 870 053a 1A60     		str	r2, [r3]
- 871 053c 85E0     		b	.L21
- 872              	.L19:
- 180:Core/Src/main.c ****             }
- 181:Core/Src/main.c ****             else if (Btn3_State == 1){
- 873              		.loc 1 181 33
- 874 053e 7C4B     		ldr	r3, .L48
- 875 0540 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 876              		.loc 1 181 21
- 877 0542 012B     		cmp	r3, #1
- 878 0544 16D1     		bne	.L23
- 182:Core/Src/main.c ****                 if (Btn2_State == 0) Flicker_Led2Frequency = FLICKER_PERIOD_0_3_HZ_MS;
- 879              		.loc 1 182 32
- 880 0546 7B4B     		ldr	r3, .L48+4
- 881 0548 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 19
-
-
- 882              		.loc 1 182 20
- 883 054a 002B     		cmp	r3, #0
- 884 054c 04D1     		bne	.L24
- 885              		.loc 1 182 60 discriminator 1
- 886 054e 7B4B     		ldr	r3, .L48+12
- 887 0550 40F60552 		movw	r2, #3333
- 888 0554 1A60     		str	r2, [r3]
- 889 0556 78E0     		b	.L21
- 890              	.L24:
- 183:Core/Src/main.c ****                 else if (Btn2_State == 1) Flicker_Led2Frequency = FLICKER_PERIOD_0_8_HZ_MS;
- 891              		.loc 1 183 37
- 892 0558 764B     		ldr	r3, .L48+4
- 893 055a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 894              		.loc 1 183 25
- 895 055c 012B     		cmp	r3, #1
- 896 055e 04D1     		bne	.L25
- 897              		.loc 1 183 65 discriminator 1
- 898 0560 764B     		ldr	r3, .L48+12
- 899 0562 40F2E242 		movw	r2, #1250
- 900 0566 1A60     		str	r2, [r3]
- 901 0568 6FE0     		b	.L21
- 902              	.L25:
- 184:Core/Src/main.c ****                 else Flicker_Led2Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 903              		.loc 1 184 44
- 904 056a 744B     		ldr	r3, .L48+12
- 905 056c 40F2CA22 		movw	r2, #714
- 906 0570 1A60     		str	r2, [r3]
- 907 0572 6AE0     		b	.L21
- 908              	.L23:
- 185:Core/Src/main.c ****             }
- 186:Core/Src/main.c ****             else if (Btn3_State == 2){
- 909              		.loc 1 186 33
- 910 0574 6E4B     		ldr	r3, .L48
- 911 0576 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 912              		.loc 1 186 21
- 913 0578 022B     		cmp	r3, #2
- 914 057a 16D1     		bne	.L26
- 187:Core/Src/main.c ****                 if (Btn2_State == 0) Flicker_Led3Frequency = FLICKER_PERIOD_0_3_HZ_MS;
- 915              		.loc 1 187 32
- 916 057c 6D4B     		ldr	r3, .L48+4
- 917 057e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 918              		.loc 1 187 20
- 919 0580 002B     		cmp	r3, #0
- 920 0582 04D1     		bne	.L27
- 921              		.loc 1 187 60 discriminator 1
- 922 0584 6E4B     		ldr	r3, .L48+16
- 923 0586 40F60552 		movw	r2, #3333
- 924 058a 1A60     		str	r2, [r3]
- 925 058c 5DE0     		b	.L21
- 926              	.L27:
- 188:Core/Src/main.c ****                 else if (Btn2_State == 1) Flicker_Led3Frequency = FLICKER_PERIOD_0_8_HZ_MS;
- 927              		.loc 1 188 37
- 928 058e 694B     		ldr	r3, .L48+4
- 929 0590 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 930              		.loc 1 188 25
- 931 0592 012B     		cmp	r3, #1
- 932 0594 04D1     		bne	.L28
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 20
-
-
- 933              		.loc 1 188 65 discriminator 1
- 934 0596 6A4B     		ldr	r3, .L48+16
- 935 0598 40F2E242 		movw	r2, #1250
- 936 059c 1A60     		str	r2, [r3]
- 937 059e 54E0     		b	.L21
- 938              	.L28:
- 189:Core/Src/main.c ****                 else Flicker_Led3Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 939              		.loc 1 189 44
- 940 05a0 674B     		ldr	r3, .L48+16
- 941 05a2 40F2CA22 		movw	r2, #714
- 942 05a6 1A60     		str	r2, [r3]
- 943 05a8 4FE0     		b	.L21
- 944              	.L26:
- 190:Core/Src/main.c ****             }
- 191:Core/Src/main.c ****             else if (Btn3_State == 3){
- 945              		.loc 1 191 33
- 946 05aa 614B     		ldr	r3, .L48
- 947 05ac 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 948              		.loc 1 191 21
- 949 05ae 032B     		cmp	r3, #3
- 950 05b0 16D1     		bne	.L29
- 192:Core/Src/main.c ****                 if (Btn2_State == 0) Flicker_Led4Frequency = FLICKER_PERIOD_0_3_HZ_MS;
- 951              		.loc 1 192 32
- 952 05b2 604B     		ldr	r3, .L48+4
- 953 05b4 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 954              		.loc 1 192 20
- 955 05b6 002B     		cmp	r3, #0
- 956 05b8 04D1     		bne	.L30
- 957              		.loc 1 192 60 discriminator 1
- 958 05ba 624B     		ldr	r3, .L48+20
- 959 05bc 40F60552 		movw	r2, #3333
- 960 05c0 1A60     		str	r2, [r3]
- 961 05c2 42E0     		b	.L21
- 962              	.L30:
- 193:Core/Src/main.c ****                 else if (Btn2_State == 1) Flicker_Led4Frequency = FLICKER_PERIOD_0_8_HZ_MS;
- 963              		.loc 1 193 37
- 964 05c4 5B4B     		ldr	r3, .L48+4
- 965 05c6 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 966              		.loc 1 193 25
- 967 05c8 012B     		cmp	r3, #1
- 968 05ca 04D1     		bne	.L31
- 969              		.loc 1 193 65 discriminator 1
- 970 05cc 5D4B     		ldr	r3, .L48+20
- 971 05ce 40F2E242 		movw	r2, #1250
- 972 05d2 1A60     		str	r2, [r3]
- 973 05d4 39E0     		b	.L21
- 974              	.L31:
- 194:Core/Src/main.c ****                 else Flicker_Led4Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 975              		.loc 1 194 44
- 976 05d6 5B4B     		ldr	r3, .L48+20
- 977 05d8 40F2CA22 		movw	r2, #714
- 978 05dc 1A60     		str	r2, [r3]
- 979 05de 34E0     		b	.L21
- 980              	.L29:
- 195:Core/Src/main.c ****             }
- 196:Core/Src/main.c ****             else if (Btn3_State == 4){
- 981              		.loc 1 196 33
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 21
-
-
- 982 05e0 534B     		ldr	r3, .L48
- 983 05e2 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 984              		.loc 1 196 21
- 985 05e4 042B     		cmp	r3, #4
- 986 05e6 16D1     		bne	.L32
- 197:Core/Src/main.c ****                 if (Btn2_State == 0) Flicker_Led5Frequency = FLICKER_PERIOD_0_3_HZ_MS;
- 987              		.loc 1 197 32
- 988 05e8 524B     		ldr	r3, .L48+4
- 989 05ea 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 990              		.loc 1 197 20
- 991 05ec 002B     		cmp	r3, #0
- 992 05ee 04D1     		bne	.L33
- 993              		.loc 1 197 60 discriminator 1
- 994 05f0 554B     		ldr	r3, .L48+24
- 995 05f2 40F60552 		movw	r2, #3333
- 996 05f6 1A60     		str	r2, [r3]
- 997 05f8 27E0     		b	.L21
- 998              	.L33:
- 198:Core/Src/main.c ****                 else if (Btn2_State == 1) Flicker_Led5Frequency = FLICKER_PERIOD_0_8_HZ_MS;
- 999              		.loc 1 198 37
- 1000 05fa 4E4B     		ldr	r3, .L48+4
- 1001 05fc 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 1002              		.loc 1 198 25
- 1003 05fe 012B     		cmp	r3, #1
- 1004 0600 04D1     		bne	.L34
- 1005              		.loc 1 198 65 discriminator 1
- 1006 0602 514B     		ldr	r3, .L48+24
- 1007 0604 40F2E242 		movw	r2, #1250
- 1008 0608 1A60     		str	r2, [r3]
- 1009 060a 1EE0     		b	.L21
- 1010              	.L34:
- 199:Core/Src/main.c ****                 else Flicker_Led5Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 1011              		.loc 1 199 44
- 1012 060c 4E4B     		ldr	r3, .L48+24
- 1013 060e 40F2CA22 		movw	r2, #714
- 1014 0612 1A60     		str	r2, [r3]
- 1015 0614 19E0     		b	.L21
- 1016              	.L32:
- 200:Core/Src/main.c ****             }
- 201:Core/Src/main.c ****             else if (Btn3_State == 5){
- 1017              		.loc 1 201 33
- 1018 0616 464B     		ldr	r3, .L48
- 1019 0618 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 1020              		.loc 1 201 21
- 1021 061a 052B     		cmp	r3, #5
- 1022 061c 15D1     		bne	.L21
- 202:Core/Src/main.c ****                 if (Btn2_State == 0) Flicker_Led6Frequency = FLICKER_PERIOD_0_3_HZ_MS;
- 1023              		.loc 1 202 32
- 1024 061e 454B     		ldr	r3, .L48+4
- 1025 0620 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 1026              		.loc 1 202 20
- 1027 0622 002B     		cmp	r3, #0
- 1028 0624 04D1     		bne	.L35
- 1029              		.loc 1 202 60 discriminator 1
- 1030 0626 494B     		ldr	r3, .L48+28
- 1031 0628 40F60552 		movw	r2, #3333
- 1032 062c 1A60     		str	r2, [r3]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 22
-
-
- 1033 062e 0CE0     		b	.L21
- 1034              	.L35:
- 203:Core/Src/main.c ****                 else if (Btn2_State == 1) Flicker_Led6Frequency = FLICKER_PERIOD_0_8_HZ_MS;
- 1035              		.loc 1 203 37
- 1036 0630 404B     		ldr	r3, .L48+4
- 1037 0632 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 1038              		.loc 1 203 25
- 1039 0634 012B     		cmp	r3, #1
- 1040 0636 04D1     		bne	.L36
- 1041              		.loc 1 203 65 discriminator 1
- 1042 0638 444B     		ldr	r3, .L48+28
- 1043 063a 40F2E242 		movw	r2, #1250
- 1044 063e 1A60     		str	r2, [r3]
- 1045 0640 03E0     		b	.L21
- 1046              	.L36:
- 204:Core/Src/main.c ****                 else Flicker_Led6Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 1047              		.loc 1 204 44
- 1048 0642 424B     		ldr	r3, .L48+28
- 1049 0644 40F2CA22 		movw	r2, #714
- 1050 0648 1A60     		str	r2, [r3]
- 1051              	.L21:
- 205:Core/Src/main.c ****             }
- 206:Core/Src/main.c ****             //if (Btn2_State == 0) FlickerFrequency = FLICKER_PERIOD_0_3_HZ_MS;
- 207:Core/Src/main.c ****             //else if (Btn2_State == 1) FlickerFrequency = FLICKER_PERIOD_0_8_HZ_MS;
- 208:Core/Src/main.c ****             //else FlickerFrequency = FLICKER_PERIOD_1_4_HZ_MS;
- 209:Core/Src/main.c ****             if (GlobalTickCount == 1){
- 1052              		.loc 1 209 33
- 1053 064a 414B     		ldr	r3, .L48+32
- 1054 064c 1B68     		ldr	r3, [r3]
- 1055              		.loc 1 209 16
- 1056 064e 012B     		cmp	r3, #1
- 1057 0650 05D1     		bne	.L37
- 210:Core/Src/main.c ****                 SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS6);
- 1058              		.loc 1 210 17
- 1059 0652 404B     		ldr	r3, .L48+36
- 1060 0654 9B69     		ldr	r3, [r3, #24]
- 1061 0656 3F4A     		ldr	r2, .L48+36
- 1062 0658 43F04003 		orr	r3, r3, #64
- 1063 065c 9361     		str	r3, [r2, #24]
- 1064              	.L37:
- 211:Core/Src/main.c ****             }
- 212:Core/Src/main.c ****             if (GlobalTickCount  == POWERON_PERIOD / 6){
- 1065              		.loc 1 212 34
- 1066 065e 3C4B     		ldr	r3, .L48+32
- 1067 0660 1B68     		ldr	r3, [r3]
- 1068              		.loc 1 212 16
- 1069 0662 B3F5FA6F 		cmp	r3, #2000
- 1070 0666 05D1     		bne	.L38
- 213:Core/Src/main.c ****                 SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS7);
- 1071              		.loc 1 213 17
- 1072 0668 3A4B     		ldr	r3, .L48+36
- 1073 066a 9B69     		ldr	r3, [r3, #24]
- 1074 066c 394A     		ldr	r2, .L48+36
- 1075 066e 43F08003 		orr	r3, r3, #128
- 1076 0672 9361     		str	r3, [r2, #24]
- 1077              	.L38:
- 214:Core/Src/main.c ****             }
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 23
-
-
- 215:Core/Src/main.c ****             if ((GlobalTickCount  == 2 * POWERON_PERIOD / 6)){
- 1078              		.loc 1 215 35
- 1079 0674 364B     		ldr	r3, .L48+32
- 1080 0676 1B68     		ldr	r3, [r3]
- 1081              		.loc 1 215 16
- 1082 0678 B3F57A6F 		cmp	r3, #4000
- 1083 067c 05D1     		bne	.L39
- 216:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS5);  
- 1084              		.loc 1 216 17
- 1085 067e 364B     		ldr	r3, .L48+40
- 1086 0680 9B69     		ldr	r3, [r3, #24]
- 1087 0682 354A     		ldr	r2, .L48+40
- 1088 0684 43F02003 		orr	r3, r3, #32
- 1089 0688 9361     		str	r3, [r2, #24]
- 1090              	.L39:
- 217:Core/Src/main.c ****             } 
- 218:Core/Src/main.c ****             if (GlobalTickCount  == 3 * POWERON_PERIOD / 6){
- 1091              		.loc 1 218 34
- 1092 068a 314B     		ldr	r3, .L48+32
- 1093 068c 1B68     		ldr	r3, [r3]
- 1094              		.loc 1 218 16
- 1095 068e 41F27072 		movw	r2, #6000
- 1096 0692 9342     		cmp	r3, r2
- 1097 0694 05D1     		bne	.L40
- 219:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS3);
- 1098              		.loc 1 219 17
- 1099 0696 304B     		ldr	r3, .L48+40
- 1100 0698 9B69     		ldr	r3, [r3, #24]
- 1101 069a 2F4A     		ldr	r2, .L48+40
- 1102 069c 43F00803 		orr	r3, r3, #8
- 1103 06a0 9361     		str	r3, [r2, #24]
- 1104              	.L40:
- 220:Core/Src/main.c ****             }  
- 221:Core/Src/main.c ****             if (GlobalTickCount  == 4 * POWERON_PERIOD / 6){
- 1105              		.loc 1 221 34
- 1106 06a2 2B4B     		ldr	r3, .L48+32
- 1107 06a4 1B68     		ldr	r3, [r3]
- 1108              		.loc 1 221 16
- 1109 06a6 B3F5FA5F 		cmp	r3, #8000
- 1110 06aa 05D1     		bne	.L41
- 222:Core/Src/main.c ****                 SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BS4);
- 1111              		.loc 1 222 17
- 1112 06ac 2B4B     		ldr	r3, .L48+44
- 1113 06ae 9B69     		ldr	r3, [r3, #24]
- 1114 06b0 2A4A     		ldr	r2, .L48+44
- 1115 06b2 43F01003 		orr	r3, r3, #16
- 1116 06b6 9361     		str	r3, [r2, #24]
- 1117              	.L41:
- 223:Core/Src/main.c ****             }   
- 224:Core/Src/main.c ****             if (GlobalTickCount  == 5 * POWERON_PERIOD / 6){
- 1118              		.loc 1 224 34
- 1119 06b8 254B     		ldr	r3, .L48+32
- 1120 06ba 1B68     		ldr	r3, [r3]
- 1121              		.loc 1 224 16
- 1122 06bc 42F21072 		movw	r2, #10000
- 1123 06c0 9342     		cmp	r3, r2
- 1124 06c2 05D1     		bne	.L42
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 24
-
-
- 225:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS4);
- 1125              		.loc 1 225 17
- 1126 06c4 244B     		ldr	r3, .L48+40
- 1127 06c6 9B69     		ldr	r3, [r3, #24]
- 1128 06c8 234A     		ldr	r2, .L48+40
- 1129 06ca 43F01003 		orr	r3, r3, #16
- 1130 06ce 9361     		str	r3, [r2, #24]
- 1131              	.L42:
- 226:Core/Src/main.c ****             } 
- 227:Core/Src/main.c ****             if (GlobalTickCount  == 6 * POWERON_PERIOD / 6) {
- 1132              		.loc 1 227 34
- 1133 06d0 1F4B     		ldr	r3, .L48+32
- 1134 06d2 1B68     		ldr	r3, [r3]
- 1135              		.loc 1 227 16
- 1136 06d4 42F6E062 		movw	r2, #12000
- 1137 06d8 9342     		cmp	r3, r2
- 1138 06da 7FF49BAC 		bne	.L43
- 228:Core/Src/main.c ****                 GlobalTickCount = 0;
- 1139              		.loc 1 228 33
- 1140 06de 1C4B     		ldr	r3, .L48+32
- 1141 06e0 0022     		movs	r2, #0
- 1142 06e2 1A60     		str	r2, [r3]
- 229:Core/Src/main.c ****                 SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 1143              		.loc 1 229 17
- 1144 06e4 1B4B     		ldr	r3, .L48+36
- 1145 06e6 9B69     		ldr	r3, [r3, #24]
- 1146 06e8 1A4A     		ldr	r2, .L48+36
- 1147 06ea 43F48003 		orr	r3, r3, #4194304
- 1148 06ee 9361     		str	r3, [r2, #24]
- 230:Core/Src/main.c ****                 SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 1149              		.loc 1 230 17
- 1150 06f0 184B     		ldr	r3, .L48+36
- 1151 06f2 9B69     		ldr	r3, [r3, #24]
- 1152 06f4 174A     		ldr	r2, .L48+36
- 1153 06f6 43F40003 		orr	r3, r3, #8388608
- 1154 06fa 9361     		str	r3, [r2, #24]
- 231:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5);
- 1155              		.loc 1 231 17
- 1156 06fc 164B     		ldr	r3, .L48+40
- 1157 06fe 9B69     		ldr	r3, [r3, #24]
- 1158 0700 154A     		ldr	r2, .L48+40
- 1159 0702 43F40013 		orr	r3, r3, #2097152
- 1160 0706 9361     		str	r3, [r2, #24]
- 232:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3);
- 1161              		.loc 1 232 17
- 1162 0708 134B     		ldr	r3, .L48+40
- 1163 070a 9B69     		ldr	r3, [r3, #24]
- 1164 070c 124A     		ldr	r2, .L48+40
- 1165 070e 43F40023 		orr	r3, r3, #524288
- 1166 0712 9361     		str	r3, [r2, #24]
- 233:Core/Src/main.c ****                 SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 1167              		.loc 1 233 17
- 1168 0714 114B     		ldr	r3, .L48+44
- 1169 0716 9B69     		ldr	r3, [r3, #24]
- 1170 0718 104A     		ldr	r2, .L48+44
- 1171 071a 43F48013 		orr	r3, r3, #1048576
- 1172 071e 9361     		str	r3, [r2, #24]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 25
-
-
- 234:Core/Src/main.c ****                 SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 1173              		.loc 1 234 17
- 1174 0720 0D4B     		ldr	r3, .L48+40
- 1175 0722 9B69     		ldr	r3, [r3, #24]
- 1176 0724 0C4A     		ldr	r2, .L48+40
- 1177 0726 43F48013 		orr	r3, r3, #1048576
- 1178 072a 9361     		str	r3, [r2, #24]
- 1179              	.L5:
-  37:Core/Src/main.c ****             Flicker_Led1Frequency = FLICKER_PERIOD_1_4_HZ_MS;
- 1180              		.loc 1 37 12
- 1181 072c 72E4     		b	.L43
- 1182              	.L49:
- 1183 072e 00BF     		.align	2
- 1184              	.L48:
- 1185 0730 00000000 		.word	Btn3_State
- 1186 0734 00000000 		.word	Btn2_State
- 1187 0738 00000000 		.word	Flicker_Led1Frequency
- 1188 073c 00000000 		.word	Flicker_Led2Frequency
- 1189 0740 00000000 		.word	Flicker_Led3Frequency
- 1190 0744 00000000 		.word	Flicker_Led4Frequency
- 1191 0748 00000000 		.word	Flicker_Led5Frequency
- 1192 074c 00000000 		.word	Flicker_Led6Frequency
- 1193 0750 00000000 		.word	GlobalTickCount
- 1194 0754 00080240 		.word	1073874944
- 1195 0758 00040240 		.word	1073873920
- 1196 075c 00000240 		.word	1073872896
- 1197              		.cfi_endproc
- 1198              	.LFE130:
- 1200              		.text
- 1201              	.Letext0:
- 1202              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
- 1203              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
- 1204              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
- 1205              		.file 5 "Core/Inc/init.h"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s 			page 26
+ 184 0000 80B5     		push	{r7, lr}
+ 185              	.LCFI0:
+ 186              		.cfi_def_cfa_offset 8
+ 187              		.cfi_offset 7, -8
+ 188              		.cfi_offset 14, -4
+ 189 0002 00AF     		add	r7, sp, #0
+ 190              	.LCFI1:
+ 191              		.cfi_def_cfa_register 7
+  38:Core/Src/main.c ****     RCC_Init();
+ 192              		.loc 1 38 5
+ 193 0004 FFF7FEFF 		bl	RCC_Init
+  39:Core/Src/main.c ****     SysTick_Init();
+ 194              		.loc 1 39 5
+ 195 0008 FFF7FEFF 		bl	SysTick_Init
+  40:Core/Src/main.c ****     GPIO_Init();
+ 196              		.loc 1 40 5
+ 197 000c FFF7FEFF 		bl	GPIO_Init
+  41:Core/Src/main.c ****     DMA_Init();
+ 198              		.loc 1 41 5
+ 199 0010 FFF7FEFF 		bl	DMA_Init
+  42:Core/Src/main.c ****     ITR_Init();
+ 200              		.loc 1 42 5
+ 201 0014 FFF7FEFF 		bl	ITR_Init
+  43:Core/Src/main.c ****     ADC_Init();
+ 202              		.loc 1 43 5
+ 203 0018 FFF7FEFF 		bl	ADC_Init
+  44:Core/Src/main.c ****     TIM2_Init();
+ 204              		.loc 1 44 5
+ 205 001c FFF7FEFF 		bl	TIM2_Init
+ 206              	.L2:
+  45:Core/Src/main.c ****     while (1){
+ 207              		.loc 1 45 11
+ 208 0020 00BF     		nop
+ 209 0022 FDE7     		b	.L2
+ 210              		.cfi_endproc
+ 211              	.LFE130:
+ 213              		.text
+ 214              	.Letext0:
+ 215              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ 216              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 217              		.file 4 "Core/Inc/init.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 5
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:25     .bss.GlobalTickCount:00000000 GlobalTickCount
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:22     .bss.GlobalTickCount:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:31     .bss.LedState:00000000 LedState
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:32     .bss.LedState:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:37     .bss.Btn1_State:00000000 Btn1_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:38     .bss.Btn1_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:43     .bss.Btn2_State:00000000 Btn2_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:44     .bss.Btn2_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:49     .bss.Btn3_State:00000000 Btn3_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:50     .bss.Btn3_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:55     .bss.PairLedState:00000000 PairLedState
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:56     .bss.PairLedState:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:61     .bss.Led1_State:00000000 Led1_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:62     .bss.Led1_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:67     .bss.Led2_State:00000000 Led2_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:68     .bss.Led2_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:73     .bss.Led3_State:00000000 Led3_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:74     .bss.Led3_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:79     .bss.Led4_State:00000000 Led4_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:80     .bss.Led4_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:85     .bss.Led5_State:00000000 Led5_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:86     .bss.Led5_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:91     .bss.Led6_State:00000000 Led6_State
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:92     .bss.Led6_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:98     .data.Flicker_Led1Frequency:00000000 Flicker_Led1Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:95     .data.Flicker_Led1Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:105    .data.Flicker_Led2Frequency:00000000 Flicker_Led2Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:102    .data.Flicker_Led2Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:112    .data.Flicker_Led3Frequency:00000000 Flicker_Led3Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:109    .data.Flicker_Led3Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:119    .data.Flicker_Led4Frequency:00000000 Flicker_Led4Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:116    .data.Flicker_Led4Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:126    .data.Flicker_Led5Frequency:00000000 Flicker_Led5Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:123    .data.Flicker_Led5Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:133    .data.Flicker_Led6Frequency:00000000 Flicker_Led6Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:130    .data.Flicker_Led6Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:136    .text.main:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:142    .text.main:00000000 main
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:487    .text.main:00000264 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:502    .text.main:00000298 $t
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:830    .text.main:000004f0 $d
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:838    .text.main:00000508 $t
-C:\Users\Arthur\AppData\Local\Temp\ccpQwcKa.s:1185   .text.main:00000730 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:25     .bss.GlobalTickCount:00000000 GlobalTickCount
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:22     .bss.GlobalTickCount:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:31     .bss.LedState:00000000 LedState
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:32     .bss.LedState:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:37     .bss.Btn1_State:00000000 Btn1_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:38     .bss.Btn1_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:43     .bss.Btn2_State:00000000 Btn2_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:44     .bss.Btn2_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:49     .bss.Btn3_State:00000000 Btn3_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:50     .bss.Btn3_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:55     .bss.PairLedState:00000000 PairLedState
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:56     .bss.PairLedState:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:61     .bss.Led1_State:00000000 Led1_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:62     .bss.Led1_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:67     .bss.Led2_State:00000000 Led2_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:68     .bss.Led2_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:73     .bss.Led3_State:00000000 Led3_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:74     .bss.Led3_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:79     .bss.Led4_State:00000000 Led4_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:80     .bss.Led4_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:85     .bss.Led5_State:00000000 Led5_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:86     .bss.Led5_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:91     .bss.Led6_State:00000000 Led6_State
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:92     .bss.Led6_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:97     .bss.Mode_Led1:00000000 Mode_Led1
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:98     .bss.Mode_Led1:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:103    .bss.Mode_Led2:00000000 Mode_Led2
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:104    .bss.Mode_Led2:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:109    .bss.Mode_Led3:00000000 Mode_Led3
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:110    .bss.Mode_Led3:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:115    .bss.Mode_Led4:00000000 Mode_Led4
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:116    .bss.Mode_Led4:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:121    .bss.Mode_Led5:00000000 Mode_Led5
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:122    .bss.Mode_Led5:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:127    .bss.Mode_Led6:00000000 Mode_Led6
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:128    .bss.Mode_Led6:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:134    .data.Flicker_Led1Frequency:00000000 Flicker_Led1Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:131    .data.Flicker_Led1Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:141    .data.Flicker_Led2Frequency:00000000 Flicker_Led2Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:138    .data.Flicker_Led2Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:148    .data.Flicker_Led3Frequency:00000000 Flicker_Led3Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:145    .data.Flicker_Led3Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:155    .data.Flicker_Led4Frequency:00000000 Flicker_Led4Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:152    .data.Flicker_Led4Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:162    .data.Flicker_Led5Frequency:00000000 Flicker_Led5Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:159    .data.Flicker_Led5Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:169    .data.Flicker_Led6Frequency:00000000 Flicker_Led6Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:166    .data.Flicker_Led6Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:172    .text.main:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:178    .text.main:00000000 main
 
 UNDEFINED SYMBOLS
-GPIO_Init
 RCC_Init
-ITR_Init
 SysTick_Init
+GPIO_Init
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 6
+
+
+DMA_Init
+ITR_Init
+ADC_Init
+TIM2_Init

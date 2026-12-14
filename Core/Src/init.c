@@ -56,10 +56,10 @@ void RCC_Init(void){
     // HSE (кварцевый генератор) - частота 4 МГц
     SET_BIT(RCC->PLLCFGR, RCC_PLLCFGR_PLLSRC_HSE);
     // Делим входную частоту на 4 (частота 1 МГц)
-    MODIFY_REG(RCC->PLLCFGR, RCC_PLLCFGR_PLLM, RCC_PLLCFGR_PLLM_2);
-    // Умножаем частоту на PLL на 180 (частота 180 МГц)
-    MODIFY_REG(RCC->PLLCFGR, RCC_PLLCFGR_PLLN_Msk, RCC_PLLCFGR_PLLN_2 | RCC_PLLCFGR_PLLN_4 | RCC_PLLCFGR_PLLN_5 | RCC_PLLCFGR_PLLN_7);
-    // Делим получившуюся частоту на 2 (частота 90 МГц)
+    MODIFY_REG(RCC->PLLCFGR, RCC_PLLCFGR_PLLM, 8U << RCC_PLLCFGR_PLLM_Pos);
+    // Умножаем частоту на PLL на 360 (частота 360 МГц)
+    MODIFY_REG(RCC->PLLCFGR, RCC_PLLCFGR_PLLN_Msk, 360U << RCC_PLLCFGR_PLLN_Pos);
+    // Делим получившуюся частоту на 2 (частота 180 МГц) для перефиреции
     CLEAR_BIT(RCC->PLLCFGR, RCC_PLLCFGR_PLLP_Msk);
     // Запускаем модуль PLL!
     SET_BIT(RCC->CR, RCC_CR_PLLON);
@@ -73,7 +73,7 @@ void RCC_Init(void){
     // Выбираем PLL в качестве системной частоты (System clock)
     // Чтобы это сделать необходимо занести значение 10 в
     // бит RCC_CFGR_SW
-    MODIFY_REG(RCC->CFGR, RCC_CFGR_SW, RCC_CFGR_SW_PLL);MODIFY_REG(RCC->CFGR, RCC_CFGR_SW, RCC_CFGR_SW_PLL);
+    MODIFY_REG(RCC->CFGR, RCC_CFGR_SW, RCC_CFGR_SW_PLL);
     // Теперь настраиваем предделитель шины AHB1
     // В нашем случае делим на 1, так как делить частоту нет 
     // необходимости
@@ -84,14 +84,6 @@ void RCC_Init(void){
     // Теперь настраиваем частоту для шины APB2.
     // В нашем случае делим на 2 (90 МГц), т. к. на эту шину нельзя подавать большую частоту
     MODIFY_REG(RCC->CFGR, RCC_CFGR_PPRE2, RCC_CFGR_PPRE2_DIV2); 
-    // Теперь настраиваем предделитель для выхода
-    // MCO2 (PC9). В нашем случае предделитель равен 5,
-    // чтобы осциллограф смог считать значения
-    MODIFY_REG(RCC->CFGR, RCC_CFGR_MCO2PRE, RCC_CFGR_MCO2PRE_Msk);
-    // Ну и теперь настраиваем источник тактирования MCO2 на
-    // System CLock
-    CLEAR_BIT(RCC->CFGR, RCC_CFGR_MCO2);
-
 
     // Последнее, что надо настроить - количество циклов задержки при 
     // обращении к FLASH-памяти.
@@ -101,7 +93,30 @@ void RCC_Init(void){
     MODIFY_REG(FLASH->ACR, FLASH_ACR_LATENCY, FLASH_ACR_LATENCY_5WS);
 }
 
- /**
+/**
+ * @brief Настройка системного таймера
+ */
+void SysTick_Init(void){
+    // На всякий случай отключаем таймер
+    CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_ENABLE_Msk);
+    //Разрешаем генерерировать прерывания 
+    SET_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
+    // Устанавливаем источник тактирования
+    // AHB без деления
+    SET_BIT(SysTick->CTRL, SysTick_CTRL_CLKSOURCE_Msk);SET_BIT(SysTick->CTRL, SysTick_CTRL_CLKSOURCE_Msk);
+    // Устанавливаем начальное значение таймера
+    // Так как частота AHB составляет 180 МГц, а
+    // мы хотим, чтобы частота срабатываниия таймемра
+    // была, например, 1 кГц, мы должны
+    // установить значение 180 000 - 1
+    MODIFY_REG(SysTick->LOAD, SysTick_LOAD_RELOAD_Msk, 179999 << SysTick_LOAD_RELOAD_Pos);
+    // Очищаем текущее значение таймера, а вместе
+    // с этим очищает и флаг COUNTFLAG в
+    // регистре STK_CTRL
+    SET_BIT(SysTick->CTRL, SysTick_CTRL_ENABLE_Msk);
+}
+
+/**
   * @brief Настройка тактирования периферии GPIO
   */
 void GPIO_Init(void){
@@ -109,47 +124,90 @@ void GPIO_Init(void){
     SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOBEN | RCC_AHB1ENR_GPIOCEN);
     
     // Настраиваем светодиоды на выход
-    MODIFY_REG(GPIOC->MODER, GPIO_MODER_MODER6_Msk, GPIO_MODER_MODER6_0); // PC6
-    MODIFY_REG(GPIOC->MODER, GPIO_MODER_MODER7_Msk, GPIO_MODER_MODER7_0); // PC7
-    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER5_Msk, GPIO_MODER_MODER5_0); // PB5
-    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER3_Msk, GPIO_MODER_MODER3_0); // PB3
-    MODIFY_REG(GPIOA->MODER, GPIO_MODER_MODER4_Msk, GPIO_MODER_MODER4_0); // PA4
-    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER4_Msk, GPIO_MODER_MODER4_0); // PB4
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER0_Msk, GPIO_MODER_MODER0_0);   // PB0  - Автоматический режим
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER1_Msk, GPIO_MODER_MODER1_0);   // PB1  - Состояние системы
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER7_Msk, GPIO_MODER_MODER7_0);   // PB7  - Ручной режим
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER13_Msk, GPIO_MODER_MODER13_0); // PB13 - Состояние режима настройки
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER14_Msk, GPIO_MODER_MODER14_0); // PA14 - Экономичный режим
+    MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER15_Msk, GPIO_MODER_MODER15_0); // PB15 - Имитация насоса
+    
     // Настраиваем кнопки на вход
-    CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODER15_Msk);                      // PB15
-    CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODER13_Msk);                      // PB13
-    CLEAR_BIT(GPIOB->MODER, GPIO_MODER_MODER12_Msk);                      // PB12
- 
+    CLEAR_BIT(GPIOA->MODER, GPIO_MODER_MODER5_Msk);                         // PA5  - Кнопка "Mode"
+    CLEAR_BIT(GPIOA->MODER, GPIO_MODER_MODER6_Msk);                         // PA6  - Кнопка "Settings"
+    CLEAR_BIT(GPIOC->MODER, GPIO_MODER_MODER13_Msk);                        // PC13 - Кнопка "Manual"
+
+    // Настройка каналов АЦП
+    MODIFY_REG(GPIOA->MODER, GPIO_MODER_MODER0_Msk, GPIO_MODER_MODER0_0 | GPIO_MODER_MODER0_1);   // PA0 - датчик влажности
+    MODIFY_REG(GPIOA->MODER, GPIO_MODER_MODER3_Msk, GPIO_MODER_MODER3_0 | GPIO_MODER_MODER3_1);   // PA3 - потенциометр
+
     // Регистр OTYPER для светодиодов в Push-Pull
-    CLEAR_BIT(GPIOC->OTYPER, GPIO_OTYPER_OT6);
-    CLEAR_BIT(GPIOC->OTYPER, GPIO_OTYPER_OT7);
-    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT5);
-    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT3);
-    CLEAR_BIT(GPIOA->OTYPER, GPIO_OTYPER_OT4);
-    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT4);
+    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT0);
+    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT1);
+    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT7);
+    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT13);
+    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT14);
+    CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT15);
 
     // Настраиваем скорость работы каждого светодиода. Средняя скорость - 01
-    MODIFY_REG(GPIOC->OSPEEDR, GPIO_OSPEEDR_OSPEED6_Msk, GPIO_OSPEEDR_OSPEED6_0);
-    MODIFY_REG(GPIOC->OSPEEDR, GPIO_OSPEEDR_OSPEED7_Msk, GPIO_OSPEEDR_OSPEED7_0);
-    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED5_Msk, GPIO_OSPEEDR_OSPEED5_0);
-    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED3_Msk, GPIO_OSPEEDR_OSPEED3_0);
-    MODIFY_REG(GPIOA->OSPEEDR, GPIO_OSPEEDR_OSPEED4_Msk, GPIO_OSPEEDR_OSPEED4_0);
-    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED4_Msk, GPIO_OSPEEDR_OSPEED4_0);
+    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED0_Msk, GPIO_OSPEEDR_OSPEED0_0);
+    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED1_Msk, GPIO_OSPEEDR_OSPEED1_0);
+    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED7_Msk, GPIO_OSPEEDR_OSPEED7_0);
+    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED13_Msk, GPIO_OSPEEDR_OSPEED13_0);
+    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED14_Msk, GPIO_OSPEEDR_OSPEED14_0);
+    MODIFY_REG(GPIOB->OSPEEDR, GPIO_OSPEEDR_OSPEED15_Msk, GPIO_OSPEEDR_OSPEED15_0);
 
 
     // Убираем подтягивающие резисторы как у светодиодов
     // У кнопок ставим стягивающие  резисторы (Pull Down)
-    CLEAR_BIT(GPIOC->PUPDR, GPIO_PUPDR_PUPD6_Msk);
-    CLEAR_BIT(GPIOC->PUPDR, GPIO_PUPDR_PUPD7_Msk);
-    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD5_Msk);
-    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD3_Msk);
-    CLEAR_BIT(GPIOA->PUPDR, GPIO_PUPDR_PUPD4_Msk);
-    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD4_Msk);
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD0_Msk);
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD1_Msk);
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD7_Msk);
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD13_Msk);
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD14_Msk);
+    CLEAR_BIT(GPIOB->PUPDR, GPIO_PUPDR_PUPD15_Msk);
     //
-    MODIFY_REG(GPIOB->PUPDR, GPIO_PUPDR_PUPD15_Msk, GPIO_PUPDR_PUPD15_1);
-    MODIFY_REG(GPIOB->PUPDR, GPIO_PUPDR_PUPD13_Msk, GPIO_PUPDR_PUPD13_1);
-    MODIFY_REG(GPIOB->PUPDR, GPIO_PUPDR_PUPD12_Msk, GPIO_PUPDR_PUPD12_1);
+    MODIFY_REG(GPIOA->PUPDR, GPIO_PUPDR_PUPD5_Msk, GPIO_PUPDR_PUPD5_1);
+    MODIFY_REG(GPIOA->PUPDR, GPIO_PUPDR_PUPD6_Msk, GPIO_PUPDR_PUPD6_1);
+    MODIFY_REG(GPIOC->PUPDR, GPIO_PUPDR_PUPD13_Msk, GPIO_PUPDR_PUPD13_1);
  }
+
+
+/**
+ * @brief Настройка работы DMA
+ */
+void DMA_Init(void){
+    // С ADC1, который используется в работе, читает информацию только DMA2,
+    // поэтому необходимо включить тактирование DMA
+    RCC->AHB1ENR |= RCC_AHB1ENR_DMA2EN;
+
+    // Считывание данных будет происходит по потоку 0 (Stream 0)
+    // Перед настройкой канала, его необходимо сначала отключить
+    CLEAR_BIT(DMA2_Stream0->CR, DMA_SxCR_EN);
+    while(READ_BIT(DMA2_Stream0->CR, DMA_SxCR_EN) != RESET);
+
+    // Сбрасываем все флаги прерываний для Stream0
+    DMA2->LIFCR = DMA_LIFCR_CTCIF0 | DMA_LIFCR_CHTIF0 | 
+                  DMA_LIFCR_CTEIF0 | DMA_LIFCR_CDMEIF0 | DMA_LIFCR_CFEIF0;
+
+    // Указываем адреса обработки и количество данных 
+    DMA2_Stream0->PAR = (uint32_t)&(ADC1->DR);  // Адрес периферии (регистр, в котором хранится результат преобразований АЦП)
+    DMA2_Stream0->M0AR = (uint32_t)adc_buf;     // Адрес буфера в памяти (куда записывать данные)
+    DMA2_Stream0->NDTR = 2;                     // Количество данных для отправки (один с датчика, второй - с потенциометра)
+
+    // Настройка регистра управления CR
+    DMA2_Stream0->CR = 
+        (0U << DMA_SxCR_CHSEL_Pos)  |   // Выбор канала 0 для чтения ADC1
+        DMA_SxCR_MSIZE_0            |   // Размер отправляемых данных в памяти - 16 бит
+        DMA_SxCR_PSIZE_0            |   // Размер получаемых данных с периферии (АЦП) - 16 бит
+        DMA_SxCR_MINC               |   // Включаем режим инкрементирования сигнала для последовательной записи значений в массив
+        DMA_SxCR_CIRC               |   // Запускаем циклический режим. Если данных нет, DMA переходит в режим ожидания
+        DMA_SxCR_TCIE;                  // Включаем прерывание при полной передаче данных
+        // Примечание: DIR[1:0] = 00 (Peripheral-to-memory) стоит по умолчанию
+        // PINC = 0 (адрес ADC1->DR не меняется) стоит по умолчанию
+
+    // Включение потока 0 у DMA2
+    DMA2_Stream0->CR |= DMA_SxCR_EN;
+    }
 
 /**
 *   @brief Настройка регистров прерывания
@@ -184,7 +242,7 @@ void ITR_Init(void){
     // переходим к настройке регистров внутреннего контроллера
     // прерываний NVIC
     NVIC_SetPriority(EXTI15_10_IRQn,
-         NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
+         NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 1, 0));
     // А теперь по порядку разбираемм, что вверху происходит
     // Первое: функция  NVIC_SetPriority устанавливает приоритет выполнения соответствующему прерыванию
     // В нее необходимо передать номер прерывания и приоритет, который мы присвоим прерыванию
@@ -195,31 +253,81 @@ void ITR_Init(void){
     // и последний аргумент - это значение субприоритета. Я так и не понял, что это
     // Применив такую конфигурацию, мы точно можем сказать, что наше прерывание может прервать только прерывания самой
     // системы, которое вызывается самим процессором (?)
+    
+    // Настройка приоритета DMA2. Считывание данных извне стоит выше по
+    // приоритету нежели обработка нажатий кнопки
+    NVIC_SetPriority(DMA2_Stream0_IRQn,
+         NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
 
     // Ну и теперь прерывание нужно сделать активным
     NVIC_EnableIRQ(EXTI15_10_IRQn);
+    NVIC_EnableIRQ(DMA2_Stream0_IRQn);
 
 }
 
 /**
- * @brief Настройка системного таймера
- */
-void SysTick_Init(void){
-    // На всякий случай отключаем таймер
-    CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_ENABLE_Msk);
-    //Разрешаем генерерировать прерывания 
-    SET_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
-    // Устанавливаем источник тактирования
-    // AHB без деления
-    SET_BIT(SysTick->CTRL, SysTick_CTRL_CLKSOURCE_Msk);SET_BIT(SysTick->CTRL, SysTick_CTRL_CLKSOURCE_Msk);
-    // Устанавливаем начальное значение таймера
-    // Так как частота AHB составляет 180 МГц, а
-    // мы хотим, чтобы частота срабатываниия таймемра
-    // была, например, 1 кГц, мы должны
-    // установить значение 180 000 - 1
-    MODIFY_REG(SysTick->LOAD, SysTick_LOAD_RELOAD_Msk, 179999 << SysTick_LOAD_RELOAD_Pos);
-    // Очищаем текущее значение таймера, а вместе
-    // с этим очищает и флаг COUNTFLAG в
-    // регистре STK_CTRL
-    SET_BIT(SysTick->CTRL, SysTick_CTRL_ENABLE_Msk);
+ * @brief Настройка работы АЦП
+ * */
+void ADC_Init(void){
+    // Включаем тактирование АЦП (ADC1)
+    RCC->APB2ENR |= RCC_APB2ENR_ADC1EN;
+
+    // Настройка предделителя на АЦп (не более 36 МГц)
+    // При максимальной частоте шины APB2 90 МГц, то предделитель должен быть равен 4
+    MODIFY_REG(ADC->CCR, ADC_CCR_ADCPRE_Msk, ADC_CCR_ADCPRE_0);
+
+    // Настраиваем время выборки (Sample Time)
+    // Возьмем 84 цикла. С системными тактами получается 96 циклов
+    MODIFY_REG(ADC1->SMPR2, ADC_SMPR2_SMP0_Msk | ADC_SMPR2_SMP1_Msk, (4U << ADC_SMPR2_SMP0_Pos) | (4U << ADC_SMPR2_SMP1_Pos));
+
+    // Настраиваем количество преобразований: N - 1
+    MODIFY_REG(ADC1->SQR1, ADC_SQR1_L, 1U << ADC_SQR1_L_Pos);
+
+    // Настраиваем порядок опроса: сначала датчик (PA0), затем потенциометр (PA1)
+    ADC1->SQR3 = 0;
+    ADC1->SQR3 |= (0U << ADC_SQR3_SQ1_Pos) | (3U << ADC_SQR3_SQ2_Pos);
+
+    // Настраиваем режим сканирование: опрос всех каналов в указанном порядке
+    ADC1->CR1 = ADC_CR1_SCAN;
+
+    // Устанавливаем разрешение на работу с DMA и продолжение запросов DMA
+    ADC1->CR2 = ADC_CR2_DMA | ADC_CR2_DDS | 
+        (6U << ADC_CR2_EXTSEL_Pos)        |     // Запуск преобразования: 0110 = TIM2_TRGO
+        ADC_CR2_EXTEN_0;                        // Разрешаем внешний запуск по фронту
+    
+    // Включаем АЦП
+    ADC1->CR2 |= ADC_CR2_ADON;
 }
+
+/**
+ * @brief Настройка таймера TIM2 для запуска преобразований на АЦП
+ */
+void TIM2_Init(void){
+    // Включаем тактирование таймера TIM2
+    RCC->APB1ENR |= RCC_APB1ENR_TIM2EN;
+
+    // Останавливаем таймер перед найстройкой
+    CLEAR_BIT(TIM2->CR1, TIM_CR1_CEN);
+
+    // Настройка предделителя: SYSCLK = 180 МГЦ
+    // На APB2 приходит 45 МГц, следовательно, частота TIM2 - 90 МГц
+    // Устанавливаем предделитель на 90, а значение в ARR - 999
+    TIM2->PSC = 90 - 1;
+    TIM2->ARR = 1000 - 1;
+
+    // Настраиваем выходной триггер на генерацию события (Event)
+    MODIFY_REG(TIM2->CR2, TIM_CR2_MMS, TIM_CR2_MMS_1);
+
+    // Генерируем программное событие, чтобы установлены значения
+    // предделителя и ARR подгрузились
+    TIM2->EGR |= TIM_EGR_UG;
+
+    // Запуск таймера
+    TIM2->CR1 |= TIM_CR1_CEN;
+}
+ 
+
+
+
+
+

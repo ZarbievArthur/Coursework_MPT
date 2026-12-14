@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 1
   69              		.section	.text.EXTI15_10_IRQHandler,"ax",%progbits
   70              		.align	1
   71              		.global	EXTI15_10_IRQHandler
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 2
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 2
 
 
   72              		.syntax unified
@@ -90,61 +90,68 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 1
   22:Core/Src/it_handlers.c **** extern uint8_t Led5_State;
   23:Core/Src/it_handlers.c **** extern uint8_t Led6_State;
   24:Core/Src/it_handlers.c **** 
-  25:Core/Src/it_handlers.c **** uint32_t Flicker_Led1Count;              // Счетчик для включения и выклю�
-  26:Core/Src/it_handlers.c **** uint32_t Flicker_Led2Count;              // Счетчик для включения и выклю�
-  27:Core/Src/it_handlers.c **** uint32_t Flicker_Led3Count;              // Счетчик для включения и выклю�
-  28:Core/Src/it_handlers.c **** uint32_t Flicker_Led4Count;              // Счетчик для включения и выклю�
-  29:Core/Src/it_handlers.c **** uint32_t Flicker_Led5Count;              // Счетчик для включения и выклю�
-  30:Core/Src/it_handlers.c **** uint32_t Flicker_Led6Count;              // Счетчик для включения и выклю�
+  25:Core/Src/it_handlers.c **** extern uint8_t Mode_Led1;
+  26:Core/Src/it_handlers.c **** extern uint8_t Mode_Led2;
+  27:Core/Src/it_handlers.c **** extern uint8_t Mode_Led3;
+  28:Core/Src/it_handlers.c **** extern uint8_t Mode_Led4;
+  29:Core/Src/it_handlers.c **** extern uint8_t Mode_Led5;
+  30:Core/Src/it_handlers.c **** extern uint8_t Mode_Led6;
   31:Core/Src/it_handlers.c **** 
-  32:Core/Src/it_handlers.c **** /**
-  33:Core/Src/it_handlers.c ****  * @brief Исключение при нажатии кнопки на PC13
-  34:Core/Src/it_handlers.c ****  */
-  35:Core/Src/it_handlers.c **** #define DELAY_BUTTON_FILTER 500
-  36:Core/Src/it_handlers.c **** uint16_t ExternInterruptTickCount;
-  37:Core/Src/it_handlers.c **** void EXTI15_10_IRQHandler(void)
-  38:Core/Src/it_handlers.c **** {
-  78              		.loc 1 38 1
+  32:Core/Src/it_handlers.c **** uint32_t Flicker_Led1Count;              // Счетчик для включения и выклю�
+  33:Core/Src/it_handlers.c **** uint32_t Flicker_Led2Count;              // Счетчик для включения и выклю�
+  34:Core/Src/it_handlers.c **** uint32_t Flicker_Led3Count;              // Счетчик для включения и выклю�
+  35:Core/Src/it_handlers.c **** uint32_t Flicker_Led4Count;              // Счетчик для включения и выклю�
+  36:Core/Src/it_handlers.c **** uint32_t Flicker_Led5Count;              // Счетчик для включения и выклю�
+  37:Core/Src/it_handlers.c **** uint32_t Flicker_Led6Count;              // Счетчик для включения и выклю�
+  38:Core/Src/it_handlers.c **** 
+  39:Core/Src/it_handlers.c **** /**
+  40:Core/Src/it_handlers.c ****  * @brief Исключение при нажатии кнопки на PC13
+  41:Core/Src/it_handlers.c ****  */
+  42:Core/Src/it_handlers.c **** #define DELAY_BUTTON_FILTER 500
+  43:Core/Src/it_handlers.c **** uint16_t ExternInterruptTickCount;
+  44:Core/Src/it_handlers.c **** void EXTI15_10_IRQHandler(void)
+  45:Core/Src/it_handlers.c **** {
+  78              		.loc 1 45 1
   79              		.cfi_startproc
   80              		@ args = 0, pretend = 0, frame = 0
   81              		@ frame_needed = 1, uses_anonymous_args = 0
   82              		@ link register save eliminated.
   83 0000 80B4     		push	{r7}
   84              	.LCFI0:
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 3
+
+
   85              		.cfi_def_cfa_offset 4
   86              		.cfi_offset 7, -4
   87 0002 00AF     		add	r7, sp, #0
   88              	.LCFI1:
   89              		.cfi_def_cfa_register 7
-  39:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR15) {
-  90              		.loc 1 39 13
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 3
-
-
-  91 0004 3C4B     		ldr	r3, .L8
+  46:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR15) {
+  90              		.loc 1 46 13
+  91 0004 734B     		ldr	r3, .L14
   92 0006 5B69     		ldr	r3, [r3, #20]
-  93              		.loc 1 39 18
+  93              		.loc 1 46 18
   94 0008 03F40043 		and	r3, r3, #32768
-  95              		.loc 1 39 8
+  95              		.loc 1 46 8
   96 000c 002B     		cmp	r3, #0
   97 000e 30D0     		beq	.L2
-  40:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR15;
-  98              		.loc 1 40 13
-  99 0010 394B     		ldr	r3, .L8
- 100              		.loc 1 40 18
+  47:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR15;
+  98              		.loc 1 47 13
+  99 0010 704B     		ldr	r3, .L14
+ 100              		.loc 1 47 18
  101 0012 4FF40042 		mov	r2, #32768
  102 0016 5A61     		str	r2, [r3, #20]
-  41:Core/Src/it_handlers.c **** 
-  42:Core/Src/it_handlers.c ****         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда п
- 103              		.loc 1 42 38
- 104 0018 384B     		ldr	r3, .L8+4
+  48:Core/Src/it_handlers.c **** 
+  49:Core/Src/it_handlers.c ****         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда п
+ 103              		.loc 1 49 38
+ 104 0018 6F4B     		ldr	r3, .L14+4
  105 001a 1B88     		ldrh	r3, [r3]
- 106              		.loc 1 42 12
+ 106              		.loc 1 49 12
  107 001c B3F5FA7F 		cmp	r3, #500
  108 0020 27D3     		bcc	.L2
-  43:Core/Src/it_handlers.c ****             Btn1_State = !Btn1_State;       // Просто меняем режим
- 109              		.loc 1 43 26
- 110 0022 374B     		ldr	r3, .L8+8
+  50:Core/Src/it_handlers.c ****             Btn1_State = !Btn1_State;       // Просто меняем режим
+ 109              		.loc 1 50 26
+ 110 0022 6E4B     		ldr	r3, .L14+8
  111 0024 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
  112 0026 002B     		cmp	r3, #0
  113 0028 0CBF     		ite	eq
@@ -152,1322 +159,1503 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 1
  115 002c 0023     		movne	r3, #0
  116 002e DBB2     		uxtb	r3, r3
  117 0030 1A46     		mov	r2, r3
- 118              		.loc 1 43 24
- 119 0032 334B     		ldr	r3, .L8+8
+ 118              		.loc 1 50 24
+ 119 0032 6A4B     		ldr	r3, .L14+8
  120 0034 1A70     		strb	r2, [r3]
-  44:Core/Src/it_handlers.c ****             Btn2_State = 0;                 // Для плавного регулирования �
- 121              		.loc 1 44 24
- 122 0036 334B     		ldr	r3, .L8+12
+  51:Core/Src/it_handlers.c ****             Btn2_State = 0;                 // Для плавного регулирования �
+ 121              		.loc 1 51 24
+ 122 0036 6A4B     		ldr	r3, .L14+12
  123 0038 0022     		movs	r2, #0
  124 003a 1A70     		strb	r2, [r3]
-  45:Core/Src/it_handlers.c ****             Btn3_State = 0;                 // Выбор светодиода будет всег�
- 125              		.loc 1 45 24
- 126 003c 324B     		ldr	r3, .L8+16
+  52:Core/Src/it_handlers.c ****             Btn3_State = 0;                 // Выбор светодиода будет всег�
+ 125              		.loc 1 52 24
+ 126 003c 694B     		ldr	r3, .L14+16
  127 003e 0022     		movs	r2, #0
  128 0040 1A70     		strb	r2, [r3]
-  46:Core/Src/it_handlers.c ****             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
- 129              		.loc 1 46 38
- 130 0042 2E4B     		ldr	r3, .L8+4
+  53:Core/Src/it_handlers.c ****             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
+ 129              		.loc 1 53 38
+ 130 0042 654B     		ldr	r3, .L14+4
  131 0044 0022     		movs	r2, #0
  132 0046 1A80     		strh	r2, [r3]	@ movhi
-  47:Core/Src/it_handlers.c ****             GlobalTickCount = 0; // Обнуляем счетчик времени светодио
- 133              		.loc 1 47 29
- 134 0048 304B     		ldr	r3, .L8+20
+  54:Core/Src/it_handlers.c ****             GlobalTickCount = 0; // Обнуляем счетчик времени светодио
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 4
+
+
+ 133              		.loc 1 54 29
+ 134 0048 674B     		ldr	r3, .L14+20
  135 004a 0022     		movs	r2, #0
  136 004c 1A60     		str	r2, [r3]
-  48:Core/Src/it_handlers.c ****             
-  49:Core/Src/it_handlers.c ****             // Выключаем все светодиоды    
-  50:Core/Src/it_handlers.c ****             SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR6 | GPIO_BSRR_BR7);                    // Выключ
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 4
-
-
- 137              		.loc 1 50 13
- 138 004e 304B     		ldr	r3, .L8+24
+  55:Core/Src/it_handlers.c ****             
+  56:Core/Src/it_handlers.c ****             // Выключаем все светодиоды    
+  57:Core/Src/it_handlers.c ****             SET_BIT(GPIOC->BSRR, GPIO_BSRR_BR6 | GPIO_BSRR_BR7);                    // Выключ
+ 137              		.loc 1 57 13
+ 138 004e 674B     		ldr	r3, .L14+24
  139 0050 9B69     		ldr	r3, [r3, #24]
- 140 0052 2F4A     		ldr	r2, .L8+24
+ 140 0052 664A     		ldr	r2, .L14+24
  141 0054 43F44003 		orr	r3, r3, #12582912
  142 0058 9361     		str	r3, [r2, #24]
-  51:Core/Src/it_handlers.c ****             SET_BIT(GPIOA->BSRR, GPIO_BSRR_BR4);                                    // Выключ
- 143              		.loc 1 51 13
- 144 005a 2E4B     		ldr	r3, .L8+28
+  58:Core/Src/it_handlers.c ****             SET_BIT(GPIOA->BSRR, GPIO_BSRR_BR4);                                    // Выключ
+ 143              		.loc 1 58 13
+ 144 005a 654B     		ldr	r3, .L14+28
  145 005c 9B69     		ldr	r3, [r3, #24]
- 146 005e 2D4A     		ldr	r2, .L8+28
+ 146 005e 644A     		ldr	r2, .L14+28
  147 0060 43F48013 		orr	r3, r3, #1048576
  148 0064 9361     		str	r3, [r2, #24]
-  52:Core/Src/it_handlers.c ****             SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR3 | GPIO_BSRR_BR4 | GPIO_BSRR_BR5);    // Выключ
- 149              		.loc 1 52 13
- 150 0066 2C4B     		ldr	r3, .L8+32
+  59:Core/Src/it_handlers.c ****             SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR3 | GPIO_BSRR_BR4 | GPIO_BSRR_BR5);    // Выключ
+ 149              		.loc 1 59 13
+ 150 0066 634B     		ldr	r3, .L14+32
  151 0068 9B69     		ldr	r3, [r3, #24]
- 152 006a 2B4A     		ldr	r2, .L8+32
+ 152 006a 624A     		ldr	r2, .L14+32
  153 006c 43F46013 		orr	r3, r3, #3670016
  154 0070 9361     		str	r3, [r2, #24]
  155              	.L2:
-  53:Core/Src/it_handlers.c ****         }
-  54:Core/Src/it_handlers.c ****     }
-  55:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR13){
- 156              		.loc 1 55 13
- 157 0072 214B     		ldr	r3, .L8
+  60:Core/Src/it_handlers.c ****         }
+  61:Core/Src/it_handlers.c ****     }
+  62:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR13){
+ 156              		.loc 1 62 13
+ 157 0072 584B     		ldr	r3, .L14
  158 0074 5B69     		ldr	r3, [r3, #20]
- 159              		.loc 1 55 18
+ 159              		.loc 1 62 18
  160 0076 03F40053 		and	r3, r3, #8192
- 161              		.loc 1 55 8
+ 161              		.loc 1 62 8
  162 007a 002B     		cmp	r3, #0
- 163 007c 18D0     		beq	.L3
-  56:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR13;
- 164              		.loc 1 56 13
- 165 007e 1E4B     		ldr	r3, .L8
- 166              		.loc 1 56 18
- 167 0080 4FF40052 		mov	r2, #8192
- 168 0084 5A61     		str	r2, [r3, #20]
-  57:Core/Src/it_handlers.c ****         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда п
- 169              		.loc 1 57 38
- 170 0086 1D4B     		ldr	r3, .L8+4
- 171 0088 1B88     		ldrh	r3, [r3]
- 172              		.loc 1 57 12
- 173 008a B3F5FA7F 		cmp	r3, #500
- 174 008e 0FD3     		bcc	.L3
-  58:Core/Src/it_handlers.c ****             Btn2_State++;
- 175              		.loc 1 58 23
- 176 0090 1C4B     		ldr	r3, .L8+12
- 177 0092 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 178 0094 0133     		adds	r3, r3, #1
- 179 0096 DAB2     		uxtb	r2, r3
- 180 0098 1A4B     		ldr	r3, .L8+12
- 181 009a 1A70     		strb	r2, [r3]
-  59:Core/Src/it_handlers.c ****             if (Btn2_State > 2){
- 182              		.loc 1 59 28
- 183 009c 194B     		ldr	r3, .L8+12
- 184 009e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 5
+ 163 007c 00F08580 		beq	.L3
+  63:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR13;
+ 164              		.loc 1 63 13
+ 165 0080 544B     		ldr	r3, .L14
+ 166              		.loc 1 63 18
+ 167 0082 4FF40052 		mov	r2, #8192
+ 168 0086 5A61     		str	r2, [r3, #20]
+  64:Core/Src/it_handlers.c ****         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда п
+ 169              		.loc 1 64 38
+ 170 0088 534B     		ldr	r3, .L14+4
+ 171 008a 1B88     		ldrh	r3, [r3]
+ 172              		.loc 1 64 12
+ 173 008c B3F5FA7F 		cmp	r3, #500
+ 174 0090 7BD3     		bcc	.L3
+  65:Core/Src/it_handlers.c ****             if (!Btn1_State){
+ 175              		.loc 1 65 17
+ 176 0092 524B     		ldr	r3, .L14+8
+ 177 0094 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 178              		.loc 1 65 16
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 5
 
 
- 185              		.loc 1 59 16
- 186 00a0 022B     		cmp	r3, #2
- 187 00a2 02D9     		bls	.L4
-  60:Core/Src/it_handlers.c ****                 Btn2_State = 0;
- 188              		.loc 1 60 28
- 189 00a4 174B     		ldr	r3, .L8+12
- 190 00a6 0022     		movs	r2, #0
- 191 00a8 1A70     		strb	r2, [r3]
- 192              	.L4:
-  61:Core/Src/it_handlers.c ****             }
-  62:Core/Src/it_handlers.c ****             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
- 193              		.loc 1 62 38
- 194 00aa 144B     		ldr	r3, .L8+4
- 195 00ac 0022     		movs	r2, #0
- 196 00ae 1A80     		strh	r2, [r3]	@ movhi
- 197              	.L3:
-  63:Core/Src/it_handlers.c ****         }
-  64:Core/Src/it_handlers.c ****     }
-  65:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR12){
- 198              		.loc 1 65 13
- 199 00b0 114B     		ldr	r3, .L8
- 200 00b2 5B69     		ldr	r3, [r3, #20]
- 201              		.loc 1 65 18
- 202 00b4 03F48053 		and	r3, r3, #4096
- 203              		.loc 1 65 8
- 204 00b8 002B     		cmp	r3, #0
- 205 00ba 18D0     		beq	.L7
-  66:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR12;
- 206              		.loc 1 66 13
- 207 00bc 0E4B     		ldr	r3, .L8
- 208              		.loc 1 66 18
- 209 00be 4FF48052 		mov	r2, #4096
- 210 00c2 5A61     		str	r2, [r3, #20]
-  67:Core/Src/it_handlers.c ****         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда п
- 211              		.loc 1 67 38
- 212 00c4 0D4B     		ldr	r3, .L8+4
- 213 00c6 1B88     		ldrh	r3, [r3]
- 214              		.loc 1 67 12
- 215 00c8 B3F5FA7F 		cmp	r3, #500
- 216 00cc 0FD3     		bcc	.L7
-  68:Core/Src/it_handlers.c ****             Btn3_State++;
- 217              		.loc 1 68 23
- 218 00ce 0E4B     		ldr	r3, .L8+16
- 219 00d0 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 220 00d2 0133     		adds	r3, r3, #1
- 221 00d4 DAB2     		uxtb	r2, r3
- 222 00d6 0C4B     		ldr	r3, .L8+16
- 223 00d8 1A70     		strb	r2, [r3]
-  69:Core/Src/it_handlers.c ****             if (Btn3_State > 5){
- 224              		.loc 1 69 28
- 225 00da 0B4B     		ldr	r3, .L8+16
- 226 00dc 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 227              		.loc 1 69 16
- 228 00de 052B     		cmp	r3, #5
- 229 00e0 02D9     		bls	.L6
-  70:Core/Src/it_handlers.c ****                 Btn3_State = 0;
- 230              		.loc 1 70 28
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 6
+ 179 0096 002B     		cmp	r3, #0
+ 180 0098 0DD1     		bne	.L4
+  66:Core/Src/it_handlers.c ****                Btn2_State++;
+ 181              		.loc 1 66 26
+ 182 009a 514B     		ldr	r3, .L14+12
+ 183 009c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 184 009e 0133     		adds	r3, r3, #1
+ 185 00a0 DAB2     		uxtb	r2, r3
+ 186 00a2 4F4B     		ldr	r3, .L14+12
+ 187 00a4 1A70     		strb	r2, [r3]
+  67:Core/Src/it_handlers.c ****                 if (Btn2_State > 2){
+ 188              		.loc 1 67 32
+ 189 00a6 4E4B     		ldr	r3, .L14+12
+ 190 00a8 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 191              		.loc 1 67 20
+ 192 00aa 022B     		cmp	r3, #2
+ 193 00ac 6AD9     		bls	.L5
+  68:Core/Src/it_handlers.c ****                     Btn2_State = 0;
+ 194              		.loc 1 68 32
+ 195 00ae 4C4B     		ldr	r3, .L14+12
+ 196 00b0 0022     		movs	r2, #0
+ 197 00b2 1A70     		strb	r2, [r3]
+ 198 00b4 66E0     		b	.L5
+ 199              	.L4:
+  69:Core/Src/it_handlers.c ****                 }
+  70:Core/Src/it_handlers.c ****             }
+  71:Core/Src/it_handlers.c ****             else {
+  72:Core/Src/it_handlers.c ****                 if (Btn3_State == 0){
+ 200              		.loc 1 72 32
+ 201 00b6 4B4B     		ldr	r3, .L14+16
+ 202 00b8 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 203              		.loc 1 72 20
+ 204 00ba 002B     		cmp	r3, #0
+ 205 00bc 0DD1     		bne	.L6
+  73:Core/Src/it_handlers.c ****                     Mode_Led1++;{
+ 206              		.loc 1 73 30
+ 207 00be 4E4B     		ldr	r3, .L14+36
+ 208 00c0 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 209 00c2 0133     		adds	r3, r3, #1
+ 210 00c4 DAB2     		uxtb	r2, r3
+ 211 00c6 4C4B     		ldr	r3, .L14+36
+ 212 00c8 1A70     		strb	r2, [r3]
+  74:Core/Src/it_handlers.c ****                         if (Mode_Led1 > 2){
+ 213              		.loc 1 74 39
+ 214 00ca 4B4B     		ldr	r3, .L14+36
+ 215 00cc 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 216              		.loc 1 74 28
+ 217 00ce 022B     		cmp	r3, #2
+ 218 00d0 58D9     		bls	.L5
+  75:Core/Src/it_handlers.c ****                             Mode_Led1 = 0;
+ 219              		.loc 1 75 39
+ 220 00d2 494B     		ldr	r3, .L14+36
+ 221 00d4 0022     		movs	r2, #0
+ 222 00d6 1A70     		strb	r2, [r3]
+ 223 00d8 54E0     		b	.L5
+ 224              	.L6:
+  76:Core/Src/it_handlers.c ****                         }
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 6
 
 
- 231 00e2 094B     		ldr	r3, .L8+16
- 232 00e4 0022     		movs	r2, #0
- 233 00e6 1A70     		strb	r2, [r3]
- 234              	.L6:
-  71:Core/Src/it_handlers.c ****             }
-  72:Core/Src/it_handlers.c ****             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
- 235              		.loc 1 72 38
- 236 00e8 044B     		ldr	r3, .L8+4
- 237 00ea 0022     		movs	r2, #0
- 238 00ec 1A80     		strh	r2, [r3]	@ movhi
- 239              	.L7:
-  73:Core/Src/it_handlers.c ****         }
-  74:Core/Src/it_handlers.c ****     }
-  75:Core/Src/it_handlers.c **** }
- 240              		.loc 1 75 1
- 241 00ee 00BF     		nop
- 242 00f0 BD46     		mov	sp, r7
- 243              	.LCFI2:
- 244              		.cfi_def_cfa_register 13
- 245              		@ sp needed
- 246 00f2 5DF8047B 		ldr	r7, [sp], #4
- 247              	.LCFI3:
- 248              		.cfi_restore 7
- 249              		.cfi_def_cfa_offset 0
- 250 00f6 7047     		bx	lr
- 251              	.L9:
- 252              		.align	2
- 253              	.L8:
- 254 00f8 003C0140 		.word	1073822720
- 255 00fc 00000000 		.word	ExternInterruptTickCount
- 256 0100 00000000 		.word	Btn1_State
- 257 0104 00000000 		.word	Btn2_State
- 258 0108 00000000 		.word	Btn3_State
- 259 010c 00000000 		.word	GlobalTickCount
- 260 0110 00080240 		.word	1073874944
- 261 0114 00000240 		.word	1073872896
- 262 0118 00040240 		.word	1073873920
- 263              		.cfi_endproc
- 264              	.LFE130:
- 266              		.section	.text.SysTick_Handler,"ax",%progbits
- 267              		.align	1
- 268              		.global	SysTick_Handler
- 269              		.syntax unified
- 270              		.thumb
- 271              		.thumb_func
- 273              	SysTick_Handler:
- 274              	.LFB131:
-  76:Core/Src/it_handlers.c **** 
-  77:Core/Src/it_handlers.c **** 
-  78:Core/Src/it_handlers.c **** /**
-  79:Core/Src/it_handlers.c ****  * @brief ИСключение при срабатывании таймера
-  80:Core/Src/it_handlers.c ****  */
-  81:Core/Src/it_handlers.c **** void SysTick_Handler(void){
- 275              		.loc 1 81 27
- 276              		.cfi_startproc
- 277              		@ args = 0, pretend = 0, frame = 0
- 278              		@ frame_needed = 1, uses_anonymous_args = 0
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 7
+  77:Core/Src/it_handlers.c ****                     }
+  78:Core/Src/it_handlers.c ****                 }
+  79:Core/Src/it_handlers.c ****                 else if (Btn3_State == 1){
+ 225              		.loc 1 79 37
+ 226 00da 424B     		ldr	r3, .L14+16
+ 227 00dc 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 228              		.loc 1 79 25
+ 229 00de 012B     		cmp	r3, #1
+ 230 00e0 0DD1     		bne	.L7
+  80:Core/Src/it_handlers.c ****                     Mode_Led2++;{
+ 231              		.loc 1 80 30
+ 232 00e2 464B     		ldr	r3, .L14+40
+ 233 00e4 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 234 00e6 0133     		adds	r3, r3, #1
+ 235 00e8 DAB2     		uxtb	r2, r3
+ 236 00ea 444B     		ldr	r3, .L14+40
+ 237 00ec 1A70     		strb	r2, [r3]
+  81:Core/Src/it_handlers.c ****                         if (Mode_Led2 > 2){
+ 238              		.loc 1 81 39
+ 239 00ee 434B     		ldr	r3, .L14+40
+ 240 00f0 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 241              		.loc 1 81 28
+ 242 00f2 022B     		cmp	r3, #2
+ 243 00f4 46D9     		bls	.L5
+  82:Core/Src/it_handlers.c ****                             Mode_Led2 = 0;
+ 244              		.loc 1 82 39
+ 245 00f6 414B     		ldr	r3, .L14+40
+ 246 00f8 0022     		movs	r2, #0
+ 247 00fa 1A70     		strb	r2, [r3]
+ 248 00fc 42E0     		b	.L5
+ 249              	.L7:
+  83:Core/Src/it_handlers.c ****                         }
+  84:Core/Src/it_handlers.c ****                     }
+  85:Core/Src/it_handlers.c ****                 }
+  86:Core/Src/it_handlers.c ****                 else if (Btn3_State == 2){
+ 250              		.loc 1 86 37
+ 251 00fe 394B     		ldr	r3, .L14+16
+ 252 0100 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 253              		.loc 1 86 25
+ 254 0102 022B     		cmp	r3, #2
+ 255 0104 0DD1     		bne	.L8
+  87:Core/Src/it_handlers.c ****                     Mode_Led3++;{
+ 256              		.loc 1 87 30
+ 257 0106 3E4B     		ldr	r3, .L14+44
+ 258 0108 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 259 010a 0133     		adds	r3, r3, #1
+ 260 010c DAB2     		uxtb	r2, r3
+ 261 010e 3C4B     		ldr	r3, .L14+44
+ 262 0110 1A70     		strb	r2, [r3]
+  88:Core/Src/it_handlers.c ****                         if (Mode_Led3 > 2){
+ 263              		.loc 1 88 39
+ 264 0112 3B4B     		ldr	r3, .L14+44
+ 265 0114 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 266              		.loc 1 88 28
+ 267 0116 022B     		cmp	r3, #2
+ 268 0118 34D9     		bls	.L5
+  89:Core/Src/it_handlers.c ****                             Mode_Led3 = 0;
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 7
 
 
- 279              		@ link register save eliminated.
- 280 0000 80B4     		push	{r7}
- 281              	.LCFI4:
- 282              		.cfi_def_cfa_offset 4
- 283              		.cfi_offset 7, -4
- 284 0002 00AF     		add	r7, sp, #0
- 285              	.LCFI5:
- 286              		.cfi_def_cfa_register 7
-  82:Core/Src/it_handlers.c ****     GlobalTickCount++;
- 287              		.loc 1 82 20
- 288 0004 844B     		ldr	r3, .L41
- 289 0006 1B68     		ldr	r3, [r3]
- 290 0008 0133     		adds	r3, r3, #1
- 291 000a 834A     		ldr	r2, .L41
- 292 000c 1360     		str	r3, [r2]
-  83:Core/Src/it_handlers.c ****     
-  84:Core/Src/it_handlers.c ****     // Реализуем счетчик для каждого светодиода
-  85:Core/Src/it_handlers.c ****     // Каждый счетчик будет производит нужное количеств�
-  86:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount > 0)) Flicker_Led1Count++; // Иначе Flicker_Led1Count н
- 293              		.loc 1 86 20
- 294 000e 834B     		ldr	r3, .L41+4
- 295 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 296 0012 1A46     		mov	r2, r3
- 297              		.loc 1 86 39
- 298 0014 804B     		ldr	r3, .L41
- 299 0016 1B68     		ldr	r3, [r3]
- 300 0018 002B     		cmp	r3, #0
- 301 001a 14BF     		ite	ne
- 302 001c 0123     		movne	r3, #1
- 303 001e 0023     		moveq	r3, #0
- 304 0020 DBB2     		uxtb	r3, r3
- 305              		.loc 1 86 20
- 306 0022 1340     		ands	r3, r3, r2
- 307              		.loc 1 86 8
- 308 0024 002B     		cmp	r3, #0
- 309 0026 05D0     		beq	.L11
- 310              		.loc 1 86 62 discriminator 1
- 311 0028 7D4B     		ldr	r3, .L41+8
- 312 002a 1B68     		ldr	r3, [r3]
- 313 002c 0133     		adds	r3, r3, #1
- 314 002e 7C4A     		ldr	r2, .L41+8
- 315 0030 1360     		str	r3, [r2]
- 316 0032 05E0     		b	.L12
- 317              	.L11:
-  87:Core/Src/it_handlers.c ****     else {
-  88:Core/Src/it_handlers.c ****         Flicker_Led1Count = 0;
- 318              		.loc 1 88 27
- 319 0034 7A4B     		ldr	r3, .L41+8
- 320 0036 0022     		movs	r2, #0
- 321 0038 1A60     		str	r2, [r3]
-  89:Core/Src/it_handlers.c ****         Led1_State = 0;
- 322              		.loc 1 89 20
- 323 003a 7A4B     		ldr	r3, .L41+12
- 324 003c 0022     		movs	r2, #0
- 325 003e 1A70     		strb	r2, [r3]
- 326              	.L12:
-  90:Core/Src/it_handlers.c ****     }
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 8
+ 269              		.loc 1 89 39
+ 270 011a 394B     		ldr	r3, .L14+44
+ 271 011c 0022     		movs	r2, #0
+ 272 011e 1A70     		strb	r2, [r3]
+ 273 0120 30E0     		b	.L5
+ 274              	.L8:
+  90:Core/Src/it_handlers.c ****                         }
+  91:Core/Src/it_handlers.c ****                     }
+  92:Core/Src/it_handlers.c ****                 }
+  93:Core/Src/it_handlers.c ****                 else if (Btn3_State == 3){
+ 275              		.loc 1 93 37
+ 276 0122 304B     		ldr	r3, .L14+16
+ 277 0124 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 278              		.loc 1 93 25
+ 279 0126 032B     		cmp	r3, #3
+ 280 0128 0DD1     		bne	.L9
+  94:Core/Src/it_handlers.c ****                     Mode_Led4++;{
+ 281              		.loc 1 94 30
+ 282 012a 364B     		ldr	r3, .L14+48
+ 283 012c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 284 012e 0133     		adds	r3, r3, #1
+ 285 0130 DAB2     		uxtb	r2, r3
+ 286 0132 344B     		ldr	r3, .L14+48
+ 287 0134 1A70     		strb	r2, [r3]
+  95:Core/Src/it_handlers.c ****                         if (Mode_Led4 > 2){
+ 288              		.loc 1 95 39
+ 289 0136 334B     		ldr	r3, .L14+48
+ 290 0138 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 291              		.loc 1 95 28
+ 292 013a 022B     		cmp	r3, #2
+ 293 013c 22D9     		bls	.L5
+  96:Core/Src/it_handlers.c ****                             Mode_Led4 = 0;
+ 294              		.loc 1 96 39
+ 295 013e 314B     		ldr	r3, .L14+48
+ 296 0140 0022     		movs	r2, #0
+ 297 0142 1A70     		strb	r2, [r3]
+ 298 0144 1EE0     		b	.L5
+ 299              	.L9:
+  97:Core/Src/it_handlers.c ****                         }
+  98:Core/Src/it_handlers.c ****                     }
+  99:Core/Src/it_handlers.c ****                 }
+ 100:Core/Src/it_handlers.c ****                 else if (Btn3_State == 4){
+ 300              		.loc 1 100 37
+ 301 0146 274B     		ldr	r3, .L14+16
+ 302 0148 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 303              		.loc 1 100 25
+ 304 014a 042B     		cmp	r3, #4
+ 305 014c 0DD1     		bne	.L10
+ 101:Core/Src/it_handlers.c ****                     Mode_Led5++;{
+ 306              		.loc 1 101 30
+ 307 014e 2E4B     		ldr	r3, .L14+52
+ 308 0150 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 309 0152 0133     		adds	r3, r3, #1
+ 310 0154 DAB2     		uxtb	r2, r3
+ 311 0156 2C4B     		ldr	r3, .L14+52
+ 312 0158 1A70     		strb	r2, [r3]
+ 102:Core/Src/it_handlers.c ****                         if (Mode_Led5 > 2){
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 8
 
 
-  91:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount >= (POWERON_PERIOD / 6))) Flicker_Led2Count++;
- 327              		.loc 1 91 20
- 328 0040 764B     		ldr	r3, .L41+4
- 329 0042 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 330 0044 1946     		mov	r1, r3
- 331              		.loc 1 91 39
- 332 0046 744B     		ldr	r3, .L41
- 333 0048 1B68     		ldr	r3, [r3]
- 334 004a 40F2CF72 		movw	r2, #1999
- 335 004e 9342     		cmp	r3, r2
- 336 0050 8CBF     		ite	hi
- 337 0052 0123     		movhi	r3, #1
- 338 0054 0023     		movls	r3, #0
- 339 0056 DBB2     		uxtb	r3, r3
- 340              		.loc 1 91 20
- 341 0058 0B40     		ands	r3, r3, r1
- 342              		.loc 1 91 8
- 343 005a 002B     		cmp	r3, #0
- 344 005c 05D0     		beq	.L13
- 345              		.loc 1 91 82 discriminator 1
- 346 005e 724B     		ldr	r3, .L41+16
- 347 0060 1B68     		ldr	r3, [r3]
- 348 0062 0133     		adds	r3, r3, #1
- 349 0064 704A     		ldr	r2, .L41+16
- 350 0066 1360     		str	r3, [r2]
- 351 0068 05E0     		b	.L14
- 352              	.L13:
-  92:Core/Src/it_handlers.c ****     else {
-  93:Core/Src/it_handlers.c ****         Flicker_Led2Count = 0;
- 353              		.loc 1 93 27
- 354 006a 6F4B     		ldr	r3, .L41+16
- 355 006c 0022     		movs	r2, #0
- 356 006e 1A60     		str	r2, [r3]
-  94:Core/Src/it_handlers.c ****         Led2_State = 0;
- 357              		.loc 1 94 20
- 358 0070 6E4B     		ldr	r3, .L41+20
- 359 0072 0022     		movs	r2, #0
- 360 0074 1A70     		strb	r2, [r3]
- 361              	.L14:
-  95:Core/Src/it_handlers.c ****     }
-  96:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount >= (2 * POWERON_PERIOD / 6))) Flicker_Led3Count++;
- 362              		.loc 1 96 20
- 363 0076 694B     		ldr	r3, .L41+4
- 364 0078 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 365 007a 1946     		mov	r1, r3
- 366              		.loc 1 96 39
- 367 007c 664B     		ldr	r3, .L41
- 368 007e 1B68     		ldr	r3, [r3]
- 369 0080 40F69F72 		movw	r2, #3999
- 370 0084 9342     		cmp	r3, r2
- 371 0086 8CBF     		ite	hi
- 372 0088 0123     		movhi	r3, #1
- 373 008a 0023     		movls	r3, #0
- 374 008c DBB2     		uxtb	r3, r3
- 375              		.loc 1 96 20
- 376 008e 0B40     		ands	r3, r3, r1
- 377              		.loc 1 96 8
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 9
+ 313              		.loc 1 102 39
+ 314 015a 2B4B     		ldr	r3, .L14+52
+ 315 015c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 316              		.loc 1 102 28
+ 317 015e 022B     		cmp	r3, #2
+ 318 0160 10D9     		bls	.L5
+ 103:Core/Src/it_handlers.c ****                             Mode_Led5 = 0;
+ 319              		.loc 1 103 39
+ 320 0162 294B     		ldr	r3, .L14+52
+ 321 0164 0022     		movs	r2, #0
+ 322 0166 1A70     		strb	r2, [r3]
+ 323 0168 0CE0     		b	.L5
+ 324              	.L10:
+ 104:Core/Src/it_handlers.c ****                         }
+ 105:Core/Src/it_handlers.c ****                     }
+ 106:Core/Src/it_handlers.c ****                 }
+ 107:Core/Src/it_handlers.c ****                 else {
+ 108:Core/Src/it_handlers.c ****                     Mode_Led6++;{
+ 325              		.loc 1 108 30
+ 326 016a 284B     		ldr	r3, .L14+56
+ 327 016c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 328 016e 0133     		adds	r3, r3, #1
+ 329 0170 DAB2     		uxtb	r2, r3
+ 330 0172 264B     		ldr	r3, .L14+56
+ 331 0174 1A70     		strb	r2, [r3]
+ 109:Core/Src/it_handlers.c ****                         if (Mode_Led6 > 2){
+ 332              		.loc 1 109 39
+ 333 0176 254B     		ldr	r3, .L14+56
+ 334 0178 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 335              		.loc 1 109 28
+ 336 017a 022B     		cmp	r3, #2
+ 337 017c 02D9     		bls	.L5
+ 110:Core/Src/it_handlers.c ****                             Mode_Led6 = 0;
+ 338              		.loc 1 110 39
+ 339 017e 234B     		ldr	r3, .L14+56
+ 340 0180 0022     		movs	r2, #0
+ 341 0182 1A70     		strb	r2, [r3]
+ 342              	.L5:
+ 111:Core/Src/it_handlers.c ****                         }
+ 112:Core/Src/it_handlers.c ****                     }
+ 113:Core/Src/it_handlers.c ****                 }
+ 114:Core/Src/it_handlers.c ****             }
+ 115:Core/Src/it_handlers.c **** 
+ 116:Core/Src/it_handlers.c ****             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
+ 343              		.loc 1 116 38
+ 344 0184 144B     		ldr	r3, .L14+4
+ 345 0186 0022     		movs	r2, #0
+ 346 0188 1A80     		strh	r2, [r3]	@ movhi
+ 347              	.L3:
+ 117:Core/Src/it_handlers.c ****         }
+ 118:Core/Src/it_handlers.c ****     }
+ 119:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR12){
+ 348              		.loc 1 119 13
+ 349 018a 124B     		ldr	r3, .L14
+ 350 018c 5B69     		ldr	r3, [r3, #20]
+ 351              		.loc 1 119 18
+ 352 018e 03F48053 		and	r3, r3, #4096
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 9
 
 
- 378 0090 002B     		cmp	r3, #0
- 379 0092 05D0     		beq	.L15
- 380              		.loc 1 96 86 discriminator 1
- 381 0094 664B     		ldr	r3, .L41+24
- 382 0096 1B68     		ldr	r3, [r3]
- 383 0098 0133     		adds	r3, r3, #1
- 384 009a 654A     		ldr	r2, .L41+24
- 385 009c 1360     		str	r3, [r2]
- 386 009e 05E0     		b	.L16
- 387              	.L15:
-  97:Core/Src/it_handlers.c ****     else {
-  98:Core/Src/it_handlers.c ****         Flicker_Led3Count = 0;
- 388              		.loc 1 98 27
- 389 00a0 634B     		ldr	r3, .L41+24
- 390 00a2 0022     		movs	r2, #0
- 391 00a4 1A60     		str	r2, [r3]
-  99:Core/Src/it_handlers.c ****         Led3_State = 0;
- 392              		.loc 1 99 20
- 393 00a6 634B     		ldr	r3, .L41+28
- 394 00a8 0022     		movs	r2, #0
- 395 00aa 1A70     		strb	r2, [r3]
- 396              	.L16:
- 100:Core/Src/it_handlers.c ****     }
- 101:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount >= (3 * POWERON_PERIOD / 6))) Flicker_Led4Count++;
- 397              		.loc 1 101 20
- 398 00ac 5B4B     		ldr	r3, .L41+4
- 399 00ae 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 400 00b0 1946     		mov	r1, r3
- 401              		.loc 1 101 39
- 402 00b2 594B     		ldr	r3, .L41
- 403 00b4 1B68     		ldr	r3, [r3]
- 404 00b6 41F26F72 		movw	r2, #5999
- 405 00ba 9342     		cmp	r3, r2
- 406 00bc 8CBF     		ite	hi
- 407 00be 0123     		movhi	r3, #1
- 408 00c0 0023     		movls	r3, #0
- 409 00c2 DBB2     		uxtb	r3, r3
- 410              		.loc 1 101 20
- 411 00c4 0B40     		ands	r3, r3, r1
- 412              		.loc 1 101 8
- 413 00c6 002B     		cmp	r3, #0
- 414 00c8 05D0     		beq	.L17
- 415              		.loc 1 101 86 discriminator 1
- 416 00ca 5B4B     		ldr	r3, .L41+32
- 417 00cc 1B68     		ldr	r3, [r3]
- 418 00ce 0133     		adds	r3, r3, #1
- 419 00d0 594A     		ldr	r2, .L41+32
- 420 00d2 1360     		str	r3, [r2]
- 421 00d4 05E0     		b	.L18
- 422              	.L17:
- 102:Core/Src/it_handlers.c ****     else {
- 103:Core/Src/it_handlers.c ****         Flicker_Led4Count = 0;
- 423              		.loc 1 103 27
- 424 00d6 584B     		ldr	r3, .L41+32
- 425 00d8 0022     		movs	r2, #0
- 426 00da 1A60     		str	r2, [r3]
- 104:Core/Src/it_handlers.c ****         Led4_State = 0;
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 10
+ 353              		.loc 1 119 8
+ 354 0192 002B     		cmp	r3, #0
+ 355 0194 18D0     		beq	.L13
+ 120:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR12;
+ 356              		.loc 1 120 13
+ 357 0196 0F4B     		ldr	r3, .L14
+ 358              		.loc 1 120 18
+ 359 0198 4FF48052 		mov	r2, #4096
+ 360 019c 5A61     		str	r2, [r3, #20]
+ 121:Core/Src/it_handlers.c ****         if (ExternInterruptTickCount >= DELAY_BUTTON_FILTER){ //Выполнится, когда п
+ 361              		.loc 1 121 38
+ 362 019e 0E4B     		ldr	r3, .L14+4
+ 363 01a0 1B88     		ldrh	r3, [r3]
+ 364              		.loc 1 121 12
+ 365 01a2 B3F5FA7F 		cmp	r3, #500
+ 366 01a6 0FD3     		bcc	.L13
+ 122:Core/Src/it_handlers.c ****             Btn3_State++;
+ 367              		.loc 1 122 23
+ 368 01a8 0E4B     		ldr	r3, .L14+16
+ 369 01aa 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 370 01ac 0133     		adds	r3, r3, #1
+ 371 01ae DAB2     		uxtb	r2, r3
+ 372 01b0 0C4B     		ldr	r3, .L14+16
+ 373 01b2 1A70     		strb	r2, [r3]
+ 123:Core/Src/it_handlers.c ****             if (Btn3_State > 5){
+ 374              		.loc 1 123 28
+ 375 01b4 0B4B     		ldr	r3, .L14+16
+ 376 01b6 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 377              		.loc 1 123 16
+ 378 01b8 052B     		cmp	r3, #5
+ 379 01ba 02D9     		bls	.L12
+ 124:Core/Src/it_handlers.c ****                 Btn3_State = 0;
+ 380              		.loc 1 124 28
+ 381 01bc 094B     		ldr	r3, .L14+16
+ 382 01be 0022     		movs	r2, #0
+ 383 01c0 1A70     		strb	r2, [r3]
+ 384              	.L12:
+ 125:Core/Src/it_handlers.c ****             }
+ 126:Core/Src/it_handlers.c ****             ExternInterruptTickCount = 0; //Обнуление счётчика таймера 
+ 385              		.loc 1 126 38
+ 386 01c2 054B     		ldr	r3, .L14+4
+ 387 01c4 0022     		movs	r2, #0
+ 388 01c6 1A80     		strh	r2, [r3]	@ movhi
+ 389              	.L13:
+ 127:Core/Src/it_handlers.c ****         }
+ 128:Core/Src/it_handlers.c ****     }
+ 129:Core/Src/it_handlers.c **** }
+ 390              		.loc 1 129 1
+ 391 01c8 00BF     		nop
+ 392 01ca BD46     		mov	sp, r7
+ 393              	.LCFI2:
+ 394              		.cfi_def_cfa_register 13
+ 395              		@ sp needed
+ 396 01cc 5DF8047B 		ldr	r7, [sp], #4
+ 397              	.LCFI3:
+ 398              		.cfi_restore 7
+ 399              		.cfi_def_cfa_offset 0
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 10
 
 
- 427              		.loc 1 104 20
- 428 00dc 574B     		ldr	r3, .L41+36
- 429 00de 0022     		movs	r2, #0
- 430 00e0 1A70     		strb	r2, [r3]
- 431              	.L18:
- 105:Core/Src/it_handlers.c ****     }
- 106:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount >= (4 * POWERON_PERIOD / 6))) Flicker_Led5Count++;
- 432              		.loc 1 106 20
- 433 00e2 4E4B     		ldr	r3, .L41+4
- 434 00e4 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 435 00e6 1946     		mov	r1, r3
- 436              		.loc 1 106 39
- 437 00e8 4B4B     		ldr	r3, .L41
- 438 00ea 1B68     		ldr	r3, [r3]
- 439 00ec 41F63F72 		movw	r2, #7999
- 440 00f0 9342     		cmp	r3, r2
- 441 00f2 8CBF     		ite	hi
- 442 00f4 0123     		movhi	r3, #1
- 443 00f6 0023     		movls	r3, #0
- 444 00f8 DBB2     		uxtb	r3, r3
- 445              		.loc 1 106 20
- 446 00fa 0B40     		ands	r3, r3, r1
- 447              		.loc 1 106 8
- 448 00fc 002B     		cmp	r3, #0
- 449 00fe 05D0     		beq	.L19
- 450              		.loc 1 106 86 discriminator 1
- 451 0100 4F4B     		ldr	r3, .L41+40
- 452 0102 1B68     		ldr	r3, [r3]
- 453 0104 0133     		adds	r3, r3, #1
- 454 0106 4E4A     		ldr	r2, .L41+40
- 455 0108 1360     		str	r3, [r2]
- 456 010a 05E0     		b	.L20
- 457              	.L19:
- 107:Core/Src/it_handlers.c ****     else {
- 108:Core/Src/it_handlers.c ****         Flicker_Led5Count = 0;
- 458              		.loc 1 108 27
- 459 010c 4C4B     		ldr	r3, .L41+40
- 460 010e 0022     		movs	r2, #0
- 461 0110 1A60     		str	r2, [r3]
- 109:Core/Src/it_handlers.c ****         Led5_State = 0;
- 462              		.loc 1 109 20
- 463 0112 4C4B     		ldr	r3, .L41+44
- 464 0114 0022     		movs	r2, #0
- 465 0116 1A70     		strb	r2, [r3]
- 466              	.L20:
- 110:Core/Src/it_handlers.c ****     }
- 111:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount >= (5 * POWERON_PERIOD / 6))) Flicker_Led6Count++;
- 467              		.loc 1 111 20
- 468 0118 404B     		ldr	r3, .L41+4
- 469 011a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 470 011c 1946     		mov	r1, r3
- 471              		.loc 1 111 39
- 472 011e 3E4B     		ldr	r3, .L41
- 473 0120 1B68     		ldr	r3, [r3]
- 474 0122 42F20F72 		movw	r2, #9999
- 475 0126 9342     		cmp	r3, r2
- 476 0128 8CBF     		ite	hi
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 11
+ 400 01d0 7047     		bx	lr
+ 401              	.L15:
+ 402 01d2 00BF     		.align	2
+ 403              	.L14:
+ 404 01d4 003C0140 		.word	1073822720
+ 405 01d8 00000000 		.word	ExternInterruptTickCount
+ 406 01dc 00000000 		.word	Btn1_State
+ 407 01e0 00000000 		.word	Btn2_State
+ 408 01e4 00000000 		.word	Btn3_State
+ 409 01e8 00000000 		.word	GlobalTickCount
+ 410 01ec 00080240 		.word	1073874944
+ 411 01f0 00000240 		.word	1073872896
+ 412 01f4 00040240 		.word	1073873920
+ 413 01f8 00000000 		.word	Mode_Led1
+ 414 01fc 00000000 		.word	Mode_Led2
+ 415 0200 00000000 		.word	Mode_Led3
+ 416 0204 00000000 		.word	Mode_Led4
+ 417 0208 00000000 		.word	Mode_Led5
+ 418 020c 00000000 		.word	Mode_Led6
+ 419              		.cfi_endproc
+ 420              	.LFE130:
+ 422              		.section	.text.DMA2_Stream0_IRQHandler,"ax",%progbits
+ 423              		.align	1
+ 424              		.global	DMA2_Stream0_IRQHandler
+ 425              		.syntax unified
+ 426              		.thumb
+ 427              		.thumb_func
+ 429              	DMA2_Stream0_IRQHandler:
+ 430              	.LFB131:
+ 130:Core/Src/it_handlers.c **** 
+ 131:Core/Src/it_handlers.c **** void DMA2_Stream0_IRQHandler(void){
+ 431              		.loc 1 131 35
+ 432              		.cfi_startproc
+ 433              		@ args = 0, pretend = 0, frame = 0
+ 434              		@ frame_needed = 1, uses_anonymous_args = 0
+ 435              		@ link register save eliminated.
+ 436 0000 80B4     		push	{r7}
+ 437              	.LCFI4:
+ 438              		.cfi_def_cfa_offset 4
+ 439              		.cfi_offset 7, -4
+ 440 0002 00AF     		add	r7, sp, #0
+ 441              	.LCFI5:
+ 442              		.cfi_def_cfa_register 7
+ 132:Core/Src/it_handlers.c ****     if (READ_BIT(DMA2->LISR, DMA_LISR_TCIF0)){
+ 443              		.loc 1 132 9
+ 444 0004 224B     		ldr	r3, .L20
+ 445 0006 1B68     		ldr	r3, [r3]
+ 446 0008 03F02003 		and	r3, r3, #32
+ 447              		.loc 1 132 8
+ 448 000c 002B     		cmp	r3, #0
+ 449 000e 3AD0     		beq	.L19
+ 450              	.LBB2:
+ 133:Core/Src/it_handlers.c ****         DMA2->LIFCR = DMA_LIFCR_CTCIF0;
+ 451              		.loc 1 133 13
+ 452 0010 1F4B     		ldr	r3, .L20
+ 453              		.loc 1 133 21
+ 454 0012 2022     		movs	r2, #32
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 11
 
 
- 477 012a 0123     		movhi	r3, #1
- 478 012c 0023     		movls	r3, #0
- 479 012e DBB2     		uxtb	r3, r3
- 480              		.loc 1 111 20
- 481 0130 0B40     		ands	r3, r3, r1
- 482              		.loc 1 111 8
- 483 0132 002B     		cmp	r3, #0
- 484 0134 05D0     		beq	.L21
- 485              		.loc 1 111 86 discriminator 1
- 486 0136 444B     		ldr	r3, .L41+48
- 487 0138 1B68     		ldr	r3, [r3]
- 488 013a 0133     		adds	r3, r3, #1
- 489 013c 424A     		ldr	r2, .L41+48
- 490 013e 1360     		str	r3, [r2]
- 491 0140 05E0     		b	.L22
- 492              	.L21:
- 112:Core/Src/it_handlers.c ****     else {
- 113:Core/Src/it_handlers.c ****         Flicker_Led6Count = 0;
- 493              		.loc 1 113 27
- 494 0142 414B     		ldr	r3, .L41+48
- 495 0144 0022     		movs	r2, #0
- 496 0146 1A60     		str	r2, [r3]
- 114:Core/Src/it_handlers.c ****         Led6_State = 0;
- 497              		.loc 1 114 20
- 498 0148 404B     		ldr	r3, .L41+52
- 499 014a 0022     		movs	r2, #0
- 500 014c 1A70     		strb	r2, [r3]
- 501              	.L22:
- 115:Core/Src/it_handlers.c ****     }
- 116:Core/Src/it_handlers.c **** 
- 117:Core/Src/it_handlers.c ****     // А теперь настраиваем включение и выключение каждо
- 118:Core/Src/it_handlers.c ****     // PC6 - 1-ый светодиод
- 119:Core/Src/it_handlers.c ****     if ((Flicker_Led1Count > 0) & (Flicker_Led1Count < Flicker_Led1Frequency)) {
- 502              		.loc 1 119 33
- 503 014e 344B     		ldr	r3, .L41+8
- 504 0150 1B68     		ldr	r3, [r3]
- 505 0152 002B     		cmp	r3, #0
- 506 0154 14BF     		ite	ne
- 507 0156 0123     		movne	r3, #1
- 508 0158 0023     		moveq	r3, #0
- 509 015a DAB2     		uxtb	r2, r3
- 510 015c 304B     		ldr	r3, .L41+8
- 511 015e 1B68     		ldr	r3, [r3]
- 512              		.loc 1 119 54
- 513 0160 3B49     		ldr	r1, .L41+56
- 514 0162 0968     		ldr	r1, [r1]
- 515              		.loc 1 119 33
- 516 0164 8B42     		cmp	r3, r1
- 517 0166 34BF     		ite	cc
- 518 0168 0123     		movcc	r3, #1
- 519 016a 0023     		movcs	r3, #0
- 520 016c DBB2     		uxtb	r3, r3
- 521 016e 1340     		ands	r3, r3, r2
- 522 0170 DBB2     		uxtb	r3, r3
- 523              		.loc 1 119 8
- 524 0172 002B     		cmp	r3, #0
- 525 0174 09D0     		beq	.L23
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 12
+ 455 0014 9A60     		str	r2, [r3, #8]
+ 134:Core/Src/it_handlers.c ****     
+ 135:Core/Src/it_handlers.c ****     // Внутренние переменные функции
+ 136:Core/Src/it_handlers.c ****     // static нужен для того, чтобы значения этих переменных
+ 137:Core/Src/it_handlers.c ****     // вызовами прерывания сохранялись и не пересоздава�
+ 138:Core/Src/it_handlers.c ****     static uint8_t first_run = 1;
+ 139:Core/Src/it_handlers.c **** 
+ 140:Core/Src/it_handlers.c ****     if (first_run){
+ 456              		.loc 1 140 9
+ 457 0016 1F4B     		ldr	r3, .L20+4
+ 458 0018 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 459              		.loc 1 140 8
+ 460 001a 002B     		cmp	r3, #0
+ 461 001c 0DD0     		beq	.L18
+ 141:Core/Src/it_handlers.c ****         humidity_filtered = adc_buf[0];
+ 462              		.loc 1 141 36
+ 463 001e 1E4B     		ldr	r3, .L20+8
+ 464 0020 1B88     		ldrh	r3, [r3]	@ movhi
+ 465 0022 9AB2     		uxth	r2, r3
+ 466              		.loc 1 141 27
+ 467 0024 1D4B     		ldr	r3, .L20+12
+ 468 0026 1A80     		strh	r2, [r3]	@ movhi
+ 142:Core/Src/it_handlers.c ****         potentiometer_filtered = adc_buf[1];
+ 469              		.loc 1 142 41
+ 470 0028 1B4B     		ldr	r3, .L20+8
+ 471 002a 5B88     		ldrh	r3, [r3, #2]	@ movhi
+ 472 002c 9AB2     		uxth	r2, r3
+ 473              		.loc 1 142 32
+ 474 002e 1C4B     		ldr	r3, .L20+16
+ 475 0030 1A80     		strh	r2, [r3]	@ movhi
+ 143:Core/Src/it_handlers.c ****         first_run = 0;
+ 476              		.loc 1 143 19
+ 477 0032 184B     		ldr	r3, .L20+4
+ 478 0034 0022     		movs	r2, #0
+ 479 0036 1A70     		strb	r2, [r3]
+ 480              	.LBE2:
+ 144:Core/Src/it_handlers.c ****     } else {
+ 145:Core/Src/it_handlers.c ****         // Фильтр для датчика влажности (K = 64 -> сдвиг на 6)
+ 146:Core/Src/it_handlers.c ****         humidity_filtered = humidity_filtered - (humidity_filtered >> 6) + (adc_buf[0] >> 6) ;
+ 147:Core/Src/it_handlers.c ****         
+ 148:Core/Src/it_handlers.c ****         // Фильтр для потенциометра (K = 32 -> сдвиг на 5)
+ 149:Core/Src/it_handlers.c ****         potentiometer_filtered = potentiometer_filtered - (potentiometer_filtered >> 5) + (adc_buf[
+ 150:Core/Src/it_handlers.c ****     }
+ 151:Core/Src/it_handlers.c **** }
+ 152:Core/Src/it_handlers.c **** }
+ 481              		.loc 1 152 1
+ 482 0038 25E0     		b	.L19
+ 483              	.L18:
+ 484              	.LBB3:
+ 146:Core/Src/it_handlers.c ****         
+ 485              		.loc 1 146 47
+ 486 003a 184B     		ldr	r3, .L20+12
+ 487 003c 1B88     		ldrh	r3, [r3]	@ movhi
+ 488 003e 9AB2     		uxth	r2, r3
+ 489 0040 164B     		ldr	r3, .L20+12
+ 490 0042 1B88     		ldrh	r3, [r3]	@ movhi
+ 491 0044 9BB2     		uxth	r3, r3
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 12
 
 
- 120:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS6);
- 526              		.loc 1 120 9
- 527 0176 374B     		ldr	r3, .L41+60
- 528 0178 9B69     		ldr	r3, [r3, #24]
- 529 017a 364A     		ldr	r2, .L41+60
- 530 017c 43F04003 		orr	r3, r3, #64
- 531 0180 9361     		str	r3, [r2, #24]
- 121:Core/Src/it_handlers.c ****         Led1_State = 1;
- 532              		.loc 1 121 20
- 533 0182 284B     		ldr	r3, .L41+12
- 534 0184 0122     		movs	r2, #1
- 535 0186 1A70     		strb	r2, [r3]
- 536 0188 27E0     		b	.L24
- 537              	.L23:
- 122:Core/Src/it_handlers.c ****     }
- 123:Core/Src/it_handlers.c ****     else if ((Flicker_Led1Count >= Flicker_Led1Frequency) & ((Flicker_Led1Count < 2 * Flicker_Led1F
- 538              		.loc 1 123 59
- 539 018a 254B     		ldr	r3, .L41+8
- 540 018c 1B68     		ldr	r3, [r3]
- 541              		.loc 1 123 33
- 542 018e 304A     		ldr	r2, .L41+56
- 543 0190 1268     		ldr	r2, [r2]
- 544              		.loc 1 123 59
- 545 0192 9342     		cmp	r3, r2
- 546 0194 2CBF     		ite	cs
- 547 0196 0123     		movcs	r3, #1
- 548 0198 0023     		movcc	r3, #0
- 549 019a DAB2     		uxtb	r2, r3
- 550              		.loc 1 123 85
- 551 019c 2C4B     		ldr	r3, .L41+56
- 552 019e 1B68     		ldr	r3, [r3]
- 553 01a0 5B00     		lsls	r3, r3, #1
- 554 01a2 1946     		mov	r1, r3
- 555              		.loc 1 123 59
- 556 01a4 1E4B     		ldr	r3, .L41+8
- 557 01a6 1B68     		ldr	r3, [r3]
- 558 01a8 9942     		cmp	r1, r3
- 559 01aa 8CBF     		ite	hi
- 560 01ac 0123     		movhi	r3, #1
- 561 01ae 0023     		movls	r3, #0
- 562 01b0 DBB2     		uxtb	r3, r3
- 563 01b2 1340     		ands	r3, r3, r2
- 564 01b4 DBB2     		uxtb	r3, r3
- 565              		.loc 1 123 13
- 566 01b6 002B     		cmp	r3, #0
- 567 01b8 09D0     		beq	.L25
- 124:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
- 568              		.loc 1 124 9
- 569 01ba 264B     		ldr	r3, .L41+60
- 570 01bc 9B69     		ldr	r3, [r3, #24]
- 571 01be 254A     		ldr	r2, .L41+60
- 572 01c0 43F48003 		orr	r3, r3, #4194304
- 573 01c4 9361     		str	r3, [r2, #24]
- 125:Core/Src/it_handlers.c ****         Led1_State = 0;
- 574              		.loc 1 125 20
- 575 01c6 174B     		ldr	r3, .L41+12
- 576 01c8 0022     		movs	r2, #0
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 13
+ 492 0046 9B09     		lsrs	r3, r3, #6
+ 493 0048 9BB2     		uxth	r3, r3
+ 494 004a D31A     		subs	r3, r2, r3
+ 495 004c 9AB2     		uxth	r2, r3
+ 146:Core/Src/it_handlers.c ****         
+ 496              		.loc 1 146 84
+ 497 004e 124B     		ldr	r3, .L20+8
+ 498 0050 1B88     		ldrh	r3, [r3]	@ movhi
+ 499 0052 9BB2     		uxth	r3, r3
+ 146:Core/Src/it_handlers.c ****         
+ 500              		.loc 1 146 74
+ 501 0054 9B09     		lsrs	r3, r3, #6
+ 502 0056 9BB2     		uxth	r3, r3
+ 503 0058 1344     		add	r3, r3, r2
+ 504 005a 9AB2     		uxth	r2, r3
+ 146:Core/Src/it_handlers.c ****         
+ 505              		.loc 1 146 27
+ 506 005c 0F4B     		ldr	r3, .L20+12
+ 507 005e 1A80     		strh	r2, [r3]	@ movhi
+ 149:Core/Src/it_handlers.c ****     }
+ 508              		.loc 1 149 57
+ 509 0060 0F4B     		ldr	r3, .L20+16
+ 510 0062 1B88     		ldrh	r3, [r3]	@ movhi
+ 511 0064 9AB2     		uxth	r2, r3
+ 512 0066 0E4B     		ldr	r3, .L20+16
+ 513 0068 1B88     		ldrh	r3, [r3]	@ movhi
+ 514 006a 9BB2     		uxth	r3, r3
+ 515 006c 5B09     		lsrs	r3, r3, #5
+ 516 006e 9BB2     		uxth	r3, r3
+ 517 0070 D31A     		subs	r3, r2, r3
+ 518 0072 9AB2     		uxth	r2, r3
+ 149:Core/Src/it_handlers.c ****     }
+ 519              		.loc 1 149 99
+ 520 0074 084B     		ldr	r3, .L20+8
+ 521 0076 5B88     		ldrh	r3, [r3, #2]	@ movhi
+ 522 0078 9BB2     		uxth	r3, r3
+ 149:Core/Src/it_handlers.c ****     }
+ 523              		.loc 1 149 89
+ 524 007a 5B09     		lsrs	r3, r3, #5
+ 525 007c 9BB2     		uxth	r3, r3
+ 526 007e 1344     		add	r3, r3, r2
+ 527 0080 9AB2     		uxth	r2, r3
+ 149:Core/Src/it_handlers.c ****     }
+ 528              		.loc 1 149 32
+ 529 0082 074B     		ldr	r3, .L20+16
+ 530 0084 1A80     		strh	r2, [r3]	@ movhi
+ 531              	.L19:
+ 532              	.LBE3:
+ 533              		.loc 1 152 1
+ 534 0086 00BF     		nop
+ 535 0088 BD46     		mov	sp, r7
+ 536              	.LCFI6:
+ 537              		.cfi_def_cfa_register 13
+ 538              		@ sp needed
+ 539 008a 5DF8047B 		ldr	r7, [sp], #4
+ 540              	.LCFI7:
+ 541              		.cfi_restore 7
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 13
 
 
- 577 01ca 1A70     		strb	r2, [r3]
- 578 01cc 05E0     		b	.L24
- 579              	.L25:
- 126:Core/Src/it_handlers.c ****     }
- 127:Core/Src/it_handlers.c ****     else {
- 128:Core/Src/it_handlers.c ****         Flicker_Led1Count = 0;
- 580              		.loc 1 128 27
- 581 01ce 144B     		ldr	r3, .L41+8
- 582 01d0 0022     		movs	r2, #0
- 583 01d2 1A60     		str	r2, [r3]
- 129:Core/Src/it_handlers.c ****         Led1_State = 0;
- 584              		.loc 1 129 20
- 585 01d4 134B     		ldr	r3, .L41+12
- 586 01d6 0022     		movs	r2, #0
- 587 01d8 1A70     		strb	r2, [r3]
- 588              	.L24:
- 130:Core/Src/it_handlers.c ****     }
- 131:Core/Src/it_handlers.c ****     // PC7 - 2-ой светодиод
- 132:Core/Src/it_handlers.c ****     if ((Flicker_Led2Count > 0) & (Flicker_Led2Count < Flicker_Led2Frequency)) {
- 589              		.loc 1 132 33
- 590 01da 134B     		ldr	r3, .L41+16
- 591 01dc 1B68     		ldr	r3, [r3]
- 592 01de 002B     		cmp	r3, #0
- 593 01e0 14BF     		ite	ne
- 594 01e2 0123     		movne	r3, #1
- 595 01e4 0023     		moveq	r3, #0
- 596 01e6 DAB2     		uxtb	r2, r3
- 597 01e8 0F4B     		ldr	r3, .L41+16
- 598 01ea 1B68     		ldr	r3, [r3]
- 599              		.loc 1 132 54
- 600 01ec 1A49     		ldr	r1, .L41+64
- 601 01ee 0968     		ldr	r1, [r1]
- 602              		.loc 1 132 33
- 603 01f0 8B42     		cmp	r3, r1
- 604 01f2 34BF     		ite	cc
- 605 01f4 0123     		movcc	r3, #1
- 606 01f6 0023     		movcs	r3, #0
- 607 01f8 DBB2     		uxtb	r3, r3
- 608 01fa 1340     		ands	r3, r3, r2
- 609 01fc DBB2     		uxtb	r3, r3
- 610              		.loc 1 132 8
- 611 01fe 002B     		cmp	r3, #0
- 612 0200 2CD0     		beq	.L26
- 133:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS7);
- 613              		.loc 1 133 9
- 614 0202 144B     		ldr	r3, .L41+60
- 615 0204 9B69     		ldr	r3, [r3, #24]
- 616 0206 134A     		ldr	r2, .L41+60
- 617 0208 43F08003 		orr	r3, r3, #128
- 618 020c 9361     		str	r3, [r2, #24]
- 134:Core/Src/it_handlers.c ****         Led2_State = 1;
- 619              		.loc 1 134 20
- 620 020e 074B     		ldr	r3, .L41+20
- 621 0210 0122     		movs	r2, #1
- 622 0212 1A70     		strb	r2, [r3]
- 623 0214 4AE0     		b	.L27
- 624              	.L42:
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 14
+ 542              		.cfi_def_cfa_offset 0
+ 543 008e 7047     		bx	lr
+ 544              	.L21:
+ 545              		.align	2
+ 546              	.L20:
+ 547 0090 00640240 		.word	1073898496
+ 548 0094 00000000 		.word	first_run.0
+ 549 0098 00000000 		.word	adc_buf
+ 550 009c 00000000 		.word	humidity_filtered
+ 551 00a0 00000000 		.word	potentiometer_filtered
+ 552              		.cfi_endproc
+ 553              	.LFE131:
+ 555              		.section	.text.SysTick_Handler,"ax",%progbits
+ 556              		.align	1
+ 557              		.global	SysTick_Handler
+ 558              		.syntax unified
+ 559              		.thumb
+ 560              		.thumb_func
+ 562              	SysTick_Handler:
+ 563              	.LFB132:
+ 153:Core/Src/it_handlers.c **** 
+ 154:Core/Src/it_handlers.c **** 
+ 155:Core/Src/it_handlers.c **** /**
+ 156:Core/Src/it_handlers.c ****  * @brief ИСключение при срабатывании таймера
+ 157:Core/Src/it_handlers.c ****  */
+ 158:Core/Src/it_handlers.c **** void SysTick_Handler(void){
+ 564              		.loc 1 158 27
+ 565              		.cfi_startproc
+ 566              		@ args = 0, pretend = 0, frame = 0
+ 567              		@ frame_needed = 1, uses_anonymous_args = 0
+ 568              		@ link register save eliminated.
+ 569 0000 80B4     		push	{r7}
+ 570              	.LCFI8:
+ 571              		.cfi_def_cfa_offset 4
+ 572              		.cfi_offset 7, -4
+ 573 0002 00AF     		add	r7, sp, #0
+ 574              	.LCFI9:
+ 575              		.cfi_def_cfa_register 7
+ 159:Core/Src/it_handlers.c ****     GlobalTickCount++;
+ 576              		.loc 1 159 20
+ 577 0004 904B     		ldr	r3, .L43
+ 578 0006 1B68     		ldr	r3, [r3]
+ 579 0008 0133     		adds	r3, r3, #1
+ 580 000a 8F4A     		ldr	r2, .L43
+ 581 000c 1360     		str	r3, [r2]
+ 160:Core/Src/it_handlers.c ****     
+ 161:Core/Src/it_handlers.c ****     // Реализуем счетчик для каждого светодиода
+ 162:Core/Src/it_handlers.c ****     // Каждый счетчик будет производит нужное количеств�
+ 163:Core/Src/it_handlers.c ****     if (Btn1_State & (GlobalTickCount > 0)) {
+ 582              		.loc 1 163 20
+ 583 000e 8F4B     		ldr	r3, .L43+4
+ 584 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 585 0012 1A46     		mov	r2, r3
+ 586              		.loc 1 163 39
+ 587 0014 8C4B     		ldr	r3, .L43
+ 588 0016 1B68     		ldr	r3, [r3]
+ 589 0018 002B     		cmp	r3, #0
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 14
 
 
- 625 0216 00BF     		.align	2
- 626              	.L41:
- 627 0218 00000000 		.word	GlobalTickCount
- 628 021c 00000000 		.word	Btn1_State
- 629 0220 00000000 		.word	Flicker_Led1Count
- 630 0224 00000000 		.word	Led1_State
- 631 0228 00000000 		.word	Flicker_Led2Count
- 632 022c 00000000 		.word	Led2_State
- 633 0230 00000000 		.word	Flicker_Led3Count
- 634 0234 00000000 		.word	Led3_State
- 635 0238 00000000 		.word	Flicker_Led4Count
- 636 023c 00000000 		.word	Led4_State
- 637 0240 00000000 		.word	Flicker_Led5Count
- 638 0244 00000000 		.word	Led5_State
- 639 0248 00000000 		.word	Flicker_Led6Count
- 640 024c 00000000 		.word	Led6_State
- 641 0250 00000000 		.word	Flicker_Led1Frequency
- 642 0254 00080240 		.word	1073874944
- 643 0258 00000000 		.word	Flicker_Led2Frequency
- 644              	.L26:
- 135:Core/Src/it_handlers.c ****     }
- 136:Core/Src/it_handlers.c ****     else if ((Flicker_Led2Count >= Flicker_Led2Frequency) & ((Flicker_Led2Count < 2 * Flicker_Led2F
- 645              		.loc 1 136 59
- 646 025c 8B4B     		ldr	r3, .L43
- 647 025e 1B68     		ldr	r3, [r3]
- 648              		.loc 1 136 33
- 649 0260 8B4A     		ldr	r2, .L43+4
- 650 0262 1268     		ldr	r2, [r2]
- 651              		.loc 1 136 59
- 652 0264 9342     		cmp	r3, r2
- 653 0266 2CBF     		ite	cs
- 654 0268 0123     		movcs	r3, #1
- 655 026a 0023     		movcc	r3, #0
- 656 026c DAB2     		uxtb	r2, r3
- 657              		.loc 1 136 85
- 658 026e 884B     		ldr	r3, .L43+4
- 659 0270 1B68     		ldr	r3, [r3]
- 660 0272 5B00     		lsls	r3, r3, #1
- 661 0274 1946     		mov	r1, r3
- 662              		.loc 1 136 59
- 663 0276 854B     		ldr	r3, .L43
- 664 0278 1B68     		ldr	r3, [r3]
- 665 027a 9942     		cmp	r1, r3
- 666 027c 8CBF     		ite	hi
- 667 027e 0123     		movhi	r3, #1
- 668 0280 0023     		movls	r3, #0
- 669 0282 DBB2     		uxtb	r3, r3
- 670 0284 1340     		ands	r3, r3, r2
- 671 0286 DBB2     		uxtb	r3, r3
- 672              		.loc 1 136 13
- 673 0288 002B     		cmp	r3, #0
- 674 028a 09D0     		beq	.L28
- 137:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
- 675              		.loc 1 137 9
- 676 028c 814B     		ldr	r3, .L43+8
- 677 028e 9B69     		ldr	r3, [r3, #24]
- 678 0290 804A     		ldr	r2, .L43+8
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 15
+ 590 001a 14BF     		ite	ne
+ 591 001c 0123     		movne	r3, #1
+ 592 001e 0023     		moveq	r3, #0
+ 593 0020 DBB2     		uxtb	r3, r3
+ 594              		.loc 1 163 20
+ 595 0022 1340     		ands	r3, r3, r2
+ 596              		.loc 1 163 8
+ 597 0024 002B     		cmp	r3, #0
+ 598 0026 1ED0     		beq	.L23
+ 164:Core/Src/it_handlers.c ****         Flicker_Led1Count++; 
+ 599              		.loc 1 164 26
+ 600 0028 894B     		ldr	r3, .L43+8
+ 601 002a 1B68     		ldr	r3, [r3]
+ 602 002c 0133     		adds	r3, r3, #1
+ 603 002e 884A     		ldr	r2, .L43+8
+ 604 0030 1360     		str	r3, [r2]
+ 165:Core/Src/it_handlers.c ****         Flicker_Led2Count++;
+ 605              		.loc 1 165 26
+ 606 0032 884B     		ldr	r3, .L43+12
+ 607 0034 1B68     		ldr	r3, [r3]
+ 608 0036 0133     		adds	r3, r3, #1
+ 609 0038 864A     		ldr	r2, .L43+12
+ 610 003a 1360     		str	r3, [r2]
+ 166:Core/Src/it_handlers.c ****         Flicker_Led3Count++;
+ 611              		.loc 1 166 26
+ 612 003c 864B     		ldr	r3, .L43+16
+ 613 003e 1B68     		ldr	r3, [r3]
+ 614 0040 0133     		adds	r3, r3, #1
+ 615 0042 854A     		ldr	r2, .L43+16
+ 616 0044 1360     		str	r3, [r2]
+ 167:Core/Src/it_handlers.c ****         Flicker_Led4Count++;
+ 617              		.loc 1 167 26
+ 618 0046 854B     		ldr	r3, .L43+20
+ 619 0048 1B68     		ldr	r3, [r3]
+ 620 004a 0133     		adds	r3, r3, #1
+ 621 004c 834A     		ldr	r2, .L43+20
+ 622 004e 1360     		str	r3, [r2]
+ 168:Core/Src/it_handlers.c ****         Flicker_Led5Count++;
+ 623              		.loc 1 168 26
+ 624 0050 834B     		ldr	r3, .L43+24
+ 625 0052 1B68     		ldr	r3, [r3]
+ 626 0054 0133     		adds	r3, r3, #1
+ 627 0056 824A     		ldr	r2, .L43+24
+ 628 0058 1360     		str	r3, [r2]
+ 169:Core/Src/it_handlers.c ****         Flicker_Led6Count++;
+ 629              		.loc 1 169 26
+ 630 005a 824B     		ldr	r3, .L43+28
+ 631 005c 1B68     		ldr	r3, [r3]
+ 632 005e 0133     		adds	r3, r3, #1
+ 633 0060 804A     		ldr	r2, .L43+28
+ 634 0062 1360     		str	r3, [r2]
+ 635 0064 23E0     		b	.L24
+ 636              	.L23:
+ 170:Core/Src/it_handlers.c ****     }
+ 171:Core/Src/it_handlers.c ****     else {
+ 172:Core/Src/it_handlers.c ****         Flicker_Led1Count = 0;
+ 637              		.loc 1 172 27
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 15
 
 
- 679 0292 43F40003 		orr	r3, r3, #8388608
- 680 0296 9361     		str	r3, [r2, #24]
- 138:Core/Src/it_handlers.c ****         Led2_State = 0;
- 681              		.loc 1 138 20
- 682 0298 7F4B     		ldr	r3, .L43+12
- 683 029a 0022     		movs	r2, #0
- 684 029c 1A70     		strb	r2, [r3]
- 685 029e 05E0     		b	.L27
- 686              	.L28:
- 139:Core/Src/it_handlers.c ****     }
- 140:Core/Src/it_handlers.c ****     else {
- 141:Core/Src/it_handlers.c ****         Flicker_Led2Count = 0;
- 687              		.loc 1 141 27
- 688 02a0 7A4B     		ldr	r3, .L43
- 689 02a2 0022     		movs	r2, #0
- 690 02a4 1A60     		str	r2, [r3]
- 142:Core/Src/it_handlers.c ****         Led2_State = 0;
- 691              		.loc 1 142 20
- 692 02a6 7C4B     		ldr	r3, .L43+12
- 693 02a8 0022     		movs	r2, #0
- 694 02aa 1A70     		strb	r2, [r3]
- 695              	.L27:
- 143:Core/Src/it_handlers.c ****     }    
- 144:Core/Src/it_handlers.c ****     // PB5 - 3-ий светодиод
- 145:Core/Src/it_handlers.c ****     if ((Flicker_Led3Count > 0) & (Flicker_Led3Count < Flicker_Led3Frequency)) {
- 696              		.loc 1 145 33
- 697 02ac 7B4B     		ldr	r3, .L43+16
- 698 02ae 1B68     		ldr	r3, [r3]
- 699 02b0 002B     		cmp	r3, #0
- 700 02b2 14BF     		ite	ne
- 701 02b4 0123     		movne	r3, #1
- 702 02b6 0023     		moveq	r3, #0
- 703 02b8 DAB2     		uxtb	r2, r3
- 704 02ba 784B     		ldr	r3, .L43+16
- 705 02bc 1B68     		ldr	r3, [r3]
- 706              		.loc 1 145 54
- 707 02be 7849     		ldr	r1, .L43+20
- 708 02c0 0968     		ldr	r1, [r1]
- 709              		.loc 1 145 33
- 710 02c2 8B42     		cmp	r3, r1
- 711 02c4 34BF     		ite	cc
- 712 02c6 0123     		movcc	r3, #1
- 713 02c8 0023     		movcs	r3, #0
- 714 02ca DBB2     		uxtb	r3, r3
- 715 02cc 1340     		ands	r3, r3, r2
- 716 02ce DBB2     		uxtb	r3, r3
- 717              		.loc 1 145 8
- 718 02d0 002B     		cmp	r3, #0
- 719 02d2 09D0     		beq	.L29
- 146:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS5); 
- 720              		.loc 1 146 9
- 721 02d4 734B     		ldr	r3, .L43+24
- 722 02d6 9B69     		ldr	r3, [r3, #24]
- 723 02d8 724A     		ldr	r2, .L43+24
- 724 02da 43F02003 		orr	r3, r3, #32
- 725 02de 9361     		str	r3, [r2, #24]
- 147:Core/Src/it_handlers.c ****         Led3_State = 1;
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 16
-
-
- 726              		.loc 1 147 20
- 727 02e0 714B     		ldr	r3, .L43+28
- 728 02e2 0122     		movs	r2, #1
- 729 02e4 1A70     		strb	r2, [r3]
- 730 02e6 27E0     		b	.L30
- 731              	.L29:
- 148:Core/Src/it_handlers.c ****     }
- 149:Core/Src/it_handlers.c ****     else if ((Flicker_Led3Count >= Flicker_Led3Frequency) & ((Flicker_Led3Count < 2 * Flicker_Led3F
- 732              		.loc 1 149 59
- 733 02e8 6C4B     		ldr	r3, .L43+16
- 734 02ea 1B68     		ldr	r3, [r3]
- 735              		.loc 1 149 33
- 736 02ec 6C4A     		ldr	r2, .L43+20
- 737 02ee 1268     		ldr	r2, [r2]
- 738              		.loc 1 149 59
- 739 02f0 9342     		cmp	r3, r2
- 740 02f2 2CBF     		ite	cs
- 741 02f4 0123     		movcs	r3, #1
- 742 02f6 0023     		movcc	r3, #0
- 743 02f8 DAB2     		uxtb	r2, r3
- 744              		.loc 1 149 85
- 745 02fa 694B     		ldr	r3, .L43+20
- 746 02fc 1B68     		ldr	r3, [r3]
- 747 02fe 5B00     		lsls	r3, r3, #1
- 748 0300 1946     		mov	r1, r3
- 749              		.loc 1 149 59
- 750 0302 664B     		ldr	r3, .L43+16
- 751 0304 1B68     		ldr	r3, [r3]
- 752 0306 9942     		cmp	r1, r3
- 753 0308 8CBF     		ite	hi
- 754 030a 0123     		movhi	r3, #1
- 755 030c 0023     		movls	r3, #0
- 756 030e DBB2     		uxtb	r3, r3
- 757 0310 1340     		ands	r3, r3, r2
- 758 0312 DBB2     		uxtb	r3, r3
- 759              		.loc 1 149 13
- 760 0314 002B     		cmp	r3, #0
- 761 0316 09D0     		beq	.L31
- 150:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5); 
- 762              		.loc 1 150 9
- 763 0318 624B     		ldr	r3, .L43+24
- 764 031a 9B69     		ldr	r3, [r3, #24]
- 765 031c 614A     		ldr	r2, .L43+24
- 766 031e 43F40013 		orr	r3, r3, #2097152
- 767 0322 9361     		str	r3, [r2, #24]
- 151:Core/Src/it_handlers.c ****         Led3_State = 0;
- 768              		.loc 1 151 20
- 769 0324 604B     		ldr	r3, .L43+28
- 770 0326 0022     		movs	r2, #0
- 771 0328 1A70     		strb	r2, [r3]
- 772 032a 05E0     		b	.L30
- 773              	.L31:
- 152:Core/Src/it_handlers.c ****     }
- 153:Core/Src/it_handlers.c ****     else {
- 154:Core/Src/it_handlers.c ****         Flicker_Led3Count = 0;
- 774              		.loc 1 154 27
- 775 032c 5B4B     		ldr	r3, .L43+16
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 17
-
-
- 776 032e 0022     		movs	r2, #0
- 777 0330 1A60     		str	r2, [r3]
- 155:Core/Src/it_handlers.c ****         Led3_State = 0;
- 778              		.loc 1 155 20
- 779 0332 5D4B     		ldr	r3, .L43+28
- 780 0334 0022     		movs	r2, #0
- 781 0336 1A70     		strb	r2, [r3]
- 782              	.L30:
- 156:Core/Src/it_handlers.c ****     }
- 157:Core/Src/it_handlers.c ****     // PB3
- 158:Core/Src/it_handlers.c ****     if ((Flicker_Led4Count > 0) & (Flicker_Led4Count < Flicker_Led4Frequency)) {
- 783              		.loc 1 158 33
- 784 0338 5C4B     		ldr	r3, .L43+32
- 785 033a 1B68     		ldr	r3, [r3]
- 786 033c 002B     		cmp	r3, #0
- 787 033e 14BF     		ite	ne
- 788 0340 0123     		movne	r3, #1
- 789 0342 0023     		moveq	r3, #0
- 790 0344 DAB2     		uxtb	r2, r3
- 791 0346 594B     		ldr	r3, .L43+32
- 792 0348 1B68     		ldr	r3, [r3]
- 793              		.loc 1 158 54
- 794 034a 5949     		ldr	r1, .L43+36
- 795 034c 0968     		ldr	r1, [r1]
- 796              		.loc 1 158 33
- 797 034e 8B42     		cmp	r3, r1
- 798 0350 34BF     		ite	cc
- 799 0352 0123     		movcc	r3, #1
- 800 0354 0023     		movcs	r3, #0
- 801 0356 DBB2     		uxtb	r3, r3
- 802 0358 1340     		ands	r3, r3, r2
- 803 035a DBB2     		uxtb	r3, r3
- 804              		.loc 1 158 8
- 805 035c 002B     		cmp	r3, #0
- 806 035e 09D0     		beq	.L32
- 159:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS3); 
- 807              		.loc 1 159 9
- 808 0360 504B     		ldr	r3, .L43+24
- 809 0362 9B69     		ldr	r3, [r3, #24]
- 810 0364 4F4A     		ldr	r2, .L43+24
- 811 0366 43F00803 		orr	r3, r3, #8
- 812 036a 9361     		str	r3, [r2, #24]
- 160:Core/Src/it_handlers.c ****         Led4_State = 1;
- 813              		.loc 1 160 20
- 814 036c 514B     		ldr	r3, .L43+40
- 815 036e 0122     		movs	r2, #1
- 816 0370 1A70     		strb	r2, [r3]
- 817 0372 27E0     		b	.L33
- 818              	.L32:
- 161:Core/Src/it_handlers.c ****     }
- 162:Core/Src/it_handlers.c ****     else if ((Flicker_Led4Count >= Flicker_Led4Frequency) & ((Flicker_Led4Count < 2 * Flicker_Led4F
- 819              		.loc 1 162 59
- 820 0374 4D4B     		ldr	r3, .L43+32
- 821 0376 1B68     		ldr	r3, [r3]
- 822              		.loc 1 162 33
- 823 0378 4D4A     		ldr	r2, .L43+36
- 824 037a 1268     		ldr	r2, [r2]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 18
-
-
- 825              		.loc 1 162 59
- 826 037c 9342     		cmp	r3, r2
- 827 037e 2CBF     		ite	cs
- 828 0380 0123     		movcs	r3, #1
- 829 0382 0023     		movcc	r3, #0
- 830 0384 DAB2     		uxtb	r2, r3
- 831              		.loc 1 162 85
- 832 0386 4A4B     		ldr	r3, .L43+36
- 833 0388 1B68     		ldr	r3, [r3]
- 834 038a 5B00     		lsls	r3, r3, #1
- 835 038c 1946     		mov	r1, r3
- 836              		.loc 1 162 59
- 837 038e 474B     		ldr	r3, .L43+32
- 838 0390 1B68     		ldr	r3, [r3]
- 839 0392 9942     		cmp	r1, r3
- 840 0394 8CBF     		ite	hi
- 841 0396 0123     		movhi	r3, #1
- 842 0398 0023     		movls	r3, #0
- 843 039a DBB2     		uxtb	r3, r3
- 844 039c 1340     		ands	r3, r3, r2
- 845 039e DBB2     		uxtb	r3, r3
- 846              		.loc 1 162 13
- 847 03a0 002B     		cmp	r3, #0
- 848 03a2 09D0     		beq	.L34
- 163:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3); 
- 849              		.loc 1 163 9
- 850 03a4 3F4B     		ldr	r3, .L43+24
- 851 03a6 9B69     		ldr	r3, [r3, #24]
- 852 03a8 3E4A     		ldr	r2, .L43+24
- 853 03aa 43F40023 		orr	r3, r3, #524288
- 854 03ae 9361     		str	r3, [r2, #24]
- 164:Core/Src/it_handlers.c ****         Led4_State = 0;
- 855              		.loc 1 164 20
- 856 03b0 404B     		ldr	r3, .L43+40
- 857 03b2 0022     		movs	r2, #0
- 858 03b4 1A70     		strb	r2, [r3]
- 859 03b6 05E0     		b	.L33
- 860              	.L34:
- 165:Core/Src/it_handlers.c ****     }
- 166:Core/Src/it_handlers.c ****     else {
- 167:Core/Src/it_handlers.c ****         Flicker_Led4Count = 0;
- 861              		.loc 1 167 27
- 862 03b8 3C4B     		ldr	r3, .L43+32
- 863 03ba 0022     		movs	r2, #0
- 864 03bc 1A60     		str	r2, [r3]
- 168:Core/Src/it_handlers.c ****         Led4_State = 0;
- 865              		.loc 1 168 20
- 866 03be 3D4B     		ldr	r3, .L43+40
- 867 03c0 0022     		movs	r2, #0
- 868 03c2 1A70     		strb	r2, [r3]
- 869              	.L33:
- 169:Core/Src/it_handlers.c ****     }
- 170:Core/Src/it_handlers.c ****     //PA4
- 171:Core/Src/it_handlers.c ****     if ((Flicker_Led5Count > 0) & (Flicker_Led5Count < Flicker_Led5Frequency)) {
- 870              		.loc 1 171 33
- 871 03c4 3C4B     		ldr	r3, .L43+44
- 872 03c6 1B68     		ldr	r3, [r3]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 19
-
-
- 873 03c8 002B     		cmp	r3, #0
- 874 03ca 14BF     		ite	ne
- 875 03cc 0123     		movne	r3, #1
- 876 03ce 0023     		moveq	r3, #0
- 877 03d0 DAB2     		uxtb	r2, r3
- 878 03d2 394B     		ldr	r3, .L43+44
- 879 03d4 1B68     		ldr	r3, [r3]
- 880              		.loc 1 171 54
- 881 03d6 3949     		ldr	r1, .L43+48
- 882 03d8 0968     		ldr	r1, [r1]
- 883              		.loc 1 171 33
- 884 03da 8B42     		cmp	r3, r1
- 885 03dc 34BF     		ite	cc
- 886 03de 0123     		movcc	r3, #1
- 887 03e0 0023     		movcs	r3, #0
- 888 03e2 DBB2     		uxtb	r3, r3
- 889 03e4 1340     		ands	r3, r3, r2
- 890 03e6 DBB2     		uxtb	r3, r3
- 891              		.loc 1 171 8
- 892 03e8 002B     		cmp	r3, #0
- 893 03ea 09D0     		beq	.L35
- 172:Core/Src/it_handlers.c ****         SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BS4);
- 894              		.loc 1 172 9
- 895 03ec 344B     		ldr	r3, .L43+52
- 896 03ee 9B69     		ldr	r3, [r3, #24]
- 897 03f0 334A     		ldr	r2, .L43+52
- 898 03f2 43F01003 		orr	r3, r3, #16
- 899 03f6 9361     		str	r3, [r2, #24]
- 173:Core/Src/it_handlers.c ****         Led5_State = 1;
- 900              		.loc 1 173 20
- 901 03f8 324B     		ldr	r3, .L43+56
- 902 03fa 0122     		movs	r2, #1
- 903 03fc 1A70     		strb	r2, [r3]
- 904 03fe 27E0     		b	.L36
- 905              	.L35:
- 174:Core/Src/it_handlers.c ****     }
- 175:Core/Src/it_handlers.c ****     else if ((Flicker_Led5Count >= Flicker_Led5Frequency) & ((Flicker_Led5Count < 2 * Flicker_Led5F
- 906              		.loc 1 175 59
- 907 0400 2D4B     		ldr	r3, .L43+44
- 908 0402 1B68     		ldr	r3, [r3]
- 909              		.loc 1 175 33
- 910 0404 2D4A     		ldr	r2, .L43+48
- 911 0406 1268     		ldr	r2, [r2]
- 912              		.loc 1 175 59
- 913 0408 9342     		cmp	r3, r2
- 914 040a 2CBF     		ite	cs
- 915 040c 0123     		movcs	r3, #1
- 916 040e 0023     		movcc	r3, #0
- 917 0410 DAB2     		uxtb	r2, r3
- 918              		.loc 1 175 85
- 919 0412 2A4B     		ldr	r3, .L43+48
- 920 0414 1B68     		ldr	r3, [r3]
- 921 0416 5B00     		lsls	r3, r3, #1
- 922 0418 1946     		mov	r1, r3
- 923              		.loc 1 175 59
- 924 041a 274B     		ldr	r3, .L43+44
- 925 041c 1B68     		ldr	r3, [r3]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 20
-
-
- 926 041e 9942     		cmp	r1, r3
- 927 0420 8CBF     		ite	hi
- 928 0422 0123     		movhi	r3, #1
- 929 0424 0023     		movls	r3, #0
- 930 0426 DBB2     		uxtb	r3, r3
- 931 0428 1340     		ands	r3, r3, r2
- 932 042a DBB2     		uxtb	r3, r3
- 933              		.loc 1 175 13
- 934 042c 002B     		cmp	r3, #0
- 935 042e 09D0     		beq	.L37
- 176:Core/Src/it_handlers.c ****         SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
- 936              		.loc 1 176 9
- 937 0430 234B     		ldr	r3, .L43+52
- 938 0432 9B69     		ldr	r3, [r3, #24]
- 939 0434 224A     		ldr	r2, .L43+52
- 940 0436 43F48013 		orr	r3, r3, #1048576
- 941 043a 9361     		str	r3, [r2, #24]
- 177:Core/Src/it_handlers.c ****         Led5_State = 0;
- 942              		.loc 1 177 20
- 943 043c 214B     		ldr	r3, .L43+56
- 944 043e 0022     		movs	r2, #0
- 945 0440 1A70     		strb	r2, [r3]
- 946 0442 05E0     		b	.L36
- 947              	.L37:
- 178:Core/Src/it_handlers.c ****     }
- 179:Core/Src/it_handlers.c ****     else {
+ 638 0066 7A4B     		ldr	r3, .L43+8
+ 639 0068 0022     		movs	r2, #0
+ 640 006a 1A60     		str	r2, [r3]
+ 173:Core/Src/it_handlers.c ****         Led1_State = 0;
+ 641              		.loc 1 173 20
+ 642 006c 7E4B     		ldr	r3, .L43+32
+ 643 006e 0022     		movs	r2, #0
+ 644 0070 1A70     		strb	r2, [r3]
+ 174:Core/Src/it_handlers.c ****         Flicker_Led2Count = 0;
+ 645              		.loc 1 174 27
+ 646 0072 784B     		ldr	r3, .L43+12
+ 647 0074 0022     		movs	r2, #0
+ 648 0076 1A60     		str	r2, [r3]
+ 175:Core/Src/it_handlers.c ****         Led2_State = 0;
+ 649              		.loc 1 175 20
+ 650 0078 7C4B     		ldr	r3, .L43+36
+ 651 007a 0022     		movs	r2, #0
+ 652 007c 1A70     		strb	r2, [r3]
+ 176:Core/Src/it_handlers.c ****         Flicker_Led3Count = 0;
+ 653              		.loc 1 176 27
+ 654 007e 764B     		ldr	r3, .L43+16
+ 655 0080 0022     		movs	r2, #0
+ 656 0082 1A60     		str	r2, [r3]
+ 177:Core/Src/it_handlers.c ****         Led3_State = 0;
+ 657              		.loc 1 177 20
+ 658 0084 7A4B     		ldr	r3, .L43+40
+ 659 0086 0022     		movs	r2, #0
+ 660 0088 1A70     		strb	r2, [r3]
+ 178:Core/Src/it_handlers.c ****         Flicker_Led4Count = 0;
+ 661              		.loc 1 178 27
+ 662 008a 744B     		ldr	r3, .L43+20
+ 663 008c 0022     		movs	r2, #0
+ 664 008e 1A60     		str	r2, [r3]
+ 179:Core/Src/it_handlers.c ****         Led4_State = 0;
+ 665              		.loc 1 179 20
+ 666 0090 784B     		ldr	r3, .L43+44
+ 667 0092 0022     		movs	r2, #0
+ 668 0094 1A70     		strb	r2, [r3]
  180:Core/Src/it_handlers.c ****         Flicker_Led5Count = 0;
- 948              		.loc 1 180 27
- 949 0444 1C4B     		ldr	r3, .L43+44
- 950 0446 0022     		movs	r2, #0
- 951 0448 1A60     		str	r2, [r3]
+ 669              		.loc 1 180 27
+ 670 0096 724B     		ldr	r3, .L43+24
+ 671 0098 0022     		movs	r2, #0
+ 672 009a 1A60     		str	r2, [r3]
  181:Core/Src/it_handlers.c ****         Led5_State = 0;
- 952              		.loc 1 181 20
- 953 044a 1E4B     		ldr	r3, .L43+56
- 954 044c 0022     		movs	r2, #0
- 955 044e 1A70     		strb	r2, [r3]
- 956              	.L36:
- 182:Core/Src/it_handlers.c ****     }
- 183:Core/Src/it_handlers.c ****     // PB4
- 184:Core/Src/it_handlers.c ****     if ((Flicker_Led6Count > 0) & (Flicker_Led6Count < Flicker_Led6Frequency)) {
- 957              		.loc 1 184 33
- 958 0450 1D4B     		ldr	r3, .L43+60
- 959 0452 1B68     		ldr	r3, [r3]
- 960 0454 002B     		cmp	r3, #0
- 961 0456 14BF     		ite	ne
- 962 0458 0123     		movne	r3, #1
- 963 045a 0023     		moveq	r3, #0
- 964 045c DAB2     		uxtb	r2, r3
- 965 045e 1A4B     		ldr	r3, .L43+60
- 966 0460 1B68     		ldr	r3, [r3]
- 967              		.loc 1 184 54
- 968 0462 1A49     		ldr	r1, .L43+64
- 969 0464 0968     		ldr	r1, [r1]
- 970              		.loc 1 184 33
- 971 0466 8B42     		cmp	r3, r1
- 972 0468 34BF     		ite	cc
- 973 046a 0123     		movcc	r3, #1
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 21
+ 673              		.loc 1 181 20
+ 674 009c 764B     		ldr	r3, .L43+48
+ 675 009e 0022     		movs	r2, #0
+ 676 00a0 1A70     		strb	r2, [r3]
+ 182:Core/Src/it_handlers.c ****         Flicker_Led6Count = 0;
+ 677              		.loc 1 182 27
+ 678 00a2 704B     		ldr	r3, .L43+28
+ 679 00a4 0022     		movs	r2, #0
+ 680 00a6 1A60     		str	r2, [r3]
+ 183:Core/Src/it_handlers.c ****         Led6_State = 0;
+ 681              		.loc 1 183 20
+ 682 00a8 744B     		ldr	r3, .L43+52
+ 683 00aa 0022     		movs	r2, #0
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 16
 
 
- 974 046c 0023     		movcs	r3, #0
- 975 046e DBB2     		uxtb	r3, r3
- 976 0470 1340     		ands	r3, r3, r2
- 977 0472 DBB2     		uxtb	r3, r3
- 978              		.loc 1 184 8
- 979 0474 002B     		cmp	r3, #0
- 980 0476 2DD0     		beq	.L38
- 185:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS4);
- 981              		.loc 1 185 9
- 982 0478 0A4B     		ldr	r3, .L43+24
- 983 047a 9B69     		ldr	r3, [r3, #24]
- 984 047c 094A     		ldr	r2, .L43+24
- 985 047e 43F01003 		orr	r3, r3, #16
- 986 0482 9361     		str	r3, [r2, #24]
- 186:Core/Src/it_handlers.c ****         Led6_State = 1;
- 987              		.loc 1 186 20
- 988 0484 124B     		ldr	r3, .L43+68
- 989 0486 0122     		movs	r2, #1
- 990 0488 1A70     		strb	r2, [r3]
- 991 048a 4BE0     		b	.L39
- 992              	.L44:
- 993              		.align	2
- 994              	.L43:
- 995 048c 00000000 		.word	Flicker_Led2Count
- 996 0490 00000000 		.word	Flicker_Led2Frequency
- 997 0494 00080240 		.word	1073874944
- 998 0498 00000000 		.word	Led2_State
- 999 049c 00000000 		.word	Flicker_Led3Count
- 1000 04a0 00000000 		.word	Flicker_Led3Frequency
- 1001 04a4 00040240 		.word	1073873920
- 1002 04a8 00000000 		.word	Led3_State
- 1003 04ac 00000000 		.word	Flicker_Led4Count
- 1004 04b0 00000000 		.word	Flicker_Led4Frequency
- 1005 04b4 00000000 		.word	Led4_State
- 1006 04b8 00000000 		.word	Flicker_Led5Count
- 1007 04bc 00000000 		.word	Flicker_Led5Frequency
- 1008 04c0 00000240 		.word	1073872896
- 1009 04c4 00000000 		.word	Led5_State
- 1010 04c8 00000000 		.word	Flicker_Led6Count
- 1011 04cc 00000000 		.word	Flicker_Led6Frequency
- 1012 04d0 00000000 		.word	Led6_State
- 1013              	.L38:
- 187:Core/Src/it_handlers.c ****     }
- 188:Core/Src/it_handlers.c ****     else if ((Flicker_Led6Count >= Flicker_Led6Frequency) & ((Flicker_Led6Count < 2 * Flicker_Led6F
- 1014              		.loc 1 188 59
- 1015 04d4 194B     		ldr	r3, .L45
- 1016 04d6 1B68     		ldr	r3, [r3]
- 1017              		.loc 1 188 33
- 1018 04d8 194A     		ldr	r2, .L45+4
- 1019 04da 1268     		ldr	r2, [r2]
- 1020              		.loc 1 188 59
- 1021 04dc 9342     		cmp	r3, r2
- 1022 04de 2CBF     		ite	cs
- 1023 04e0 0123     		movcs	r3, #1
- 1024 04e2 0023     		movcc	r3, #0
- 1025 04e4 DAB2     		uxtb	r2, r3
- 1026              		.loc 1 188 85
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 22
-
-
- 1027 04e6 164B     		ldr	r3, .L45+4
- 1028 04e8 1B68     		ldr	r3, [r3]
- 1029 04ea 5B00     		lsls	r3, r3, #1
- 1030 04ec 1946     		mov	r1, r3
- 1031              		.loc 1 188 59
- 1032 04ee 134B     		ldr	r3, .L45
- 1033 04f0 1B68     		ldr	r3, [r3]
- 1034 04f2 9942     		cmp	r1, r3
- 1035 04f4 8CBF     		ite	hi
- 1036 04f6 0123     		movhi	r3, #1
- 1037 04f8 0023     		movls	r3, #0
- 1038 04fa DBB2     		uxtb	r3, r3
- 1039 04fc 1340     		ands	r3, r3, r2
- 1040 04fe DBB2     		uxtb	r3, r3
- 1041              		.loc 1 188 13
- 1042 0500 002B     		cmp	r3, #0
- 1043 0502 09D0     		beq	.L40
- 189:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
- 1044              		.loc 1 189 9
- 1045 0504 0F4B     		ldr	r3, .L45+8
- 1046 0506 9B69     		ldr	r3, [r3, #24]
- 1047 0508 0E4A     		ldr	r2, .L45+8
- 1048 050a 43F48013 		orr	r3, r3, #1048576
- 1049 050e 9361     		str	r3, [r2, #24]
- 190:Core/Src/it_handlers.c ****         Led6_State = 0;
- 1050              		.loc 1 190 20
- 1051 0510 0D4B     		ldr	r3, .L45+12
- 1052 0512 0022     		movs	r2, #0
- 1053 0514 1A70     		strb	r2, [r3]
- 1054 0516 05E0     		b	.L39
- 1055              	.L40:
+ 684 00ac 1A70     		strb	r2, [r3]
+ 685              	.L24:
+ 184:Core/Src/it_handlers.c ****     }
+ 185:Core/Src/it_handlers.c **** 
+ 186:Core/Src/it_handlers.c ****     // А теперь настраиваем включение и выключение каждо
+ 187:Core/Src/it_handlers.c ****     // PC6 - 1-ый светодиод
+ 188:Core/Src/it_handlers.c ****     if ((Flicker_Led1Count > 0) & (Flicker_Led1Count < Flicker_Led1Frequency)) {
+ 686              		.loc 1 188 33
+ 687 00ae 684B     		ldr	r3, .L43+8
+ 688 00b0 1B68     		ldr	r3, [r3]
+ 689 00b2 002B     		cmp	r3, #0
+ 690 00b4 14BF     		ite	ne
+ 691 00b6 0123     		movne	r3, #1
+ 692 00b8 0023     		moveq	r3, #0
+ 693 00ba DAB2     		uxtb	r2, r3
+ 694 00bc 644B     		ldr	r3, .L43+8
+ 695 00be 1B68     		ldr	r3, [r3]
+ 696              		.loc 1 188 54
+ 697 00c0 6F49     		ldr	r1, .L43+56
+ 698 00c2 0968     		ldr	r1, [r1]
+ 699              		.loc 1 188 33
+ 700 00c4 8B42     		cmp	r3, r1
+ 701 00c6 34BF     		ite	cc
+ 702 00c8 0123     		movcc	r3, #1
+ 703 00ca 0023     		movcs	r3, #0
+ 704 00cc DBB2     		uxtb	r3, r3
+ 705 00ce 1340     		ands	r3, r3, r2
+ 706 00d0 DBB2     		uxtb	r3, r3
+ 707              		.loc 1 188 8
+ 708 00d2 002B     		cmp	r3, #0
+ 709 00d4 09D0     		beq	.L25
+ 189:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS6);
+ 710              		.loc 1 189 9
+ 711 00d6 6B4B     		ldr	r3, .L43+60
+ 712 00d8 9B69     		ldr	r3, [r3, #24]
+ 713 00da 6A4A     		ldr	r2, .L43+60
+ 714 00dc 43F04003 		orr	r3, r3, #64
+ 715 00e0 9361     		str	r3, [r2, #24]
+ 190:Core/Src/it_handlers.c ****         Led1_State = 1;
+ 716              		.loc 1 190 20
+ 717 00e2 614B     		ldr	r3, .L43+32
+ 718 00e4 0122     		movs	r2, #1
+ 719 00e6 1A70     		strb	r2, [r3]
+ 720 00e8 27E0     		b	.L26
+ 721              	.L25:
  191:Core/Src/it_handlers.c ****     }
- 192:Core/Src/it_handlers.c ****     else {
- 193:Core/Src/it_handlers.c ****         Flicker_Led6Count = 0;
- 1056              		.loc 1 193 27
- 1057 0518 084B     		ldr	r3, .L45
- 1058 051a 0022     		movs	r2, #0
- 1059 051c 1A60     		str	r2, [r3]
- 194:Core/Src/it_handlers.c ****         Led6_State = 0;
- 1060              		.loc 1 194 20
- 1061 051e 0A4B     		ldr	r3, .L45+12
- 1062 0520 0022     		movs	r2, #0
- 1063 0522 1A70     		strb	r2, [r3]
- 1064              	.L39:
+ 192:Core/Src/it_handlers.c ****     else if ((Flicker_Led1Count >= Flicker_Led1Frequency) & ((Flicker_Led1Count < 2 * Flicker_Led1F
+ 722              		.loc 1 192 59
+ 723 00ea 594B     		ldr	r3, .L43+8
+ 724 00ec 1B68     		ldr	r3, [r3]
+ 725              		.loc 1 192 33
+ 726 00ee 644A     		ldr	r2, .L43+56
+ 727 00f0 1268     		ldr	r2, [r2]
+ 728              		.loc 1 192 59
+ 729 00f2 9342     		cmp	r3, r2
+ 730 00f4 2CBF     		ite	cs
+ 731 00f6 0123     		movcs	r3, #1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 17
+
+
+ 732 00f8 0023     		movcc	r3, #0
+ 733 00fa DAB2     		uxtb	r2, r3
+ 734              		.loc 1 192 85
+ 735 00fc 604B     		ldr	r3, .L43+56
+ 736 00fe 1B68     		ldr	r3, [r3]
+ 737 0100 5B00     		lsls	r3, r3, #1
+ 738 0102 1946     		mov	r1, r3
+ 739              		.loc 1 192 59
+ 740 0104 524B     		ldr	r3, .L43+8
+ 741 0106 1B68     		ldr	r3, [r3]
+ 742 0108 9942     		cmp	r1, r3
+ 743 010a 8CBF     		ite	hi
+ 744 010c 0123     		movhi	r3, #1
+ 745 010e 0023     		movls	r3, #0
+ 746 0110 DBB2     		uxtb	r3, r3
+ 747 0112 1340     		ands	r3, r3, r2
+ 748 0114 DBB2     		uxtb	r3, r3
+ 749              		.loc 1 192 13
+ 750 0116 002B     		cmp	r3, #0
+ 751 0118 09D0     		beq	.L27
+ 193:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR6);
+ 752              		.loc 1 193 9
+ 753 011a 5A4B     		ldr	r3, .L43+60
+ 754 011c 9B69     		ldr	r3, [r3, #24]
+ 755 011e 594A     		ldr	r2, .L43+60
+ 756 0120 43F48003 		orr	r3, r3, #4194304
+ 757 0124 9361     		str	r3, [r2, #24]
+ 194:Core/Src/it_handlers.c ****         Led1_State = 0;
+ 758              		.loc 1 194 20
+ 759 0126 504B     		ldr	r3, .L43+32
+ 760 0128 0022     		movs	r2, #0
+ 761 012a 1A70     		strb	r2, [r3]
+ 762 012c 05E0     		b	.L26
+ 763              	.L27:
  195:Core/Src/it_handlers.c ****     }
- 196:Core/Src/it_handlers.c ****     ExternInterruptTickCount++;
- 1065              		.loc 1 196 29
- 1066 0524 094B     		ldr	r3, .L45+16
- 1067 0526 1B88     		ldrh	r3, [r3]
- 1068 0528 0133     		adds	r3, r3, #1
- 1069 052a 9AB2     		uxth	r2, r3
- 1070 052c 074B     		ldr	r3, .L45+16
- 1071 052e 1A80     		strh	r2, [r3]	@ movhi
- 197:Core/Src/it_handlers.c **** 
- 198:Core/Src/it_handlers.c **** }
- 1072              		.loc 1 198 1
- 1073 0530 00BF     		nop
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 23
+ 196:Core/Src/it_handlers.c ****     else {
+ 197:Core/Src/it_handlers.c ****         Flicker_Led1Count = 0;
+ 764              		.loc 1 197 27
+ 765 012e 484B     		ldr	r3, .L43+8
+ 766 0130 0022     		movs	r2, #0
+ 767 0132 1A60     		str	r2, [r3]
+ 198:Core/Src/it_handlers.c ****         Led1_State = 0;
+ 768              		.loc 1 198 20
+ 769 0134 4C4B     		ldr	r3, .L43+32
+ 770 0136 0022     		movs	r2, #0
+ 771 0138 1A70     		strb	r2, [r3]
+ 772              	.L26:
+ 199:Core/Src/it_handlers.c ****     }
+ 200:Core/Src/it_handlers.c ****     // PC7 - 2-ой светодиод
+ 201:Core/Src/it_handlers.c ****     if ((Flicker_Led2Count > 0) & (Flicker_Led2Count < Flicker_Led2Frequency)) {
+ 773              		.loc 1 201 33
+ 774 013a 464B     		ldr	r3, .L43+12
+ 775 013c 1B68     		ldr	r3, [r3]
+ 776 013e 002B     		cmp	r3, #0
+ 777 0140 14BF     		ite	ne
+ 778 0142 0123     		movne	r3, #1
+ 779 0144 0023     		moveq	r3, #0
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 18
 
 
- 1074 0532 BD46     		mov	sp, r7
- 1075              	.LCFI6:
- 1076              		.cfi_def_cfa_register 13
- 1077              		@ sp needed
- 1078 0534 5DF8047B 		ldr	r7, [sp], #4
- 1079              	.LCFI7:
- 1080              		.cfi_restore 7
- 1081              		.cfi_def_cfa_offset 0
- 1082 0538 7047     		bx	lr
- 1083              	.L46:
- 1084 053a 00BF     		.align	2
- 1085              	.L45:
- 1086 053c 00000000 		.word	Flicker_Led6Count
- 1087 0540 00000000 		.word	Flicker_Led6Frequency
- 1088 0544 00040240 		.word	1073873920
- 1089 0548 00000000 		.word	Led6_State
- 1090 054c 00000000 		.word	ExternInterruptTickCount
- 1091              		.cfi_endproc
- 1092              	.LFE131:
- 1094              		.global	DelayTickCount
- 1095              		.section	.bss.DelayTickCount,"aw",%nobits
- 1096              		.align	1
- 1099              	DelayTickCount:
- 1100 0000 0000     		.space	2
- 1101              		.section	.text.User_Delay,"ax",%progbits
- 1102              		.align	1
- 1103              		.global	User_Delay
- 1104              		.syntax unified
- 1105              		.thumb
- 1106              		.thumb_func
- 1108              	User_Delay:
- 1109              	.LFB132:
- 199:Core/Src/it_handlers.c **** 
- 200:Core/Src/it_handlers.c **** // Прерывание-задержка
- 201:Core/Src/it_handlers.c **** uint16_t DelayTickCount;
- 202:Core/Src/it_handlers.c **** 
- 203:Core/Src/it_handlers.c **** void User_Delay(uint32_t delay){
- 1110              		.loc 1 203 32
- 1111              		.cfi_startproc
- 1112              		@ args = 0, pretend = 0, frame = 8
- 1113              		@ frame_needed = 1, uses_anonymous_args = 0
- 1114              		@ link register save eliminated.
- 1115 0000 80B4     		push	{r7}
- 1116              	.LCFI8:
- 1117              		.cfi_def_cfa_offset 4
- 1118              		.cfi_offset 7, -4
- 1119 0002 83B0     		sub	sp, sp, #12
- 1120              	.LCFI9:
- 1121              		.cfi_def_cfa_offset 16
- 1122 0004 00AF     		add	r7, sp, #0
- 1123              	.LCFI10:
- 1124              		.cfi_def_cfa_register 7
- 1125 0006 7860     		str	r0, [r7, #4]
- 204:Core/Src/it_handlers.c ****     while(DelayTickCount < delay){} //Цикл, благодаря которому происхо�
- 1126              		.loc 1 204 10
- 1127 0008 00BF     		nop
- 1128              	.L48:
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 24
+ 780 0146 DAB2     		uxtb	r2, r3
+ 781 0148 424B     		ldr	r3, .L43+12
+ 782 014a 1B68     		ldr	r3, [r3]
+ 783              		.loc 1 201 54
+ 784 014c 4E49     		ldr	r1, .L43+64
+ 785 014e 0968     		ldr	r1, [r1]
+ 786              		.loc 1 201 33
+ 787 0150 8B42     		cmp	r3, r1
+ 788 0152 34BF     		ite	cc
+ 789 0154 0123     		movcc	r3, #1
+ 790 0156 0023     		movcs	r3, #0
+ 791 0158 DBB2     		uxtb	r3, r3
+ 792 015a 1340     		ands	r3, r3, r2
+ 793 015c DBB2     		uxtb	r3, r3
+ 794              		.loc 1 201 8
+ 795 015e 002B     		cmp	r3, #0
+ 796 0160 09D0     		beq	.L28
+ 202:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BS7);
+ 797              		.loc 1 202 9
+ 798 0162 484B     		ldr	r3, .L43+60
+ 799 0164 9B69     		ldr	r3, [r3, #24]
+ 800 0166 474A     		ldr	r2, .L43+60
+ 801 0168 43F08003 		orr	r3, r3, #128
+ 802 016c 9361     		str	r3, [r2, #24]
+ 203:Core/Src/it_handlers.c ****         Led2_State = 1;
+ 803              		.loc 1 203 20
+ 804 016e 3F4B     		ldr	r3, .L43+36
+ 805 0170 0122     		movs	r2, #1
+ 806 0172 1A70     		strb	r2, [r3]
+ 807 0174 27E0     		b	.L29
+ 808              	.L28:
+ 204:Core/Src/it_handlers.c ****     }
+ 205:Core/Src/it_handlers.c ****     else if ((Flicker_Led2Count >= Flicker_Led2Frequency) & ((Flicker_Led2Count < 2 * Flicker_Led2F
+ 809              		.loc 1 205 59
+ 810 0176 374B     		ldr	r3, .L43+12
+ 811 0178 1B68     		ldr	r3, [r3]
+ 812              		.loc 1 205 33
+ 813 017a 434A     		ldr	r2, .L43+64
+ 814 017c 1268     		ldr	r2, [r2]
+ 815              		.loc 1 205 59
+ 816 017e 9342     		cmp	r3, r2
+ 817 0180 2CBF     		ite	cs
+ 818 0182 0123     		movcs	r3, #1
+ 819 0184 0023     		movcc	r3, #0
+ 820 0186 DAB2     		uxtb	r2, r3
+ 821              		.loc 1 205 85
+ 822 0188 3F4B     		ldr	r3, .L43+64
+ 823 018a 1B68     		ldr	r3, [r3]
+ 824 018c 5B00     		lsls	r3, r3, #1
+ 825 018e 1946     		mov	r1, r3
+ 826              		.loc 1 205 59
+ 827 0190 304B     		ldr	r3, .L43+12
+ 828 0192 1B68     		ldr	r3, [r3]
+ 829 0194 9942     		cmp	r1, r3
+ 830 0196 8CBF     		ite	hi
+ 831 0198 0123     		movhi	r3, #1
+ 832 019a 0023     		movls	r3, #0
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 19
 
 
- 1129              		.loc 1 204 26 discriminator 1
- 1130 000a 0A4B     		ldr	r3, .L51
- 1131 000c 1B88     		ldrh	r3, [r3]
- 1132 000e 1A46     		mov	r2, r3
- 1133 0010 7B68     		ldr	r3, [r7, #4]
- 1134 0012 9342     		cmp	r3, r2
- 1135 0014 F9D8     		bhi	.L48
- 205:Core/Src/it_handlers.c ****     if(DelayTickCount >= delay) DelayTickCount = 0; //Обнуление переменной
- 1136              		.loc 1 205 23
- 1137 0016 074B     		ldr	r3, .L51
- 1138 0018 1B88     		ldrh	r3, [r3]
- 1139 001a 1A46     		mov	r2, r3
- 1140              		.loc 1 205 7
- 1141 001c 7B68     		ldr	r3, [r7, #4]
- 1142 001e 9342     		cmp	r3, r2
- 1143 0020 02D8     		bhi	.L50
- 1144              		.loc 1 205 48 discriminator 1
- 1145 0022 044B     		ldr	r3, .L51
- 1146 0024 0022     		movs	r2, #0
- 1147 0026 1A80     		strh	r2, [r3]	@ movhi
- 1148              	.L50:
- 206:Core/Src/it_handlers.c **** }
- 1149              		.loc 1 206 1
- 1150 0028 00BF     		nop
- 1151 002a 0C37     		adds	r7, r7, #12
- 1152              	.LCFI11:
- 1153              		.cfi_def_cfa_offset 4
- 1154 002c BD46     		mov	sp, r7
- 1155              	.LCFI12:
- 1156              		.cfi_def_cfa_register 13
- 1157              		@ sp needed
- 1158 002e 5DF8047B 		ldr	r7, [sp], #4
- 1159              	.LCFI13:
- 1160              		.cfi_restore 7
- 1161              		.cfi_def_cfa_offset 0
- 1162 0032 7047     		bx	lr
- 1163              	.L52:
- 1164              		.align	2
- 1165              	.L51:
- 1166 0034 00000000 		.word	DelayTickCount
- 1167              		.cfi_endproc
- 1168              	.LFE132:
- 1170              		.text
- 1171              	.Letext0:
- 1172              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
- 1173              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
- 1174              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s 			page 25
+ 833 019c DBB2     		uxtb	r3, r3
+ 834 019e 1340     		ands	r3, r3, r2
+ 835 01a0 DBB2     		uxtb	r3, r3
+ 836              		.loc 1 205 13
+ 837 01a2 002B     		cmp	r3, #0
+ 838 01a4 09D0     		beq	.L30
+ 206:Core/Src/it_handlers.c ****         SET_BIT(GPIOC->BSRR,  GPIO_BSRR_BR7);
+ 839              		.loc 1 206 9
+ 840 01a6 374B     		ldr	r3, .L43+60
+ 841 01a8 9B69     		ldr	r3, [r3, #24]
+ 842 01aa 364A     		ldr	r2, .L43+60
+ 843 01ac 43F40003 		orr	r3, r3, #8388608
+ 844 01b0 9361     		str	r3, [r2, #24]
+ 207:Core/Src/it_handlers.c ****         Led2_State = 0;
+ 845              		.loc 1 207 20
+ 846 01b2 2E4B     		ldr	r3, .L43+36
+ 847 01b4 0022     		movs	r2, #0
+ 848 01b6 1A70     		strb	r2, [r3]
+ 849 01b8 05E0     		b	.L29
+ 850              	.L30:
+ 208:Core/Src/it_handlers.c ****     }
+ 209:Core/Src/it_handlers.c ****     else {
+ 210:Core/Src/it_handlers.c ****         Flicker_Led2Count = 0;
+ 851              		.loc 1 210 27
+ 852 01ba 264B     		ldr	r3, .L43+12
+ 853 01bc 0022     		movs	r2, #0
+ 854 01be 1A60     		str	r2, [r3]
+ 211:Core/Src/it_handlers.c ****         Led2_State = 0;
+ 855              		.loc 1 211 20
+ 856 01c0 2A4B     		ldr	r3, .L43+36
+ 857 01c2 0022     		movs	r2, #0
+ 858 01c4 1A70     		strb	r2, [r3]
+ 859              	.L29:
+ 212:Core/Src/it_handlers.c ****     }    
+ 213:Core/Src/it_handlers.c ****     // PB5 - 3-ий светодиод
+ 214:Core/Src/it_handlers.c ****     if ((Flicker_Led3Count > 0) & (Flicker_Led3Count < Flicker_Led3Frequency)) {
+ 860              		.loc 1 214 33
+ 861 01c6 244B     		ldr	r3, .L43+16
+ 862 01c8 1B68     		ldr	r3, [r3]
+ 863 01ca 002B     		cmp	r3, #0
+ 864 01cc 14BF     		ite	ne
+ 865 01ce 0123     		movne	r3, #1
+ 866 01d0 0023     		moveq	r3, #0
+ 867 01d2 DAB2     		uxtb	r2, r3
+ 868 01d4 204B     		ldr	r3, .L43+16
+ 869 01d6 1B68     		ldr	r3, [r3]
+ 870              		.loc 1 214 54
+ 871 01d8 2C49     		ldr	r1, .L43+68
+ 872 01da 0968     		ldr	r1, [r1]
+ 873              		.loc 1 214 33
+ 874 01dc 8B42     		cmp	r3, r1
+ 875 01de 34BF     		ite	cc
+ 876 01e0 0123     		movcc	r3, #1
+ 877 01e2 0023     		movcs	r3, #0
+ 878 01e4 DBB2     		uxtb	r3, r3
+ 879 01e6 1340     		ands	r3, r3, r2
+ 880 01e8 DBB2     		uxtb	r3, r3
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 20
+
+
+ 881              		.loc 1 214 8
+ 882 01ea 002B     		cmp	r3, #0
+ 883 01ec 09D0     		beq	.L31
+ 215:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS5); 
+ 884              		.loc 1 215 9
+ 885 01ee 284B     		ldr	r3, .L43+72
+ 886 01f0 9B69     		ldr	r3, [r3, #24]
+ 887 01f2 274A     		ldr	r2, .L43+72
+ 888 01f4 43F02003 		orr	r3, r3, #32
+ 889 01f8 9361     		str	r3, [r2, #24]
+ 216:Core/Src/it_handlers.c ****         Led3_State = 1;
+ 890              		.loc 1 216 20
+ 891 01fa 1D4B     		ldr	r3, .L43+40
+ 892 01fc 0122     		movs	r2, #1
+ 893 01fe 1A70     		strb	r2, [r3]
+ 894 0200 4EE0     		b	.L32
+ 895              	.L31:
+ 217:Core/Src/it_handlers.c ****     }
+ 218:Core/Src/it_handlers.c ****     else if ((Flicker_Led3Count >= Flicker_Led3Frequency) & ((Flicker_Led3Count < 2 * Flicker_Led3F
+ 896              		.loc 1 218 59
+ 897 0202 154B     		ldr	r3, .L43+16
+ 898 0204 1B68     		ldr	r3, [r3]
+ 899              		.loc 1 218 33
+ 900 0206 214A     		ldr	r2, .L43+68
+ 901 0208 1268     		ldr	r2, [r2]
+ 902              		.loc 1 218 59
+ 903 020a 9342     		cmp	r3, r2
+ 904 020c 2CBF     		ite	cs
+ 905 020e 0123     		movcs	r3, #1
+ 906 0210 0023     		movcc	r3, #0
+ 907 0212 DAB2     		uxtb	r2, r3
+ 908              		.loc 1 218 85
+ 909 0214 1D4B     		ldr	r3, .L43+68
+ 910 0216 1B68     		ldr	r3, [r3]
+ 911 0218 5B00     		lsls	r3, r3, #1
+ 912 021a 1946     		mov	r1, r3
+ 913              		.loc 1 218 59
+ 914 021c 0E4B     		ldr	r3, .L43+16
+ 915 021e 1B68     		ldr	r3, [r3]
+ 916 0220 9942     		cmp	r1, r3
+ 917 0222 8CBF     		ite	hi
+ 918 0224 0123     		movhi	r3, #1
+ 919 0226 0023     		movls	r3, #0
+ 920 0228 DBB2     		uxtb	r3, r3
+ 921 022a 1340     		ands	r3, r3, r2
+ 922 022c DBB2     		uxtb	r3, r3
+ 923              		.loc 1 218 13
+ 924 022e 002B     		cmp	r3, #0
+ 925 0230 30D0     		beq	.L33
+ 219:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR5); 
+ 926              		.loc 1 219 9
+ 927 0232 174B     		ldr	r3, .L43+72
+ 928 0234 9B69     		ldr	r3, [r3, #24]
+ 929 0236 164A     		ldr	r2, .L43+72
+ 930 0238 43F40013 		orr	r3, r3, #2097152
+ 931 023c 9361     		str	r3, [r2, #24]
+ 220:Core/Src/it_handlers.c ****         Led3_State = 0;
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 21
+
+
+ 932              		.loc 1 220 20
+ 933 023e 0C4B     		ldr	r3, .L43+40
+ 934 0240 0022     		movs	r2, #0
+ 935 0242 1A70     		strb	r2, [r3]
+ 936 0244 2CE0     		b	.L32
+ 937              	.L44:
+ 938 0246 00BF     		.align	2
+ 939              	.L43:
+ 940 0248 00000000 		.word	GlobalTickCount
+ 941 024c 00000000 		.word	Btn1_State
+ 942 0250 00000000 		.word	Flicker_Led1Count
+ 943 0254 00000000 		.word	Flicker_Led2Count
+ 944 0258 00000000 		.word	Flicker_Led3Count
+ 945 025c 00000000 		.word	Flicker_Led4Count
+ 946 0260 00000000 		.word	Flicker_Led5Count
+ 947 0264 00000000 		.word	Flicker_Led6Count
+ 948 0268 00000000 		.word	Led1_State
+ 949 026c 00000000 		.word	Led2_State
+ 950 0270 00000000 		.word	Led3_State
+ 951 0274 00000000 		.word	Led4_State
+ 952 0278 00000000 		.word	Led5_State
+ 953 027c 00000000 		.word	Led6_State
+ 954 0280 00000000 		.word	Flicker_Led1Frequency
+ 955 0284 00080240 		.word	1073874944
+ 956 0288 00000000 		.word	Flicker_Led2Frequency
+ 957 028c 00000000 		.word	Flicker_Led3Frequency
+ 958 0290 00040240 		.word	1073873920
+ 959              	.L33:
+ 221:Core/Src/it_handlers.c ****     }
+ 222:Core/Src/it_handlers.c ****     else {
+ 223:Core/Src/it_handlers.c ****         Flicker_Led3Count = 0;
+ 960              		.loc 1 223 27
+ 961 0294 714B     		ldr	r3, .L45
+ 962 0296 0022     		movs	r2, #0
+ 963 0298 1A60     		str	r2, [r3]
+ 224:Core/Src/it_handlers.c ****         Led3_State = 0;
+ 964              		.loc 1 224 20
+ 965 029a 714B     		ldr	r3, .L45+4
+ 966 029c 0022     		movs	r2, #0
+ 967 029e 1A70     		strb	r2, [r3]
+ 968              	.L32:
+ 225:Core/Src/it_handlers.c ****     }
+ 226:Core/Src/it_handlers.c ****     // PB3
+ 227:Core/Src/it_handlers.c ****     if ((Flicker_Led4Count > 0) & (Flicker_Led4Count < Flicker_Led4Frequency)) {
+ 969              		.loc 1 227 33
+ 970 02a0 704B     		ldr	r3, .L45+8
+ 971 02a2 1B68     		ldr	r3, [r3]
+ 972 02a4 002B     		cmp	r3, #0
+ 973 02a6 14BF     		ite	ne
+ 974 02a8 0123     		movne	r3, #1
+ 975 02aa 0023     		moveq	r3, #0
+ 976 02ac DAB2     		uxtb	r2, r3
+ 977 02ae 6D4B     		ldr	r3, .L45+8
+ 978 02b0 1B68     		ldr	r3, [r3]
+ 979              		.loc 1 227 54
+ 980 02b2 6D49     		ldr	r1, .L45+12
+ 981 02b4 0968     		ldr	r1, [r1]
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 22
+
+
+ 982              		.loc 1 227 33
+ 983 02b6 8B42     		cmp	r3, r1
+ 984 02b8 34BF     		ite	cc
+ 985 02ba 0123     		movcc	r3, #1
+ 986 02bc 0023     		movcs	r3, #0
+ 987 02be DBB2     		uxtb	r3, r3
+ 988 02c0 1340     		ands	r3, r3, r2
+ 989 02c2 DBB2     		uxtb	r3, r3
+ 990              		.loc 1 227 8
+ 991 02c4 002B     		cmp	r3, #0
+ 992 02c6 09D0     		beq	.L34
+ 228:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS3); 
+ 993              		.loc 1 228 9
+ 994 02c8 684B     		ldr	r3, .L45+16
+ 995 02ca 9B69     		ldr	r3, [r3, #24]
+ 996 02cc 674A     		ldr	r2, .L45+16
+ 997 02ce 43F00803 		orr	r3, r3, #8
+ 998 02d2 9361     		str	r3, [r2, #24]
+ 229:Core/Src/it_handlers.c ****         Led4_State = 1;
+ 999              		.loc 1 229 20
+ 1000 02d4 664B     		ldr	r3, .L45+20
+ 1001 02d6 0122     		movs	r2, #1
+ 1002 02d8 1A70     		strb	r2, [r3]
+ 1003 02da 27E0     		b	.L35
+ 1004              	.L34:
+ 230:Core/Src/it_handlers.c ****     }
+ 231:Core/Src/it_handlers.c ****     else if ((Flicker_Led4Count >= Flicker_Led4Frequency) & ((Flicker_Led4Count < 2 * Flicker_Led4F
+ 1005              		.loc 1 231 59
+ 1006 02dc 614B     		ldr	r3, .L45+8
+ 1007 02de 1B68     		ldr	r3, [r3]
+ 1008              		.loc 1 231 33
+ 1009 02e0 614A     		ldr	r2, .L45+12
+ 1010 02e2 1268     		ldr	r2, [r2]
+ 1011              		.loc 1 231 59
+ 1012 02e4 9342     		cmp	r3, r2
+ 1013 02e6 2CBF     		ite	cs
+ 1014 02e8 0123     		movcs	r3, #1
+ 1015 02ea 0023     		movcc	r3, #0
+ 1016 02ec DAB2     		uxtb	r2, r3
+ 1017              		.loc 1 231 85
+ 1018 02ee 5E4B     		ldr	r3, .L45+12
+ 1019 02f0 1B68     		ldr	r3, [r3]
+ 1020 02f2 5B00     		lsls	r3, r3, #1
+ 1021 02f4 1946     		mov	r1, r3
+ 1022              		.loc 1 231 59
+ 1023 02f6 5B4B     		ldr	r3, .L45+8
+ 1024 02f8 1B68     		ldr	r3, [r3]
+ 1025 02fa 9942     		cmp	r1, r3
+ 1026 02fc 8CBF     		ite	hi
+ 1027 02fe 0123     		movhi	r3, #1
+ 1028 0300 0023     		movls	r3, #0
+ 1029 0302 DBB2     		uxtb	r3, r3
+ 1030 0304 1340     		ands	r3, r3, r2
+ 1031 0306 DBB2     		uxtb	r3, r3
+ 1032              		.loc 1 231 13
+ 1033 0308 002B     		cmp	r3, #0
+ 1034 030a 09D0     		beq	.L36
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 23
+
+
+ 232:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR3); 
+ 1035              		.loc 1 232 9
+ 1036 030c 574B     		ldr	r3, .L45+16
+ 1037 030e 9B69     		ldr	r3, [r3, #24]
+ 1038 0310 564A     		ldr	r2, .L45+16
+ 1039 0312 43F40023 		orr	r3, r3, #524288
+ 1040 0316 9361     		str	r3, [r2, #24]
+ 233:Core/Src/it_handlers.c ****         Led4_State = 0;
+ 1041              		.loc 1 233 20
+ 1042 0318 554B     		ldr	r3, .L45+20
+ 1043 031a 0022     		movs	r2, #0
+ 1044 031c 1A70     		strb	r2, [r3]
+ 1045 031e 05E0     		b	.L35
+ 1046              	.L36:
+ 234:Core/Src/it_handlers.c ****     }
+ 235:Core/Src/it_handlers.c ****     else {
+ 236:Core/Src/it_handlers.c ****         Flicker_Led4Count = 0;
+ 1047              		.loc 1 236 27
+ 1048 0320 504B     		ldr	r3, .L45+8
+ 1049 0322 0022     		movs	r2, #0
+ 1050 0324 1A60     		str	r2, [r3]
+ 237:Core/Src/it_handlers.c ****         Led4_State = 0;
+ 1051              		.loc 1 237 20
+ 1052 0326 524B     		ldr	r3, .L45+20
+ 1053 0328 0022     		movs	r2, #0
+ 1054 032a 1A70     		strb	r2, [r3]
+ 1055              	.L35:
+ 238:Core/Src/it_handlers.c ****     }
+ 239:Core/Src/it_handlers.c ****     //PA4
+ 240:Core/Src/it_handlers.c ****     if ((Flicker_Led5Count > 0) & (Flicker_Led5Count < Flicker_Led5Frequency)) {
+ 1056              		.loc 1 240 33
+ 1057 032c 514B     		ldr	r3, .L45+24
+ 1058 032e 1B68     		ldr	r3, [r3]
+ 1059 0330 002B     		cmp	r3, #0
+ 1060 0332 14BF     		ite	ne
+ 1061 0334 0123     		movne	r3, #1
+ 1062 0336 0023     		moveq	r3, #0
+ 1063 0338 DAB2     		uxtb	r2, r3
+ 1064 033a 4E4B     		ldr	r3, .L45+24
+ 1065 033c 1B68     		ldr	r3, [r3]
+ 1066              		.loc 1 240 54
+ 1067 033e 4E49     		ldr	r1, .L45+28
+ 1068 0340 0968     		ldr	r1, [r1]
+ 1069              		.loc 1 240 33
+ 1070 0342 8B42     		cmp	r3, r1
+ 1071 0344 34BF     		ite	cc
+ 1072 0346 0123     		movcc	r3, #1
+ 1073 0348 0023     		movcs	r3, #0
+ 1074 034a DBB2     		uxtb	r3, r3
+ 1075 034c 1340     		ands	r3, r3, r2
+ 1076 034e DBB2     		uxtb	r3, r3
+ 1077              		.loc 1 240 8
+ 1078 0350 002B     		cmp	r3, #0
+ 1079 0352 09D0     		beq	.L37
+ 241:Core/Src/it_handlers.c ****         SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BS4);
+ 1080              		.loc 1 241 9
+ 1081 0354 494B     		ldr	r3, .L45+32
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 24
+
+
+ 1082 0356 9B69     		ldr	r3, [r3, #24]
+ 1083 0358 484A     		ldr	r2, .L45+32
+ 1084 035a 43F01003 		orr	r3, r3, #16
+ 1085 035e 9361     		str	r3, [r2, #24]
+ 242:Core/Src/it_handlers.c ****         Led5_State = 1;
+ 1086              		.loc 1 242 20
+ 1087 0360 474B     		ldr	r3, .L45+36
+ 1088 0362 0122     		movs	r2, #1
+ 1089 0364 1A70     		strb	r2, [r3]
+ 1090 0366 27E0     		b	.L38
+ 1091              	.L37:
+ 243:Core/Src/it_handlers.c ****     }
+ 244:Core/Src/it_handlers.c ****     else if ((Flicker_Led5Count >= Flicker_Led5Frequency) & ((Flicker_Led5Count < 2 * Flicker_Led5F
+ 1092              		.loc 1 244 59
+ 1093 0368 424B     		ldr	r3, .L45+24
+ 1094 036a 1B68     		ldr	r3, [r3]
+ 1095              		.loc 1 244 33
+ 1096 036c 424A     		ldr	r2, .L45+28
+ 1097 036e 1268     		ldr	r2, [r2]
+ 1098              		.loc 1 244 59
+ 1099 0370 9342     		cmp	r3, r2
+ 1100 0372 2CBF     		ite	cs
+ 1101 0374 0123     		movcs	r3, #1
+ 1102 0376 0023     		movcc	r3, #0
+ 1103 0378 DAB2     		uxtb	r2, r3
+ 1104              		.loc 1 244 85
+ 1105 037a 3F4B     		ldr	r3, .L45+28
+ 1106 037c 1B68     		ldr	r3, [r3]
+ 1107 037e 5B00     		lsls	r3, r3, #1
+ 1108 0380 1946     		mov	r1, r3
+ 1109              		.loc 1 244 59
+ 1110 0382 3C4B     		ldr	r3, .L45+24
+ 1111 0384 1B68     		ldr	r3, [r3]
+ 1112 0386 9942     		cmp	r1, r3
+ 1113 0388 8CBF     		ite	hi
+ 1114 038a 0123     		movhi	r3, #1
+ 1115 038c 0023     		movls	r3, #0
+ 1116 038e DBB2     		uxtb	r3, r3
+ 1117 0390 1340     		ands	r3, r3, r2
+ 1118 0392 DBB2     		uxtb	r3, r3
+ 1119              		.loc 1 244 13
+ 1120 0394 002B     		cmp	r3, #0
+ 1121 0396 09D0     		beq	.L39
+ 245:Core/Src/it_handlers.c ****         SET_BIT(GPIOA->BSRR,  GPIO_BSRR_BR4);
+ 1122              		.loc 1 245 9
+ 1123 0398 384B     		ldr	r3, .L45+32
+ 1124 039a 9B69     		ldr	r3, [r3, #24]
+ 1125 039c 374A     		ldr	r2, .L45+32
+ 1126 039e 43F48013 		orr	r3, r3, #1048576
+ 1127 03a2 9361     		str	r3, [r2, #24]
+ 246:Core/Src/it_handlers.c ****         Led5_State = 0;
+ 1128              		.loc 1 246 20
+ 1129 03a4 364B     		ldr	r3, .L45+36
+ 1130 03a6 0022     		movs	r2, #0
+ 1131 03a8 1A70     		strb	r2, [r3]
+ 1132 03aa 05E0     		b	.L38
+ 1133              	.L39:
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 25
+
+
+ 247:Core/Src/it_handlers.c ****     }
+ 248:Core/Src/it_handlers.c ****     else {
+ 249:Core/Src/it_handlers.c ****         Flicker_Led5Count = 0;
+ 1134              		.loc 1 249 27
+ 1135 03ac 314B     		ldr	r3, .L45+24
+ 1136 03ae 0022     		movs	r2, #0
+ 1137 03b0 1A60     		str	r2, [r3]
+ 250:Core/Src/it_handlers.c ****         Led5_State = 0;
+ 1138              		.loc 1 250 20
+ 1139 03b2 334B     		ldr	r3, .L45+36
+ 1140 03b4 0022     		movs	r2, #0
+ 1141 03b6 1A70     		strb	r2, [r3]
+ 1142              	.L38:
+ 251:Core/Src/it_handlers.c ****     }
+ 252:Core/Src/it_handlers.c ****     // PB4
+ 253:Core/Src/it_handlers.c ****     if ((Flicker_Led6Count > 0) & (Flicker_Led6Count < Flicker_Led6Frequency)) {
+ 1143              		.loc 1 253 33
+ 1144 03b8 324B     		ldr	r3, .L45+40
+ 1145 03ba 1B68     		ldr	r3, [r3]
+ 1146 03bc 002B     		cmp	r3, #0
+ 1147 03be 14BF     		ite	ne
+ 1148 03c0 0123     		movne	r3, #1
+ 1149 03c2 0023     		moveq	r3, #0
+ 1150 03c4 DAB2     		uxtb	r2, r3
+ 1151 03c6 2F4B     		ldr	r3, .L45+40
+ 1152 03c8 1B68     		ldr	r3, [r3]
+ 1153              		.loc 1 253 54
+ 1154 03ca 2F49     		ldr	r1, .L45+44
+ 1155 03cc 0968     		ldr	r1, [r1]
+ 1156              		.loc 1 253 33
+ 1157 03ce 8B42     		cmp	r3, r1
+ 1158 03d0 34BF     		ite	cc
+ 1159 03d2 0123     		movcc	r3, #1
+ 1160 03d4 0023     		movcs	r3, #0
+ 1161 03d6 DBB2     		uxtb	r3, r3
+ 1162 03d8 1340     		ands	r3, r3, r2
+ 1163 03da DBB2     		uxtb	r3, r3
+ 1164              		.loc 1 253 8
+ 1165 03dc 002B     		cmp	r3, #0
+ 1166 03de 09D0     		beq	.L40
+ 254:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BS4);
+ 1167              		.loc 1 254 9
+ 1168 03e0 224B     		ldr	r3, .L45+16
+ 1169 03e2 9B69     		ldr	r3, [r3, #24]
+ 1170 03e4 214A     		ldr	r2, .L45+16
+ 1171 03e6 43F01003 		orr	r3, r3, #16
+ 1172 03ea 9361     		str	r3, [r2, #24]
+ 255:Core/Src/it_handlers.c ****         Led6_State = 1;
+ 1173              		.loc 1 255 20
+ 1174 03ec 274B     		ldr	r3, .L45+48
+ 1175 03ee 0122     		movs	r2, #1
+ 1176 03f0 1A70     		strb	r2, [r3]
+ 1177 03f2 27E0     		b	.L41
+ 1178              	.L40:
+ 256:Core/Src/it_handlers.c ****     }
+ 257:Core/Src/it_handlers.c ****     else if ((Flicker_Led6Count >= Flicker_Led6Frequency) & ((Flicker_Led6Count < 2 * Flicker_Led6F
+ 1179              		.loc 1 257 59
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 26
+
+
+ 1180 03f4 234B     		ldr	r3, .L45+40
+ 1181 03f6 1B68     		ldr	r3, [r3]
+ 1182              		.loc 1 257 33
+ 1183 03f8 234A     		ldr	r2, .L45+44
+ 1184 03fa 1268     		ldr	r2, [r2]
+ 1185              		.loc 1 257 59
+ 1186 03fc 9342     		cmp	r3, r2
+ 1187 03fe 2CBF     		ite	cs
+ 1188 0400 0123     		movcs	r3, #1
+ 1189 0402 0023     		movcc	r3, #0
+ 1190 0404 DAB2     		uxtb	r2, r3
+ 1191              		.loc 1 257 85
+ 1192 0406 204B     		ldr	r3, .L45+44
+ 1193 0408 1B68     		ldr	r3, [r3]
+ 1194 040a 5B00     		lsls	r3, r3, #1
+ 1195 040c 1946     		mov	r1, r3
+ 1196              		.loc 1 257 59
+ 1197 040e 1D4B     		ldr	r3, .L45+40
+ 1198 0410 1B68     		ldr	r3, [r3]
+ 1199 0412 9942     		cmp	r1, r3
+ 1200 0414 8CBF     		ite	hi
+ 1201 0416 0123     		movhi	r3, #1
+ 1202 0418 0023     		movls	r3, #0
+ 1203 041a DBB2     		uxtb	r3, r3
+ 1204 041c 1340     		ands	r3, r3, r2
+ 1205 041e DBB2     		uxtb	r3, r3
+ 1206              		.loc 1 257 13
+ 1207 0420 002B     		cmp	r3, #0
+ 1208 0422 09D0     		beq	.L42
+ 258:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR,  GPIO_BSRR_BR4);
+ 1209              		.loc 1 258 9
+ 1210 0424 114B     		ldr	r3, .L45+16
+ 1211 0426 9B69     		ldr	r3, [r3, #24]
+ 1212 0428 104A     		ldr	r2, .L45+16
+ 1213 042a 43F48013 		orr	r3, r3, #1048576
+ 1214 042e 9361     		str	r3, [r2, #24]
+ 259:Core/Src/it_handlers.c ****         Led6_State = 0;
+ 1215              		.loc 1 259 20
+ 1216 0430 164B     		ldr	r3, .L45+48
+ 1217 0432 0022     		movs	r2, #0
+ 1218 0434 1A70     		strb	r2, [r3]
+ 1219 0436 05E0     		b	.L41
+ 1220              	.L42:
+ 260:Core/Src/it_handlers.c ****     }
+ 261:Core/Src/it_handlers.c ****     else {
+ 262:Core/Src/it_handlers.c ****         Flicker_Led6Count = 0;
+ 1221              		.loc 1 262 27
+ 1222 0438 124B     		ldr	r3, .L45+40
+ 1223 043a 0022     		movs	r2, #0
+ 1224 043c 1A60     		str	r2, [r3]
+ 263:Core/Src/it_handlers.c ****         Led6_State = 0;
+ 1225              		.loc 1 263 20
+ 1226 043e 134B     		ldr	r3, .L45+48
+ 1227 0440 0022     		movs	r2, #0
+ 1228 0442 1A70     		strb	r2, [r3]
+ 1229              	.L41:
+ 264:Core/Src/it_handlers.c ****     }
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 27
+
+
+ 265:Core/Src/it_handlers.c ****     ExternInterruptTickCount++;
+ 1230              		.loc 1 265 29
+ 1231 0444 124B     		ldr	r3, .L45+52
+ 1232 0446 1B88     		ldrh	r3, [r3]
+ 1233 0448 0133     		adds	r3, r3, #1
+ 1234 044a 9AB2     		uxth	r2, r3
+ 1235 044c 104B     		ldr	r3, .L45+52
+ 1236 044e 1A80     		strh	r2, [r3]	@ movhi
+ 266:Core/Src/it_handlers.c **** 
+ 267:Core/Src/it_handlers.c **** }
+ 1237              		.loc 1 267 1
+ 1238 0450 00BF     		nop
+ 1239 0452 BD46     		mov	sp, r7
+ 1240              	.LCFI10:
+ 1241              		.cfi_def_cfa_register 13
+ 1242              		@ sp needed
+ 1243 0454 5DF8047B 		ldr	r7, [sp], #4
+ 1244              	.LCFI11:
+ 1245              		.cfi_restore 7
+ 1246              		.cfi_def_cfa_offset 0
+ 1247 0458 7047     		bx	lr
+ 1248              	.L46:
+ 1249 045a 00BF     		.align	2
+ 1250              	.L45:
+ 1251 045c 00000000 		.word	Flicker_Led3Count
+ 1252 0460 00000000 		.word	Led3_State
+ 1253 0464 00000000 		.word	Flicker_Led4Count
+ 1254 0468 00000000 		.word	Flicker_Led4Frequency
+ 1255 046c 00040240 		.word	1073873920
+ 1256 0470 00000000 		.word	Led4_State
+ 1257 0474 00000000 		.word	Flicker_Led5Count
+ 1258 0478 00000000 		.word	Flicker_Led5Frequency
+ 1259 047c 00000240 		.word	1073872896
+ 1260 0480 00000000 		.word	Led5_State
+ 1261 0484 00000000 		.word	Flicker_Led6Count
+ 1262 0488 00000000 		.word	Flicker_Led6Frequency
+ 1263 048c 00000000 		.word	Led6_State
+ 1264 0490 00000000 		.word	ExternInterruptTickCount
+ 1265              		.cfi_endproc
+ 1266              	.LFE132:
+ 1268              		.section	.data.first_run.0,"aw"
+ 1271              	first_run.0:
+ 1272 0000 01       		.byte	1
+ 1273              		.text
+ 1274              	.Letext0:
+ 1275              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ 1276              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 1277              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ 1278              		.file 5 "Core/Inc/variables.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s 			page 28
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 it_handlers.c
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:25     .bss.Flicker_Led1Count:00000000 Flicker_Led1Count
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:22     .bss.Flicker_Led1Count:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:32     .bss.Flicker_Led2Count:00000000 Flicker_Led2Count
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:29     .bss.Flicker_Led2Count:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:39     .bss.Flicker_Led3Count:00000000 Flicker_Led3Count
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:36     .bss.Flicker_Led3Count:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:46     .bss.Flicker_Led4Count:00000000 Flicker_Led4Count
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:43     .bss.Flicker_Led4Count:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:53     .bss.Flicker_Led5Count:00000000 Flicker_Led5Count
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:50     .bss.Flicker_Led5Count:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:60     .bss.Flicker_Led6Count:00000000 Flicker_Led6Count
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:57     .bss.Flicker_Led6Count:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:67     .bss.ExternInterruptTickCount:00000000 ExternInterruptTickCount
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:64     .bss.ExternInterruptTickCount:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:70     .text.EXTI15_10_IRQHandler:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:76     .text.EXTI15_10_IRQHandler:00000000 EXTI15_10_IRQHandler
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:254    .text.EXTI15_10_IRQHandler:000000f8 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:267    .text.SysTick_Handler:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:273    .text.SysTick_Handler:00000000 SysTick_Handler
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:627    .text.SysTick_Handler:00000218 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:646    .text.SysTick_Handler:0000025c $t
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:995    .text.SysTick_Handler:0000048c $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1015   .text.SysTick_Handler:000004d4 $t
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1086   .text.SysTick_Handler:0000053c $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1099   .bss.DelayTickCount:00000000 DelayTickCount
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1096   .bss.DelayTickCount:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1102   .text.User_Delay:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1108   .text.User_Delay:00000000 User_Delay
-C:\Users\Arthur\AppData\Local\Temp\ccWc6pnt.s:1166   .text.User_Delay:00000034 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:25     .bss.Flicker_Led1Count:00000000 Flicker_Led1Count
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:22     .bss.Flicker_Led1Count:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:32     .bss.Flicker_Led2Count:00000000 Flicker_Led2Count
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:29     .bss.Flicker_Led2Count:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:39     .bss.Flicker_Led3Count:00000000 Flicker_Led3Count
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:36     .bss.Flicker_Led3Count:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:46     .bss.Flicker_Led4Count:00000000 Flicker_Led4Count
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:43     .bss.Flicker_Led4Count:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:53     .bss.Flicker_Led5Count:00000000 Flicker_Led5Count
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:50     .bss.Flicker_Led5Count:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:60     .bss.Flicker_Led6Count:00000000 Flicker_Led6Count
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:57     .bss.Flicker_Led6Count:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:67     .bss.ExternInterruptTickCount:00000000 ExternInterruptTickCount
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:64     .bss.ExternInterruptTickCount:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:70     .text.EXTI15_10_IRQHandler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:76     .text.EXTI15_10_IRQHandler:00000000 EXTI15_10_IRQHandler
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:404    .text.EXTI15_10_IRQHandler:000001d4 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:423    .text.DMA2_Stream0_IRQHandler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:429    .text.DMA2_Stream0_IRQHandler:00000000 DMA2_Stream0_IRQHandler
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:547    .text.DMA2_Stream0_IRQHandler:00000090 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:1271   .data.first_run.0:00000000 first_run.0
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:556    .text.SysTick_Handler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:562    .text.SysTick_Handler:00000000 SysTick_Handler
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:940    .text.SysTick_Handler:00000248 $d
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:961    .text.SysTick_Handler:00000294 $t
+C:\Users\Arthur\AppData\Local\Temp\ccLNnPOZ.s:1251   .text.SysTick_Handler:0000045c $d
 
 UNDEFINED SYMBOLS
 Btn1_State
 Btn2_State
 Btn3_State
 GlobalTickCount
+Mode_Led1
+Mode_Led2
+Mode_Led3
+Mode_Led4
+Mode_Led5
+Mode_Led6
+adc_buf
+humidity_filtered
+potentiometer_filtered
 Led1_State
 Led2_State
 Led3_State
