@@ -3,6 +3,11 @@
 #define POWERON_PERIOD              6000 * 2  // Изначально была в main.c, но данная переменная нужна в it_handkers.c
 
 /**
+ * @brief Вспомогательная функция, которая нужна для включения светодиодов после включения системы
+ */
+void ReturnOn(void);
+
+/**
  * @brief Обработчик прерываний кнопок "Mode" (PA5) и "Settings" (PA6)
  */
 void EXTI9_5_IRQHandler(void);

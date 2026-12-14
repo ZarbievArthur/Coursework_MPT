@@ -2,10 +2,59 @@
 #include "it_handlers.h"
 
 extern uint32_t GlobalTickCount;    // Счетчик, который отвечает за включение и выключение светодиодов
+uint32_t HoldingCounterMode = 0;        // Счетчик для счета времени удержания кнопки Mode
+uint32_t HoldingCounterSettings = 0;    // Счетчик для счета времени удержания кнопки Settings
+
+void ReturnOn(){
+    if (Mode == AUTO_MODE){
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR0);
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS7);
+    } else if (Mode == MANUAL_MODE){
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR7);
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS14);
+    } else {
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR14);
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS0);
+    }
+}
 
 
 void EXTI9_5_IRQHandler(void){
-
+    if (EXTI->PR & EXTI_PR_PR5){
+        EXTI->PR = EXTI_PR_PR5;
+        if (HoldingCounterMode > HOLDING_TIME){     // Долгое нажатие, изменяем состояние системы
+            if (Status == SYSTEM_ON){
+                Status = SYSTEM_OFF;
+                SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS1);
+                SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR0);
+                SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR7);
+                SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR14);
+            } else {
+                Status = SYSTEM_ON;
+                SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR1);
+                ReturnOn();
+            } 
+        } else {
+            if (HoldingCounterMode > MINIMUM_TIME){       // Короткое нажатие, меняем режим при вкллюченной системе и выключенном режиме настроек
+                if((Status == SYSTEM_ON) & (Set_Status == SETTINGS_OFF)){
+                    if (Mode == AUTO_MODE){
+                        Mode = MANUAL_MODE;
+                        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR0);
+                        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS7);
+                    } else if (Mode == MANUAL_MODE){
+                        Mode = ECONOMY_MODE;
+                        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR7);
+                        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS14);
+                    } else {
+                        Mode = AUTO_MODE;
+                        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR14);
+                        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS0);
+                    }
+                }
+            }
+        }
+        HoldingCounterMode = 0;   
+    }
 }
 
 void EXTI15_10_IRQHandler(void)
@@ -44,6 +93,8 @@ void DMA2_Stream0_IRQHandler(void){
  */
 void SysTick_Handler(void){
     GlobalTickCount++;
-    
+    if (READ_BIT(GPIOA->IDR, GPIO_IDR_ID5)){
+        HoldingCounterMode++;
+    }
 }
 

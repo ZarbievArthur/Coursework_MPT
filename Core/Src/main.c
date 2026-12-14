@@ -42,6 +42,7 @@ int main(void) {
     ITR_Init();
     ADC_Init();
     TIM2_Init();
+    SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS0);
     while (1){
     }
 }

@@ -238,6 +238,7 @@ void ITR_Init(void){
     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR6);
     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR13);
     // Настраиваем кнопку PC13 (Manual) на спад
+    SET_BIT(EXTI->FTSR, EXTI_FTSR_TR5);
     SET_BIT(EXTI->FTSR, EXTI_FTSR_TR13);
 
     

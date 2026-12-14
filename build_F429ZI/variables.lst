@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s 			page 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -35,21 +35,50 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s 			page 1
   36              		.align	1
   39              	potentiometer_filtered:
   40 0000 0000     		.space	2
-  41              		.text
-  42              	.Letext0:
-  43              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
-  44              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
-  45              		.file 4 "Core/Inc/variables.h"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s 			page 2
+  41              		.global	Mode
+  42              		.section	.data.Mode,"aw"
+  45              	Mode:
+  46 0000 01       		.byte	1
+  47              		.global	Status
+  48              		.section	.data.Status,"aw"
+  51              	Status:
+  52 0000 01       		.byte	1
+  53              		.global	Manual
+  54              		.section	.data.Manual,"aw"
+  57              	Manual:
+  58 0000 01       		.byte	1
+  59              		.global	Set_Status
+  60              		.section	.data.Set_Status,"aw"
+  63              	Set_Status:
+  64 0000 01       		.byte	1
+  65              		.global	Parameter
+  66              		.section	.bss.Parameter,"aw",%nobits
+  69              	Parameter:
+  70 0000 00       		.space	1
+  71              		.text
+  72              	.Letext0:
+  73              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 2
+
+
+  74              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+  75              		.file 4 "Core/Inc/variables.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s 			page 3
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 variables.c
-C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:25     .bss.adc_buf:00000000 adc_buf
-C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:22     .bss.adc_buf:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:32     .bss.humidity_filtered:00000000 humidity_filtered
-C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:29     .bss.humidity_filtered:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:39     .bss.potentiometer_filtered:00000000 potentiometer_filtered
-C:\Users\Arthur\AppData\Local\Temp\ccth8vmN.s:36     .bss.potentiometer_filtered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:25     .bss.adc_buf:00000000 adc_buf
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:22     .bss.adc_buf:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:32     .bss.humidity_filtered:00000000 humidity_filtered
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:29     .bss.humidity_filtered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:39     .bss.potentiometer_filtered:00000000 potentiometer_filtered
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:36     .bss.potentiometer_filtered:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:45     .data.Mode:00000000 Mode
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:51     .data.Status:00000000 Status
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:57     .data.Manual:00000000 Manual
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:63     .data.Set_Status:00000000 Set_Status
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:69     .bss.Parameter:00000000 Parameter
+C:\Users\Arthur\AppData\Local\Temp\ccEXbqhK.s:70     .bss.Parameter:00000000 $d
 
 NO UNDEFINED SYMBOLS

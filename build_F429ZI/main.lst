@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 1
   73              	Led3_State:
   74 0000 00       		.space	1
   75              		.global	Led4_State
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 2
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s 			page 2
 
 
   76              		.section	.bss.Led4_State,"aw",%nobits
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 1
  156 0000 050D0000 		.word	3333
  157              		.global	Flicker_Led5Frequency
  158              		.section	.data.Flicker_Led5Frequency,"aw"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 3
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s 			page 3
 
 
  159              		.align	2
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 1
  181              		.cfi_startproc
  182              		@ args = 0, pretend = 0, frame = 0
  183              		@ frame_needed = 1, uses_anonymous_args = 0
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 4
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s 			page 4
 
 
  184 0000 80B5     		push	{r7, lr}
@@ -210,81 +210,94 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 1
   44:Core/Src/main.c ****     TIM2_Init();
  204              		.loc 1 44 5
  205 001c FFF7FEFF 		bl	TIM2_Init
- 206              	.L2:
-  45:Core/Src/main.c ****     while (1){
- 207              		.loc 1 45 11
- 208 0020 00BF     		nop
- 209 0022 FDE7     		b	.L2
- 210              		.cfi_endproc
- 211              	.LFE130:
- 213              		.text
- 214              	.Letext0:
- 215              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
- 216              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
- 217              		.file 4 "Core/Inc/init.h"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 5
+  45:Core/Src/main.c ****     SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS0);
+ 206              		.loc 1 45 5
+ 207 0020 034B     		ldr	r3, .L3
+ 208 0022 9B69     		ldr	r3, [r3, #24]
+ 209 0024 024A     		ldr	r2, .L3
+ 210 0026 43F00103 		orr	r3, r3, #1
+ 211 002a 9361     		str	r3, [r2, #24]
+ 212              	.L2:
+  46:Core/Src/main.c ****     while (1){
+ 213              		.loc 1 46 11
+ 214 002c 00BF     		nop
+ 215 002e FDE7     		b	.L2
+ 216              	.L4:
+ 217              		.align	2
+ 218              	.L3:
+ 219 0030 00040240 		.word	1073873920
+ 220              		.cfi_endproc
+ 221              	.LFE130:
+ 223              		.text
+ 224              	.Letext0:
+ 225              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ 226              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 227              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ 228              		.file 5 "Core/Inc/init.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s 			page 5
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:25     .bss.GlobalTickCount:00000000 GlobalTickCount
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:22     .bss.GlobalTickCount:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:31     .bss.LedState:00000000 LedState
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:32     .bss.LedState:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:37     .bss.Btn1_State:00000000 Btn1_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:38     .bss.Btn1_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:43     .bss.Btn2_State:00000000 Btn2_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:44     .bss.Btn2_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:49     .bss.Btn3_State:00000000 Btn3_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:50     .bss.Btn3_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:55     .bss.PairLedState:00000000 PairLedState
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:56     .bss.PairLedState:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:61     .bss.Led1_State:00000000 Led1_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:62     .bss.Led1_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:67     .bss.Led2_State:00000000 Led2_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:68     .bss.Led2_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:73     .bss.Led3_State:00000000 Led3_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:74     .bss.Led3_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:79     .bss.Led4_State:00000000 Led4_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:80     .bss.Led4_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:85     .bss.Led5_State:00000000 Led5_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:86     .bss.Led5_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:91     .bss.Led6_State:00000000 Led6_State
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:92     .bss.Led6_State:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:97     .bss.Mode_Led1:00000000 Mode_Led1
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:98     .bss.Mode_Led1:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:103    .bss.Mode_Led2:00000000 Mode_Led2
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:104    .bss.Mode_Led2:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:109    .bss.Mode_Led3:00000000 Mode_Led3
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:110    .bss.Mode_Led3:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:115    .bss.Mode_Led4:00000000 Mode_Led4
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:116    .bss.Mode_Led4:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:121    .bss.Mode_Led5:00000000 Mode_Led5
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:122    .bss.Mode_Led5:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:127    .bss.Mode_Led6:00000000 Mode_Led6
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:128    .bss.Mode_Led6:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:134    .data.Flicker_Led1Frequency:00000000 Flicker_Led1Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:131    .data.Flicker_Led1Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:141    .data.Flicker_Led2Frequency:00000000 Flicker_Led2Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:138    .data.Flicker_Led2Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:148    .data.Flicker_Led3Frequency:00000000 Flicker_Led3Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:145    .data.Flicker_Led3Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:155    .data.Flicker_Led4Frequency:00000000 Flicker_Led4Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:152    .data.Flicker_Led4Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:162    .data.Flicker_Led5Frequency:00000000 Flicker_Led5Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:159    .data.Flicker_Led5Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:169    .data.Flicker_Led6Frequency:00000000 Flicker_Led6Frequency
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:166    .data.Flicker_Led6Frequency:00000000 $d
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:172    .text.main:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s:178    .text.main:00000000 main
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:25     .bss.GlobalTickCount:00000000 GlobalTickCount
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:22     .bss.GlobalTickCount:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:31     .bss.LedState:00000000 LedState
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:32     .bss.LedState:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:37     .bss.Btn1_State:00000000 Btn1_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:38     .bss.Btn1_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:43     .bss.Btn2_State:00000000 Btn2_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:44     .bss.Btn2_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:49     .bss.Btn3_State:00000000 Btn3_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:50     .bss.Btn3_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:55     .bss.PairLedState:00000000 PairLedState
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:56     .bss.PairLedState:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:61     .bss.Led1_State:00000000 Led1_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:62     .bss.Led1_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:67     .bss.Led2_State:00000000 Led2_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:68     .bss.Led2_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:73     .bss.Led3_State:00000000 Led3_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:74     .bss.Led3_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:79     .bss.Led4_State:00000000 Led4_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:80     .bss.Led4_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:85     .bss.Led5_State:00000000 Led5_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:86     .bss.Led5_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:91     .bss.Led6_State:00000000 Led6_State
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:92     .bss.Led6_State:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:97     .bss.Mode_Led1:00000000 Mode_Led1
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:98     .bss.Mode_Led1:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:103    .bss.Mode_Led2:00000000 Mode_Led2
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:104    .bss.Mode_Led2:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:109    .bss.Mode_Led3:00000000 Mode_Led3
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:110    .bss.Mode_Led3:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:115    .bss.Mode_Led4:00000000 Mode_Led4
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:116    .bss.Mode_Led4:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:121    .bss.Mode_Led5:00000000 Mode_Led5
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:122    .bss.Mode_Led5:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:127    .bss.Mode_Led6:00000000 Mode_Led6
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:128    .bss.Mode_Led6:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:134    .data.Flicker_Led1Frequency:00000000 Flicker_Led1Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:131    .data.Flicker_Led1Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:141    .data.Flicker_Led2Frequency:00000000 Flicker_Led2Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:138    .data.Flicker_Led2Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:148    .data.Flicker_Led3Frequency:00000000 Flicker_Led3Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:145    .data.Flicker_Led3Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:155    .data.Flicker_Led4Frequency:00000000 Flicker_Led4Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:152    .data.Flicker_Led4Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:162    .data.Flicker_Led5Frequency:00000000 Flicker_Led5Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:159    .data.Flicker_Led5Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:169    .data.Flicker_Led6Frequency:00000000 Flicker_Led6Frequency
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:166    .data.Flicker_Led6Frequency:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:172    .text.main:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:178    .text.main:00000000 main
+C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s:219    .text.main:00000030 $d
 
 UNDEFINED SYMBOLS
 RCC_Init
 SysTick_Init
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccqsc417.s 			page 6
+
+
 GPIO_Init
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccRFoEGc.s 			page 6
-
-
 DMA_Init
 ITR_Init
 ADC_Init

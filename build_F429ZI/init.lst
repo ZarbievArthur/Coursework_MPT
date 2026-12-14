@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   28:CMSIS/Include/../include/core_cm4.h ****   #pragma clang system_header   /* treat file as system include file */
   29:CMSIS/Include/../include/core_cm4.h **** #endif
   30:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 2
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 2
 
 
   31:CMSIS/Include/../include/core_cm4.h **** #ifndef __CORE_CM4_H_GENERIC
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   85:CMSIS/Include/../include/core_cm4.h ****     #define __FPU_USED         0U
   86:CMSIS/Include/../include/core_cm4.h ****   #endif
   87:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 3
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 3
 
 
   88:CMSIS/Include/../include/core_cm4.h **** #elif defined (__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  142:CMSIS/Include/../include/core_cm4.h ****       #define __FPU_USED       0U
  143:CMSIS/Include/../include/core_cm4.h ****     #endif
  144:CMSIS/Include/../include/core_cm4.h ****   #else
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 4
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 4
 
 
  145:CMSIS/Include/../include/core_cm4.h ****     #define __FPU_USED         0U
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  199:CMSIS/Include/../include/core_cm4.h ****     #warning "__NVIC_PRIO_BITS not defined in device header file; using default!"
  200:CMSIS/Include/../include/core_cm4.h ****   #endif
  201:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 5
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 5
 
 
  202:CMSIS/Include/../include/core_cm4.h ****   #ifndef __Vendor_SysTickConfig
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  256:CMSIS/Include/../include/core_cm4.h **** /**
  257:CMSIS/Include/../include/core_cm4.h ****   \brief  Union type to access the Application Program Status Register (APSR).
  258:CMSIS/Include/../include/core_cm4.h ****  */
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 6
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 6
 
 
  259:CMSIS/Include/../include/core_cm4.h **** typedef union
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  313:CMSIS/Include/../include/core_cm4.h **** /**
  314:CMSIS/Include/../include/core_cm4.h ****   \brief  Union type to access the Special-Purpose Program Status Registers (xPSR).
  315:CMSIS/Include/../include/core_cm4.h ****  */
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 7
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 7
 
 
  316:CMSIS/Include/../include/core_cm4.h **** typedef union
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  370:CMSIS/Include/../include/core_cm4.h ****  */
  371:CMSIS/Include/../include/core_cm4.h **** typedef union
  372:CMSIS/Include/../include/core_cm4.h **** {
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 8
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 8
 
 
  373:CMSIS/Include/../include/core_cm4.h ****   struct
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  427:CMSIS/Include/../include/core_cm4.h **** /*@} end of group CMSIS_NVIC */
  428:CMSIS/Include/../include/core_cm4.h **** 
  429:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 9
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 9
 
 
  430:CMSIS/Include/../include/core_cm4.h **** /**
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  484:CMSIS/Include/../include/core_cm4.h **** 
  485:CMSIS/Include/../include/core_cm4.h **** #define SCB_ICSR_PENDSVSET_Pos             28U                                            /*!< SCB 
  486:CMSIS/Include/../include/core_cm4.h **** #define SCB_ICSR_PENDSVSET_Msk             (1UL << SCB_ICSR_PENDSVSET_Pos)                /*!< SCB 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 10
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 10
 
 
  487:CMSIS/Include/../include/core_cm4.h **** 
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  541:CMSIS/Include/../include/core_cm4.h **** 
  542:CMSIS/Include/../include/core_cm4.h **** #define SCB_SCR_SLEEPDEEP_Pos               2U                                            /*!< SCB 
  543:CMSIS/Include/../include/core_cm4.h **** #define SCB_SCR_SLEEPDEEP_Msk              (1UL << SCB_SCR_SLEEPDEEP_Pos)                 /*!< SCB 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 11
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 11
 
 
  544:CMSIS/Include/../include/core_cm4.h **** 
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  598:CMSIS/Include/../include/core_cm4.h **** #define SCB_SHCSR_SVCALLACT_Pos             7U                                            /*!< SCB 
  599:CMSIS/Include/../include/core_cm4.h **** #define SCB_SHCSR_SVCALLACT_Msk            (1UL << SCB_SHCSR_SVCALLACT_Pos)               /*!< SCB 
  600:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 12
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 12
 
 
  601:CMSIS/Include/../include/core_cm4.h **** #define SCB_SHCSR_USGFAULTACT_Pos           3U                                            /*!< SCB 
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  655:CMSIS/Include/../include/core_cm4.h **** #define SCB_CFSR_PRECISERR_Pos            (SCB_CFSR_BUSFAULTSR_Pos + 1U)                  /*!< SCB 
  656:CMSIS/Include/../include/core_cm4.h **** #define SCB_CFSR_PRECISERR_Msk            (1UL << SCB_CFSR_PRECISERR_Pos)                 /*!< SCB 
  657:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 13
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 13
 
 
  658:CMSIS/Include/../include/core_cm4.h **** #define SCB_CFSR_IBUSERR_Pos              (SCB_CFSR_BUSFAULTSR_Pos + 0U)                  /*!< SCB 
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  712:CMSIS/Include/../include/core_cm4.h ****   \brief    Type definitions for the System Control and ID Register not in the SCB
  713:CMSIS/Include/../include/core_cm4.h ****   @{
  714:CMSIS/Include/../include/core_cm4.h ****  */
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 14
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 14
 
 
  715:CMSIS/Include/../include/core_cm4.h **** 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  769:CMSIS/Include/../include/core_cm4.h **** #define SysTick_CTRL_COUNTFLAG_Msk         (1UL << SysTick_CTRL_COUNTFLAG_Pos)            /*!< SysT
  770:CMSIS/Include/../include/core_cm4.h **** 
  771:CMSIS/Include/../include/core_cm4.h **** #define SysTick_CTRL_CLKSOURCE_Pos          2U                                            /*!< SysT
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 15
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 15
 
 
  772:CMSIS/Include/../include/core_cm4.h **** #define SysTick_CTRL_CLKSOURCE_Msk         (1UL << SysTick_CTRL_CLKSOURCE_Pos)            /*!< SysT
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  826:CMSIS/Include/../include/core_cm4.h ****   __OM  uint32_t IWR;                    /*!< Offset: 0xEF8 ( /W)  ITM Integration Write Register *
  827:CMSIS/Include/../include/core_cm4.h ****   __IM  uint32_t IRR;                    /*!< Offset: 0xEFC (R/ )  ITM Integration Read Register */
  828:CMSIS/Include/../include/core_cm4.h ****   __IOM uint32_t IMCR;                   /*!< Offset: 0xF00 (R/W)  ITM Integration Mode Control Reg
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 16
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 16
 
 
  829:CMSIS/Include/../include/core_cm4.h ****         uint32_t RESERVED4[43U];
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  883:CMSIS/Include/../include/core_cm4.h **** /* ITM Integration Read Register Definitions */
  884:CMSIS/Include/../include/core_cm4.h **** #define ITM_IRR_ATREADYM_Pos                0U                                            /*!< ITM 
  885:CMSIS/Include/../include/core_cm4.h **** #define ITM_IRR_ATREADYM_Msk               (1UL /*<< ITM_IRR_ATREADYM_Pos*/)              /*!< ITM 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 17
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 17
 
 
  886:CMSIS/Include/../include/core_cm4.h **** 
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  940:CMSIS/Include/../include/core_cm4.h **** 
  941:CMSIS/Include/../include/core_cm4.h **** /* DWT Control Register Definitions */
  942:CMSIS/Include/../include/core_cm4.h **** #define DWT_CTRL_NUMCOMP_Pos               28U                                         /*!< DWT CTR
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 18
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 18
 
 
  943:CMSIS/Include/../include/core_cm4.h **** #define DWT_CTRL_NUMCOMP_Msk               (0xFUL << DWT_CTRL_NUMCOMP_Pos)             /*!< DWT CTR
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  997:CMSIS/Include/../include/core_cm4.h **** #define DWT_CPICNT_CPICNT_Pos               0U                                         /*!< DWT CPI
  998:CMSIS/Include/../include/core_cm4.h **** #define DWT_CPICNT_CPICNT_Msk              (0xFFUL /*<< DWT_CPICNT_CPICNT_Pos*/)       /*!< DWT CPI
  999:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 19
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 19
 
 
 1000:CMSIS/Include/../include/core_cm4.h **** /* DWT Exception Overhead Count Register Definitions */
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1054:CMSIS/Include/../include/core_cm4.h ****   \brief    Type definitions for the Trace Port Interface (TPI)
 1055:CMSIS/Include/../include/core_cm4.h ****   @{
 1056:CMSIS/Include/../include/core_cm4.h ****  */
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 20
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 20
 
 
 1057:CMSIS/Include/../include/core_cm4.h **** 
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1111:CMSIS/Include/../include/core_cm4.h **** #define TPI_FFCR_TrigIn_Pos                 8U                                         /*!< TPI FFC
 1112:CMSIS/Include/../include/core_cm4.h **** #define TPI_FFCR_TrigIn_Msk                (0x1UL << TPI_FFCR_TrigIn_Pos)              /*!< TPI FFC
 1113:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 21
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 21
 
 
 1114:CMSIS/Include/../include/core_cm4.h **** #define TPI_FFCR_EnFCont_Pos                1U                                         /*!< TPI FFC
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1168:CMSIS/Include/../include/core_cm4.h **** 
 1169:CMSIS/Include/../include/core_cm4.h **** #define TPI_FIFO1_ITM0_Pos                  0U                                         /*!< TPI FIF
 1170:CMSIS/Include/../include/core_cm4.h **** #define TPI_FIFO1_ITM0_Msk                 (0xFFUL /*<< TPI_FIFO1_ITM0_Pos*/)          /*!< TPI FIF
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 22
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 22
 
 
 1171:CMSIS/Include/../include/core_cm4.h **** 
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1225:CMSIS/Include/../include/core_cm4.h ****   __IM  uint32_t TYPE;                   /*!< Offset: 0x000 (R/ )  MPU Type Register */
 1226:CMSIS/Include/../include/core_cm4.h ****   __IOM uint32_t CTRL;                   /*!< Offset: 0x004 (R/W)  MPU Control Register */
 1227:CMSIS/Include/../include/core_cm4.h ****   __IOM uint32_t RNR;                    /*!< Offset: 0x008 (R/W)  MPU Region RNRber Register */
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 23
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 23
 
 
 1228:CMSIS/Include/../include/core_cm4.h ****   __IOM uint32_t RBAR;                   /*!< Offset: 0x00C (R/W)  MPU Region Base Address Register
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1282:CMSIS/Include/../include/core_cm4.h **** #define MPU_RASR_AP_Msk                    (0x7UL << MPU_RASR_AP_Pos)                     /*!< MPU 
 1283:CMSIS/Include/../include/core_cm4.h **** 
 1284:CMSIS/Include/../include/core_cm4.h **** #define MPU_RASR_TEX_Pos                   19U                                            /*!< MPU 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 24
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 24
 
 
 1285:CMSIS/Include/../include/core_cm4.h **** #define MPU_RASR_TEX_Msk                   (0x7UL << MPU_RASR_TEX_Pos)                    /*!< MPU 
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1339:CMSIS/Include/../include/core_cm4.h **** #define FPU_FPCCR_BFRDY_Pos                 6U                                            /*!< FPCC
 1340:CMSIS/Include/../include/core_cm4.h **** #define FPU_FPCCR_BFRDY_Msk                (1UL << FPU_FPCCR_BFRDY_Pos)                   /*!< FPCC
 1341:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 25
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 25
 
 
 1342:CMSIS/Include/../include/core_cm4.h **** #define FPU_FPCCR_MMRDY_Pos                 5U                                            /*!< FPCC
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1396:CMSIS/Include/../include/core_cm4.h **** #define FPU_MVFR0_A_SIMD_registers_Pos      0U                                            /*!< MVFR
 1397:CMSIS/Include/../include/core_cm4.h **** #define FPU_MVFR0_A_SIMD_registers_Msk     (0xFUL /*<< FPU_MVFR0_A_SIMD_registers_Pos*/)  /*!< MVFR
 1398:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 26
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 26
 
 
 1399:CMSIS/Include/../include/core_cm4.h **** /* Media and FP Feature Register 1 Definitions */
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1453:CMSIS/Include/../include/core_cm4.h **** #define CoreDebug_DHCSR_S_REGRDY_Msk       (1UL << CoreDebug_DHCSR_S_REGRDY_Pos)          /*!< Core
 1454:CMSIS/Include/../include/core_cm4.h **** 
 1455:CMSIS/Include/../include/core_cm4.h **** #define CoreDebug_DHCSR_C_SNAPSTALL_Pos     5U                                            /*!< Core
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 27
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 27
 
 
 1456:CMSIS/Include/../include/core_cm4.h **** #define CoreDebug_DHCSR_C_SNAPSTALL_Msk    (1UL << CoreDebug_DHCSR_C_SNAPSTALL_Pos)       /*!< Core
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1510:CMSIS/Include/../include/core_cm4.h **** 
 1511:CMSIS/Include/../include/core_cm4.h **** #define CoreDebug_DEMCR_VC_MMERR_Pos        4U                                            /*!< Core
 1512:CMSIS/Include/../include/core_cm4.h **** #define CoreDebug_DEMCR_VC_MMERR_Msk       (1UL << CoreDebug_DEMCR_VC_MMERR_Pos)          /*!< Core
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 28
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 28
 
 
 1513:CMSIS/Include/../include/core_cm4.h **** 
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1567:CMSIS/Include/../include/core_cm4.h **** #define ITM                 ((ITM_Type       *)     ITM_BASE      )   /*!< ITM configuration struct
 1568:CMSIS/Include/../include/core_cm4.h **** #define DWT                 ((DWT_Type       *)     DWT_BASE      )   /*!< DWT configuration struct
 1569:CMSIS/Include/../include/core_cm4.h **** #define TPI                 ((TPI_Type       *)     TPI_BASE      )   /*!< TPI configuration struct
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 29
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 29
 
 
 1570:CMSIS/Include/../include/core_cm4.h **** #define CoreDebug           ((CoreDebug_Type *)     CoreDebug_BASE)   /*!< Core Debug configuration
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1624:CMSIS/Include/../include/core_cm4.h **** #endif /* CMSIS_NVIC_VIRTUAL */
 1625:CMSIS/Include/../include/core_cm4.h **** 
 1626:CMSIS/Include/../include/core_cm4.h **** #ifdef CMSIS_VECTAB_VIRTUAL
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 30
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 30
 
 
 1627:CMSIS/Include/../include/core_cm4.h ****   #ifndef CMSIS_VECTAB_VIRTUAL_HEADER_FILE
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   32              		@ frame_needed = 1, uses_anonymous_args = 0
   33              		@ link register save eliminated.
   34 0000 80B4     		push	{r7}
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 31
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 31
 
 
   35              	.LCFI0:
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   79              	.LCFI4:
   80              		.cfi_def_cfa_offset 4
   81              		.cfi_offset 7, -4
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 32
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 32
 
 
   82 0002 83B0     		sub	sp, sp, #12
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  132              		.syntax unified
  133              		.thumb
  134              		.thumb_func
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 33
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 33
 
 
  136              	__NVIC_SetPriority:
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1747:CMSIS/Include/../include/core_cm4.h ****     return((uint32_t)(((NVIC->ISPR[(((uint32_t)IRQn) >> 5UL)] & (1UL << (((uint32_t)IRQn) & 0x1FUL)
 1748:CMSIS/Include/../include/core_cm4.h ****   }
 1749:CMSIS/Include/../include/core_cm4.h ****   else
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 34
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 34
 
 
 1750:CMSIS/Include/../include/core_cm4.h ****   {
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1804:CMSIS/Include/../include/core_cm4.h **** }
 1805:CMSIS/Include/../include/core_cm4.h **** 
 1806:CMSIS/Include/../include/core_cm4.h **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 35
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 35
 
 
 1807:CMSIS/Include/../include/core_cm4.h **** /**
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1826:CMSIS/Include/../include/core_cm4.h **** }
  173              		.loc 2 1826 1
  174 0028 0AE0     		b	.L13
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 36
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 36
 
 
  175              	.L11:
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
 1829:CMSIS/Include/../include/core_cm4.h **** /**
 1830:CMSIS/Include/../include/core_cm4.h ****   \brief   Get Interrupt Priority
 1831:CMSIS/Include/../include/core_cm4.h ****   \details Reads the priority of a device specific interrupt or a processor exception.
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 37
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 37
 
 
 1832:CMSIS/Include/../include/core_cm4.h ****            The interrupt number can be positive to specify a device specific interrupt,
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  243 000e 03F00703 		and	r3, r3, #7
  244 0012 FB61     		str	r3, [r7, #28]
 1866:CMSIS/Include/../include/core_cm4.h ****   uint32_t PreemptPriorityBits;
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 38
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 38
 
 
 1867:CMSIS/Include/../include/core_cm4.h ****   uint32_t SubPriorityBits;
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  288              		.loc 2 1876 1
  289 005a 1846     		mov	r0, r3
  290 005c 2437     		adds	r7, r7, #36
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 39
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 39
 
 
  291              	.LCFI19:
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   15:Core/Src/init.c ****     CLEAR_REG(RCC->CFGR);
  333              		.loc 1 15 5
  334 0014 4D4B     		ldr	r3, .L26
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 40
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 40
 
 
  335 0016 0022     		movs	r2, #0
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  377 0058 002B     		cmp	r3, #0
  378 005a F9D1     		bne	.L23
   28:Core/Src/init.c ****     // Также выключаем внешний генератор частоты
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 41
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 41
 
 
   29:Core/Src/init.c ****     // (не кварцевый резонатор)
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   49:Core/Src/init.c ****     // надо настроить регистр RCC_PLLCFGR
   50:Core/Src/init.c **** 
   51:Core/Src/init.c **** 
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 42
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 42
 
 
   52:Core/Src/init.c ****     // Настройка регистра RCC_PLLCFGR
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  451 00e8 00BF     		nop
  452              	.L25:
  453              		.loc 1 67 11 discriminator 1
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 43
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 43
 
 
  454 00ea 184B     		ldr	r3, .L26
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
   90:Core/Src/init.c ****     // Так как напряжение на контроллере 3.3 В, а частота HCL
   91:Core/Src/init.c ****     // (которая, как я понял, численно равна системной час
   92:Core/Src/init.c ****     // то нам надо установить 5 wait states (6 CPU циклов задержки
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 44
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 44
 
 
   93:Core/Src/init.c ****     MODIFY_REG(FLASH->ACR, FLASH_ACR_LATENCY, FLASH_ACR_LATENCY_5WS);
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  533              		.loc 1 101 5
  534 0004 154B     		ldr	r3, .L29
  535 0006 1B68     		ldr	r3, [r3]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 45
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 45
 
 
  536 0008 144A     		ldr	r2, .L29
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  574              	.LCFI28:
  575              		.cfi_def_cfa_register 13
  576              		@ sp needed
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 46
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 46
 
 
  577 0054 5DF8047B 		ldr	r7, [sp], #4
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  623 001e 1360     		str	r3, [r2]
  128:Core/Src/init.c ****     MODIFY_REG(GPIOB->MODER, GPIO_MODER_MODER1_Msk, GPIO_MODER_MODER1_0);   // PB1  - Состоя�
  624              		.loc 1 128 5
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 47
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 47
 
 
  625 0020 6E4B     		ldr	r3, .L32+4
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  137:Core/Src/init.c ****     CLEAR_BIT(GPIOC->MODER, GPIO_MODER_MODER13_Msk);                        // PC13 - Кнопка 
  671              		.loc 1 137 5
  672 0088 564B     		ldr	r3, .L32+12
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 48
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 48
 
 
  673 008a 1B68     		ldr	r3, [r3]
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  716 00e0 3E4A     		ldr	r2, .L32+4
  717 00e2 23F48043 		bic	r3, r3, #16384
  718 00e6 5360     		str	r3, [r2, #4]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 49
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 49
 
 
  149:Core/Src/init.c ****     CLEAR_BIT(GPIOB->OTYPER, GPIO_OTYPER_OT15);
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  764 014c 234A     		ldr	r2, .L32+4
  765 014e 43F08043 		orr	r3, r3, #1073741824
  766 0152 9360     		str	r3, [r2, #8]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 50
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 50
 
 
  158:Core/Src/init.c **** 
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  809 01aa D360     		str	r3, [r2, #12]
  170:Core/Src/init.c ****     MODIFY_REG(GPIOA->PUPDR, GPIO_PUPDR_PUPD6_Msk, GPIO_PUPDR_PUPD6_1);
  810              		.loc 1 170 5
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 51
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 51
 
 
  811 01ac 0C4B     		ldr	r3, .L32+8
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  859 0000 80B4     		push	{r7}
  860              	.LCFI34:
  861              		.cfi_def_cfa_offset 4
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 52
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 52
 
 
  862              		.cfi_offset 7, -4
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  900 0036 0B4B     		ldr	r3, .L36+4
  901              		.loc 1 194 26
  902 0038 0D4A     		ldr	r2, .L36+16
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 53
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 53
 
 
  903              		.loc 1 194 24
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  941              		.cfi_endproc
  942              	.LFE133:
  944              		.section	.text.ITR_Init,"ax",%progbits
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 54
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 54
 
 
  945              		.align	1
@@ -3210,9 +3210,9 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  218:Core/Src/init.c ****     // Включаем периферию SYSCFG!
  219:Core/Src/init.c ****     SET_BIT(RCC->APB2ENR, RCC_APB2ENR_SYSCFGEN); 
  965              		.loc 1 219 5
- 966 0004 2B4B     		ldr	r3, .L39
+ 966 0004 3C4B     		ldr	r3, .L39
  967 0006 5B6C     		ldr	r3, [r3, #68]
- 968 0008 2A4A     		ldr	r2, .L39
+ 968 0008 3B4A     		ldr	r2, .L39
  969 000a 43F48043 		orr	r3, r3, #16384
  970 000e 5364     		str	r3, [r2, #68]
  220:Core/Src/init.c ****     // Так как именно на этой периферии находится регист�
@@ -3220,440 +3220,493 @@ ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 1
  222:Core/Src/init.c ****     // Больше про этот регистр можно прочитать на страни�
  223:Core/Src/init.c ****     // а если кратенько, тот внутри каждого такого регист
  224:Core/Src/init.c ****     // одного номера для каждого порта. Короче, проще в ма
- 225:Core/Src/init.c ****     MODIFY_REG(SYSCFG->EXTICR[3], SYSCFG_EXTICR4_EXTI12_Msk | SYSCFG_EXTICR4_EXTI13_Msk | SYSCFG_EX
- 971              		.loc 1 225 5
- 972 0010 294B     		ldr	r3, .L39+4
+ 225:Core/Src/init.c ****     // Настройка прерывания кнопки PC13 (Manual)
+ 226:Core/Src/init.c ****     MODIFY_REG(SYSCFG->EXTICR[3], SYSCFG_EXTICR4_EXTI13_Msk, SYSCFG_EXTICR4_EXTI13_PC);
+ 971              		.loc 1 226 5
+ 972 0010 3A4B     		ldr	r3, .L39+4
  973 0012 5B69     		ldr	r3, [r3, #20]
- 974 0014 23F47043 		bic	r3, r3, #61440
- 975 0018 23F0FF03 		bic	r3, r3, #255
- 976 001c 264A     		ldr	r2, .L39+4
- 977 001e 43F48053 		orr	r3, r3, #4096
- 978 0022 43F01103 		orr	r3, r3, #17
- 979 0026 5361     		str	r3, [r2, #20]
- 226:Core/Src/init.c ****  
- 227:Core/Src/init.c **** 
- 228:Core/Src/init.c ****     // Теперь можно настраивать регистры EXTI
- 229:Core/Src/init.c ****     // Сначала настраивается маскирование в регистре EXTI_
- 230:Core/Src/init.c ****     SET_BIT(EXTI->IMR, EXTI_IMR_MR12);
- 980              		.loc 1 230 5
- 981 0028 244B     		ldr	r3, .L39+8
- 982 002a 1B68     		ldr	r3, [r3]
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 55
+ 974 0014 23F0F003 		bic	r3, r3, #240
+ 975 0018 384A     		ldr	r2, .L39+4
+ 976 001a 43F02003 		orr	r3, r3, #32
+ 977 001e 5361     		str	r3, [r2, #20]
+ 227:Core/Src/init.c ****     //Настройка прерываний кнопок PA5 (Mode) и PA6 (Settings)
+ 228:Core/Src/init.c ****     MODIFY_REG(SYSCFG->EXTICR[1], SYSCFG_EXTICR2_EXTI5_Msk | SYSCFG_EXTICR2_EXTI6_Msk, SYSCFG_EXTIC
+ 978              		.loc 1 228 5
+ 979 0020 364B     		ldr	r3, .L39+4
+ 980 0022 DB68     		ldr	r3, [r3, #12]
+ 981 0024 354A     		ldr	r2, .L39+4
+ 982 0026 23F47F63 		bic	r3, r3, #4080
+ 983 002a D360     		str	r3, [r2, #12]
+ 229:Core/Src/init.c **** 
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 55
 
 
- 983 002c 234A     		ldr	r2, .L39+8
- 984 002e 43F48053 		orr	r3, r3, #4096
- 985 0032 1360     		str	r3, [r2]
- 231:Core/Src/init.c ****     SET_BIT(EXTI->IMR, EXTI_IMR_MR13);
- 986              		.loc 1 231 5
- 987 0034 214B     		ldr	r3, .L39+8
- 988 0036 1B68     		ldr	r3, [r3]
- 989 0038 204A     		ldr	r2, .L39+8
- 990 003a 43F40053 		orr	r3, r3, #8192
- 991 003e 1360     		str	r3, [r2]
- 232:Core/Src/init.c ****     SET_BIT(EXTI->IMR, EXTI_IMR_MR15);
- 992              		.loc 1 232 5
- 993 0040 1E4B     		ldr	r3, .L39+8
- 994 0042 1B68     		ldr	r3, [r3]
- 995 0044 1D4A     		ldr	r2, .L39+8
- 996 0046 43F40043 		orr	r3, r3, #32768
- 997 004a 1360     		str	r3, [r2]
- 233:Core/Src/init.c ****     // Затем настраиваем детектор пока что только для фр�
- 234:Core/Src/init.c ****     // возникать только при нажатии на кнопку для нивели�
- 235:Core/Src/init.c ****     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR12);
- 998              		.loc 1 235 5
- 999 004c 1B4B     		ldr	r3, .L39+8
- 1000 004e 9B68     		ldr	r3, [r3, #8]
- 1001 0050 1A4A     		ldr	r2, .L39+8
- 1002 0052 43F48053 		orr	r3, r3, #4096
- 1003 0056 9360     		str	r3, [r2, #8]
- 236:Core/Src/init.c ****     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR13);
- 1004              		.loc 1 236 5
- 1005 0058 184B     		ldr	r3, .L39+8
- 1006 005a 9B68     		ldr	r3, [r3, #8]
- 1007 005c 174A     		ldr	r2, .L39+8
- 1008 005e 43F40053 		orr	r3, r3, #8192
- 1009 0062 9360     		str	r3, [r2, #8]
- 237:Core/Src/init.c ****     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR15);
- 1010              		.loc 1 237 5
- 1011 0064 154B     		ldr	r3, .L39+8
- 1012 0066 9B68     		ldr	r3, [r3, #8]
- 1013 0068 144A     		ldr	r2, .L39+8
- 1014 006a 43F40043 		orr	r3, r3, #32768
- 1015 006e 9360     		str	r3, [r2, #8]
- 238:Core/Src/init.c ****     //SET_BIT(EXTI->FTSR, EXTI_FTSR_TR13);
- 239:Core/Src/init.c **** 
- 240:Core/Src/init.c **** 
- 241:Core/Src/init.c ****     // После настройки внешнего контроллера прерываний
- 242:Core/Src/init.c ****     // переходим к настройке регистров внутреннего конт�
- 243:Core/Src/init.c ****     // прерываний NVIC
- 244:Core/Src/init.c ****     NVIC_SetPriority(EXTI15_10_IRQn,
- 1016              		.loc 1 244 5
- 1017 0070 FFF7FEFF 		bl	__NVIC_GetPriorityGrouping
- 1018 0074 0346     		mov	r3, r0
- 1019              		.loc 1 244 5 is_stmt 0 discriminator 1
- 1020 0076 0022     		movs	r2, #0
- 1021 0078 0121     		movs	r1, #1
- 1022 007a 1846     		mov	r0, r3
- 1023 007c FFF7FEFF 		bl	NVIC_EncodePriority
- 1024 0080 0346     		mov	r3, r0
- 1025              		.loc 1 244 5 discriminator 2
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 56
+ 230:Core/Src/init.c ****     // Теперь можно настраивать регистры EXTI
+ 231:Core/Src/init.c ****     // Сначала настраивается маскирование в регистре EXTI_
+ 232:Core/Src/init.c ****     SET_BIT(EXTI->IMR, EXTI_IMR_MR5);
+ 984              		.loc 1 232 5
+ 985 002c 344B     		ldr	r3, .L39+8
+ 986 002e 1B68     		ldr	r3, [r3]
+ 987 0030 334A     		ldr	r2, .L39+8
+ 988 0032 43F02003 		orr	r3, r3, #32
+ 989 0036 1360     		str	r3, [r2]
+ 233:Core/Src/init.c ****     SET_BIT(EXTI->IMR, EXTI_IMR_MR6);
+ 990              		.loc 1 233 5
+ 991 0038 314B     		ldr	r3, .L39+8
+ 992 003a 1B68     		ldr	r3, [r3]
+ 993 003c 304A     		ldr	r2, .L39+8
+ 994 003e 43F04003 		orr	r3, r3, #64
+ 995 0042 1360     		str	r3, [r2]
+ 234:Core/Src/init.c ****     SET_BIT(EXTI->IMR, EXTI_IMR_MR13);
+ 996              		.loc 1 234 5
+ 997 0044 2E4B     		ldr	r3, .L39+8
+ 998 0046 1B68     		ldr	r3, [r3]
+ 999 0048 2D4A     		ldr	r2, .L39+8
+ 1000 004a 43F40053 		orr	r3, r3, #8192
+ 1001 004e 1360     		str	r3, [r2]
+ 235:Core/Src/init.c ****     // Затем настраиваем детектор пока что только для фр�
+ 236:Core/Src/init.c ****     // возникать только при нажатии на кнопку для нивели�
+ 237:Core/Src/init.c ****     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR5);
+ 1002              		.loc 1 237 5
+ 1003 0050 2B4B     		ldr	r3, .L39+8
+ 1004 0052 9B68     		ldr	r3, [r3, #8]
+ 1005 0054 2A4A     		ldr	r2, .L39+8
+ 1006 0056 43F02003 		orr	r3, r3, #32
+ 1007 005a 9360     		str	r3, [r2, #8]
+ 238:Core/Src/init.c ****     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR6);
+ 1008              		.loc 1 238 5
+ 1009 005c 284B     		ldr	r3, .L39+8
+ 1010 005e 9B68     		ldr	r3, [r3, #8]
+ 1011 0060 274A     		ldr	r2, .L39+8
+ 1012 0062 43F04003 		orr	r3, r3, #64
+ 1013 0066 9360     		str	r3, [r2, #8]
+ 239:Core/Src/init.c ****     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR13);
+ 1014              		.loc 1 239 5
+ 1015 0068 254B     		ldr	r3, .L39+8
+ 1016 006a 9B68     		ldr	r3, [r3, #8]
+ 1017 006c 244A     		ldr	r2, .L39+8
+ 1018 006e 43F40053 		orr	r3, r3, #8192
+ 1019 0072 9360     		str	r3, [r2, #8]
+ 240:Core/Src/init.c ****     // Настраиваем кнопку PC13 (Manual) на спад
+ 241:Core/Src/init.c ****     SET_BIT(EXTI->FTSR, EXTI_FTSR_TR5);
+ 1020              		.loc 1 241 5
+ 1021 0074 224B     		ldr	r3, .L39+8
+ 1022 0076 DB68     		ldr	r3, [r3, #12]
+ 1023 0078 214A     		ldr	r2, .L39+8
+ 1024 007a 43F02003 		orr	r3, r3, #32
+ 1025 007e D360     		str	r3, [r2, #12]
+ 242:Core/Src/init.c ****     SET_BIT(EXTI->FTSR, EXTI_FTSR_TR13);
+ 1026              		.loc 1 242 5
+ 1027 0080 1F4B     		ldr	r3, .L39+8
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 56
 
 
- 1026 0082 1946     		mov	r1, r3
- 1027 0084 2820     		movs	r0, #40
- 1028 0086 FFF7FEFF 		bl	__NVIC_SetPriority
- 245:Core/Src/init.c ****          NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 1, 0));
- 246:Core/Src/init.c ****     // А теперь по порядку разбираемм, что вверху происхо
- 247:Core/Src/init.c ****     // Первое: функция  NVIC_SetPriority устанавливает приоритет
- 248:Core/Src/init.c ****     // В нее необходимо передать номер прерывания и прио�
- 249:Core/Src/init.c ****     // Мы выбрали номер EXTI15_10_IRQn для прерывания, так как и�
- 250:Core/Src/init.c ****     // Далее мы вызываем функцию NVIC_EncodePriorit, которая выби�
- 251:Core/Src/init.c ****     // в нее мы передаем все возможные приоритеты (функци
- 252:Core/Src/init.c ****     // Далее мы передаем номер приоритета, который можно 
- 253:Core/Src/init.c ****     // и последний аргумент - это значение субприоритета.
- 254:Core/Src/init.c ****     // Применив такую конфигурацию, мы точно можем сказа�
- 255:Core/Src/init.c ****     // системы, которое вызывается самим процессором (?)
- 256:Core/Src/init.c ****     
- 257:Core/Src/init.c ****     // Настройка приоритета DMA2. Считывание данных извне �
- 258:Core/Src/init.c ****     // приоритету нежели обработка нажатий кнопки
- 259:Core/Src/init.c ****     NVIC_SetPriority(DMA2_Stream0_IRQn,
- 1029              		.loc 1 259 5 is_stmt 1
- 1030 008a FFF7FEFF 		bl	__NVIC_GetPriorityGrouping
- 1031 008e 0346     		mov	r3, r0
- 1032              		.loc 1 259 5 is_stmt 0 discriminator 1
- 1033 0090 0022     		movs	r2, #0
- 1034 0092 0021     		movs	r1, #0
- 1035 0094 1846     		mov	r0, r3
- 1036 0096 FFF7FEFF 		bl	NVIC_EncodePriority
- 1037 009a 0346     		mov	r3, r0
- 1038              		.loc 1 259 5 discriminator 2
- 1039 009c 1946     		mov	r1, r3
- 1040 009e 3820     		movs	r0, #56
- 1041 00a0 FFF7FEFF 		bl	__NVIC_SetPriority
- 260:Core/Src/init.c ****          NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
- 261:Core/Src/init.c **** 
- 262:Core/Src/init.c ****     // Ну и теперь прерывание нужно сделать активным
- 263:Core/Src/init.c ****     NVIC_EnableIRQ(EXTI15_10_IRQn);
- 1042              		.loc 1 263 5 is_stmt 1
- 1043 00a4 2820     		movs	r0, #40
- 1044 00a6 FFF7FEFF 		bl	__NVIC_EnableIRQ
- 264:Core/Src/init.c ****     NVIC_EnableIRQ(DMA2_Stream0_IRQn);
- 1045              		.loc 1 264 5
- 1046 00aa 3820     		movs	r0, #56
- 1047 00ac FFF7FEFF 		bl	__NVIC_EnableIRQ
+ 1028 0082 DB68     		ldr	r3, [r3, #12]
+ 1029 0084 1E4A     		ldr	r2, .L39+8
+ 1030 0086 43F40053 		orr	r3, r3, #8192
+ 1031 008a D360     		str	r3, [r2, #12]
+ 243:Core/Src/init.c **** 
+ 244:Core/Src/init.c ****     
+ 245:Core/Src/init.c **** 
+ 246:Core/Src/init.c ****     // После настройки внешнего контроллера прерываний
+ 247:Core/Src/init.c ****     // переходим к настройке регистров внутреннего конт�
+ 248:Core/Src/init.c ****     // прерываний NVIC
+ 249:Core/Src/init.c ****     NVIC_SetPriority(EXTI15_10_IRQn,
+ 1032              		.loc 1 249 5
+ 1033 008c FFF7FEFF 		bl	__NVIC_GetPriorityGrouping
+ 1034 0090 0346     		mov	r3, r0
+ 1035              		.loc 1 249 5 is_stmt 0 discriminator 1
+ 1036 0092 0022     		movs	r2, #0
+ 1037 0094 0121     		movs	r1, #1
+ 1038 0096 1846     		mov	r0, r3
+ 1039 0098 FFF7FEFF 		bl	NVIC_EncodePriority
+ 1040 009c 0346     		mov	r3, r0
+ 1041              		.loc 1 249 5 discriminator 2
+ 1042 009e 1946     		mov	r1, r3
+ 1043 00a0 2820     		movs	r0, #40
+ 1044 00a2 FFF7FEFF 		bl	__NVIC_SetPriority
+ 250:Core/Src/init.c ****          NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 1, 0));
+ 251:Core/Src/init.c ****     // А теперь по порядку разбираемм, что вверху происхо
+ 252:Core/Src/init.c ****     // Первое: функция  NVIC_SetPriority устанавливает приоритет
+ 253:Core/Src/init.c ****     // В нее необходимо передать номер прерывания и прио�
+ 254:Core/Src/init.c ****     // Мы выбрали номер EXTI15_10_IRQn для прерывания, так как и�
+ 255:Core/Src/init.c ****     // Далее мы вызываем функцию NVIC_EncodePriorit, которая выби�
+ 256:Core/Src/init.c ****     // в нее мы передаем все возможные приоритеты (функци
+ 257:Core/Src/init.c ****     // Далее мы передаем номер приоритета, который можно 
+ 258:Core/Src/init.c ****     // и последний аргумент - это значение субприоритета.
+ 259:Core/Src/init.c ****     // Применив такую конфигурацию, мы точно можем сказа�
+ 260:Core/Src/init.c ****     // системы, которое вызывается самим процессором (?)
+ 261:Core/Src/init.c ****     
+ 262:Core/Src/init.c ****     // Настройка прерываний кнопок PA5 (Mode) и PA6 (Settings)
+ 263:Core/Src/init.c ****     NVIC_SetPriority(EXTI9_5_IRQn,
+ 1045              		.loc 1 263 5 is_stmt 1
+ 1046 00a6 FFF7FEFF 		bl	__NVIC_GetPriorityGrouping
+ 1047 00aa 0346     		mov	r3, r0
+ 1048              		.loc 1 263 5 is_stmt 0 discriminator 1
+ 1049 00ac 0022     		movs	r2, #0
+ 1050 00ae 0121     		movs	r1, #1
+ 1051 00b0 1846     		mov	r0, r3
+ 1052 00b2 FFF7FEFF 		bl	NVIC_EncodePriority
+ 1053 00b6 0346     		mov	r3, r0
+ 1054              		.loc 1 263 5 discriminator 2
+ 1055 00b8 1946     		mov	r1, r3
+ 1056 00ba 1720     		movs	r0, #23
+ 1057 00bc FFF7FEFF 		bl	__NVIC_SetPriority
+ 264:Core/Src/init.c ****          NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 1, 0));
  265:Core/Src/init.c **** 
- 266:Core/Src/init.c **** }
- 1048              		.loc 1 266 1
- 1049 00b0 00BF     		nop
- 1050 00b2 80BD     		pop	{r7, pc}
- 1051              	.L40:
- 1052              		.align	2
- 1053              	.L39:
- 1054 00b4 00380240 		.word	1073887232
- 1055 00b8 00380140 		.word	1073821696
- 1056 00bc 003C0140 		.word	1073822720
- 1057              		.cfi_endproc
- 1058              	.LFE134:
- 1060              		.section	.text.ADC_Init,"ax",%progbits
- 1061              		.align	1
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 57
+ 266:Core/Src/init.c ****     // Настройка приоритета DMA2. Считывание данных извне �
+ 267:Core/Src/init.c ****     // приоритету нежели обработка нажатий кнопки
+ 268:Core/Src/init.c ****     NVIC_SetPriority(DMA2_Stream0_IRQn,
+ 1058              		.loc 1 268 5 is_stmt 1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 57
 
 
- 1062              		.global	ADC_Init
- 1063              		.syntax unified
- 1064              		.thumb
- 1065              		.thumb_func
- 1067              	ADC_Init:
- 1068              	.LFB135:
- 267:Core/Src/init.c **** 
- 268:Core/Src/init.c **** /**
- 269:Core/Src/init.c ****  * @brief Настройка работы АЦП
- 270:Core/Src/init.c ****  * */
- 271:Core/Src/init.c **** void ADC_Init(void){
- 1069              		.loc 1 271 20
- 1070              		.cfi_startproc
- 1071              		@ args = 0, pretend = 0, frame = 0
- 1072              		@ frame_needed = 1, uses_anonymous_args = 0
- 1073              		@ link register save eliminated.
- 1074 0000 80B4     		push	{r7}
- 1075              	.LCFI40:
- 1076              		.cfi_def_cfa_offset 4
- 1077              		.cfi_offset 7, -4
- 1078 0002 00AF     		add	r7, sp, #0
- 1079              	.LCFI41:
- 1080              		.cfi_def_cfa_register 7
- 272:Core/Src/init.c ****     // Включаем тактирование АЦП (ADC1)
- 273:Core/Src/init.c ****     RCC->APB2ENR |= RCC_APB2ENR_ADC1EN;
- 1081              		.loc 1 273 8
- 1082 0004 1C4B     		ldr	r3, .L42
- 1083 0006 5B6C     		ldr	r3, [r3, #68]
- 1084 0008 1B4A     		ldr	r2, .L42
- 1085              		.loc 1 273 18
- 1086 000a 43F48073 		orr	r3, r3, #256
- 1087 000e 5364     		str	r3, [r2, #68]
- 274:Core/Src/init.c **** 
- 275:Core/Src/init.c ****     // Настройка предделителя на АЦп (не более 36 МГц)
- 276:Core/Src/init.c ****     // При максимальной частоте шины APB2 90 МГц, то преддел�
- 277:Core/Src/init.c ****     MODIFY_REG(ADC->CCR, ADC_CCR_ADCPRE_Msk, ADC_CCR_ADCPRE_0);
- 1088              		.loc 1 277 5
- 1089 0010 1A4B     		ldr	r3, .L42+4
- 1090 0012 5B68     		ldr	r3, [r3, #4]
- 1091 0014 23F44033 		bic	r3, r3, #196608
- 1092 0018 184A     		ldr	r2, .L42+4
- 1093 001a 43F48033 		orr	r3, r3, #65536
- 1094 001e 5360     		str	r3, [r2, #4]
+ 1059 00c0 FFF7FEFF 		bl	__NVIC_GetPriorityGrouping
+ 1060 00c4 0346     		mov	r3, r0
+ 1061              		.loc 1 268 5 is_stmt 0 discriminator 1
+ 1062 00c6 0022     		movs	r2, #0
+ 1063 00c8 0021     		movs	r1, #0
+ 1064 00ca 1846     		mov	r0, r3
+ 1065 00cc FFF7FEFF 		bl	NVIC_EncodePriority
+ 1066 00d0 0346     		mov	r3, r0
+ 1067              		.loc 1 268 5 discriminator 2
+ 1068 00d2 1946     		mov	r1, r3
+ 1069 00d4 3820     		movs	r0, #56
+ 1070 00d6 FFF7FEFF 		bl	__NVIC_SetPriority
+ 269:Core/Src/init.c ****          NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
+ 270:Core/Src/init.c **** 
+ 271:Core/Src/init.c ****     // Сбрасываем флаги, которые могли появиться при под�
+ 272:Core/Src/init.c ****     EXTI->PR = EXTI_PR_PR5 | EXTI_PR_PR6 | EXTI_PR_PR13;
+ 1071              		.loc 1 272 9 is_stmt 1
+ 1072 00da 094B     		ldr	r3, .L39+8
+ 1073              		.loc 1 272 14
+ 1074 00dc 42F26002 		movw	r2, #8288
+ 1075 00e0 5A61     		str	r2, [r3, #20]
+ 273:Core/Src/init.c **** 
+ 274:Core/Src/init.c ****     // Ну и теперь прерывание нужно сделать активным
+ 275:Core/Src/init.c ****     NVIC_EnableIRQ(EXTI15_10_IRQn);
+ 1076              		.loc 1 275 5
+ 1077 00e2 2820     		movs	r0, #40
+ 1078 00e4 FFF7FEFF 		bl	__NVIC_EnableIRQ
+ 276:Core/Src/init.c ****     NVIC_EnableIRQ(EXTI9_5_IRQn);
+ 1079              		.loc 1 276 5
+ 1080 00e8 1720     		movs	r0, #23
+ 1081 00ea FFF7FEFF 		bl	__NVIC_EnableIRQ
+ 277:Core/Src/init.c ****     NVIC_EnableIRQ(DMA2_Stream0_IRQn);
+ 1082              		.loc 1 277 5
+ 1083 00ee 3820     		movs	r0, #56
+ 1084 00f0 FFF7FEFF 		bl	__NVIC_EnableIRQ
  278:Core/Src/init.c **** 
- 279:Core/Src/init.c ****     // Настраиваем время выборки (Sample Time)
- 280:Core/Src/init.c ****     // Возьмем 84 цикла. С системными тактами получается 96
- 281:Core/Src/init.c ****     MODIFY_REG(ADC1->SMPR2, ADC_SMPR2_SMP0_Msk | ADC_SMPR2_SMP1_Msk, (4U << ADC_SMPR2_SMP0_Pos) | (
- 1095              		.loc 1 281 5
- 1096 0020 174B     		ldr	r3, .L42+8
- 1097 0022 1B69     		ldr	r3, [r3, #16]
- 1098 0024 23F03F03 		bic	r3, r3, #63
- 1099 0028 154A     		ldr	r2, .L42+8
- 1100 002a 43F02403 		orr	r3, r3, #36
- 1101 002e 1361     		str	r3, [r2, #16]
- 282:Core/Src/init.c **** 
- 283:Core/Src/init.c ****     // Настраиваем количество преобразований: N - 1
- 284:Core/Src/init.c ****     MODIFY_REG(ADC1->SQR1, ADC_SQR1_L, 1U << ADC_SQR1_L_Pos);
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 58
+ 279:Core/Src/init.c **** }
+ 1085              		.loc 1 279 1
+ 1086 00f4 00BF     		nop
+ 1087 00f6 80BD     		pop	{r7, pc}
+ 1088              	.L40:
+ 1089              		.align	2
+ 1090              	.L39:
+ 1091 00f8 00380240 		.word	1073887232
+ 1092 00fc 00380140 		.word	1073821696
+ 1093 0100 003C0140 		.word	1073822720
+ 1094              		.cfi_endproc
+ 1095              	.LFE134:
+ 1097              		.section	.text.ADC_Init,"ax",%progbits
+ 1098              		.align	1
+ 1099              		.global	ADC_Init
+ 1100              		.syntax unified
+ 1101              		.thumb
+ 1102              		.thumb_func
+ 1104              	ADC_Init:
+ 1105              	.LFB135:
+ 280:Core/Src/init.c **** 
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 58
 
 
- 1102              		.loc 1 284 5
- 1103 0030 134B     		ldr	r3, .L42+8
- 1104 0032 DB6A     		ldr	r3, [r3, #44]
- 1105 0034 23F47003 		bic	r3, r3, #15728640
- 1106 0038 114A     		ldr	r2, .L42+8
- 1107 003a 43F48013 		orr	r3, r3, #1048576
- 1108 003e D362     		str	r3, [r2, #44]
- 285:Core/Src/init.c **** 
- 286:Core/Src/init.c ****     // Настраиваем порядок опроса: сначала датчик (PA0), за�
- 287:Core/Src/init.c ****     ADC1->SQR3 = 0;
- 1109              		.loc 1 287 9
- 1110 0040 0F4B     		ldr	r3, .L42+8
- 1111              		.loc 1 287 16
- 1112 0042 0022     		movs	r2, #0
- 1113 0044 5A63     		str	r2, [r3, #52]
- 288:Core/Src/init.c ****     ADC1->SQR3 |= (0U << ADC_SQR3_SQ1_Pos) | (3U << ADC_SQR3_SQ2_Pos);
- 1114              		.loc 1 288 9
- 1115 0046 0E4B     		ldr	r3, .L42+8
- 1116 0048 5B6B     		ldr	r3, [r3, #52]
- 1117 004a 0D4A     		ldr	r2, .L42+8
- 1118              		.loc 1 288 16
- 1119 004c 43F06003 		orr	r3, r3, #96
- 1120 0050 5363     		str	r3, [r2, #52]
- 289:Core/Src/init.c **** 
- 290:Core/Src/init.c ****     // Настраиваем режим сканирование: опрос всех канало
- 291:Core/Src/init.c ****     ADC1->CR1 = ADC_CR1_SCAN;
- 1121              		.loc 1 291 9
- 1122 0052 0B4B     		ldr	r3, .L42+8
- 1123              		.loc 1 291 15
- 1124 0054 4FF48072 		mov	r2, #256
- 1125 0058 5A60     		str	r2, [r3, #4]
- 292:Core/Src/init.c **** 
- 293:Core/Src/init.c ****     // Устанавливаем разрешение на работу с DMA и продолже
- 294:Core/Src/init.c ****     ADC1->CR2 = ADC_CR2_DMA | ADC_CR2_DDS | 
- 1126              		.loc 1 294 9
- 1127 005a 094B     		ldr	r3, .L42+8
- 1128              		.loc 1 294 15
- 1129 005c 094A     		ldr	r2, .L42+12
- 1130 005e 9A60     		str	r2, [r3, #8]
- 295:Core/Src/init.c ****         (6U << ADC_CR2_EXTSEL_Pos)        |     // Запуск преобразования: 0110 
- 296:Core/Src/init.c ****         ADC_CR2_EXTEN_0;                        // Разрешаем внешний запуск �
- 297:Core/Src/init.c ****     
- 298:Core/Src/init.c ****     // Включаем АЦП
- 299:Core/Src/init.c ****     ADC1->CR2 |= ADC_CR2_ADON;
- 1131              		.loc 1 299 9
- 1132 0060 074B     		ldr	r3, .L42+8
- 1133 0062 9B68     		ldr	r3, [r3, #8]
- 1134 0064 064A     		ldr	r2, .L42+8
- 1135              		.loc 1 299 15
- 1136 0066 43F00103 		orr	r3, r3, #1
- 1137 006a 9360     		str	r3, [r2, #8]
- 300:Core/Src/init.c **** }
- 1138              		.loc 1 300 1
- 1139 006c 00BF     		nop
- 1140 006e BD46     		mov	sp, r7
- 1141              	.LCFI42:
- 1142              		.cfi_def_cfa_register 13
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 59
+ 281:Core/Src/init.c **** /**
+ 282:Core/Src/init.c ****  * @brief Настройка работы АЦП
+ 283:Core/Src/init.c ****  * */
+ 284:Core/Src/init.c **** void ADC_Init(void){
+ 1106              		.loc 1 284 20
+ 1107              		.cfi_startproc
+ 1108              		@ args = 0, pretend = 0, frame = 0
+ 1109              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1110              		@ link register save eliminated.
+ 1111 0000 80B4     		push	{r7}
+ 1112              	.LCFI40:
+ 1113              		.cfi_def_cfa_offset 4
+ 1114              		.cfi_offset 7, -4
+ 1115 0002 00AF     		add	r7, sp, #0
+ 1116              	.LCFI41:
+ 1117              		.cfi_def_cfa_register 7
+ 285:Core/Src/init.c ****     // Включаем тактирование АЦП (ADC1)
+ 286:Core/Src/init.c ****     RCC->APB2ENR |= RCC_APB2ENR_ADC1EN;
+ 1118              		.loc 1 286 8
+ 1119 0004 1C4B     		ldr	r3, .L42
+ 1120 0006 5B6C     		ldr	r3, [r3, #68]
+ 1121 0008 1B4A     		ldr	r2, .L42
+ 1122              		.loc 1 286 18
+ 1123 000a 43F48073 		orr	r3, r3, #256
+ 1124 000e 5364     		str	r3, [r2, #68]
+ 287:Core/Src/init.c **** 
+ 288:Core/Src/init.c ****     // Настройка предделителя на АЦп (не более 36 МГц)
+ 289:Core/Src/init.c ****     // При максимальной частоте шины APB2 90 МГц, то преддел�
+ 290:Core/Src/init.c ****     MODIFY_REG(ADC->CCR, ADC_CCR_ADCPRE_Msk, ADC_CCR_ADCPRE_0);
+ 1125              		.loc 1 290 5
+ 1126 0010 1A4B     		ldr	r3, .L42+4
+ 1127 0012 5B68     		ldr	r3, [r3, #4]
+ 1128 0014 23F44033 		bic	r3, r3, #196608
+ 1129 0018 184A     		ldr	r2, .L42+4
+ 1130 001a 43F48033 		orr	r3, r3, #65536
+ 1131 001e 5360     		str	r3, [r2, #4]
+ 291:Core/Src/init.c **** 
+ 292:Core/Src/init.c ****     // Настраиваем время выборки (Sample Time)
+ 293:Core/Src/init.c ****     // Возьмем 84 цикла. С системными тактами получается 96
+ 294:Core/Src/init.c ****     MODIFY_REG(ADC1->SMPR2, ADC_SMPR2_SMP0_Msk | ADC_SMPR2_SMP1_Msk, (4U << ADC_SMPR2_SMP0_Pos) | (
+ 1132              		.loc 1 294 5
+ 1133 0020 174B     		ldr	r3, .L42+8
+ 1134 0022 1B69     		ldr	r3, [r3, #16]
+ 1135 0024 23F03F03 		bic	r3, r3, #63
+ 1136 0028 154A     		ldr	r2, .L42+8
+ 1137 002a 43F02403 		orr	r3, r3, #36
+ 1138 002e 1361     		str	r3, [r2, #16]
+ 295:Core/Src/init.c **** 
+ 296:Core/Src/init.c ****     // Настраиваем количество преобразований: N - 1
+ 297:Core/Src/init.c ****     MODIFY_REG(ADC1->SQR1, ADC_SQR1_L, 1U << ADC_SQR1_L_Pos);
+ 1139              		.loc 1 297 5
+ 1140 0030 134B     		ldr	r3, .L42+8
+ 1141 0032 DB6A     		ldr	r3, [r3, #44]
+ 1142 0034 23F47003 		bic	r3, r3, #15728640
+ 1143 0038 114A     		ldr	r2, .L42+8
+ 1144 003a 43F48013 		orr	r3, r3, #1048576
+ 1145 003e D362     		str	r3, [r2, #44]
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 59
 
 
- 1143              		@ sp needed
- 1144 0070 5DF8047B 		ldr	r7, [sp], #4
- 1145              	.LCFI43:
- 1146              		.cfi_restore 7
- 1147              		.cfi_def_cfa_offset 0
- 1148 0074 7047     		bx	lr
- 1149              	.L43:
- 1150 0076 00BF     		.align	2
- 1151              	.L42:
- 1152 0078 00380240 		.word	1073887232
- 1153 007c 00230140 		.word	1073816320
- 1154 0080 00200140 		.word	1073815552
- 1155 0084 00030016 		.word	369099520
- 1156              		.cfi_endproc
- 1157              	.LFE135:
- 1159              		.section	.text.TIM2_Init,"ax",%progbits
- 1160              		.align	1
- 1161              		.global	TIM2_Init
- 1162              		.syntax unified
- 1163              		.thumb
- 1164              		.thumb_func
- 1166              	TIM2_Init:
- 1167              	.LFB136:
- 301:Core/Src/init.c **** 
- 302:Core/Src/init.c **** /**
- 303:Core/Src/init.c ****  * @brief Настройка таймера TIM2 для запуска преобразований
- 304:Core/Src/init.c ****  */
- 305:Core/Src/init.c **** void TIM2_Init(void){
- 1168              		.loc 1 305 21
- 1169              		.cfi_startproc
- 1170              		@ args = 0, pretend = 0, frame = 0
- 1171              		@ frame_needed = 1, uses_anonymous_args = 0
- 1172              		@ link register save eliminated.
- 1173 0000 80B4     		push	{r7}
- 1174              	.LCFI44:
- 1175              		.cfi_def_cfa_offset 4
- 1176              		.cfi_offset 7, -4
- 1177 0002 00AF     		add	r7, sp, #0
- 1178              	.LCFI45:
- 1179              		.cfi_def_cfa_register 7
- 306:Core/Src/init.c ****     // Включаем тактирование таймера TIM2
- 307:Core/Src/init.c ****     RCC->APB1ENR |= RCC_APB1ENR_TIM2EN;
- 1180              		.loc 1 307 8
- 1181 0004 1A4B     		ldr	r3, .L45
- 1182 0006 1B6C     		ldr	r3, [r3, #64]
- 1183 0008 194A     		ldr	r2, .L45
- 1184              		.loc 1 307 18
- 1185 000a 43F00103 		orr	r3, r3, #1
- 1186 000e 1364     		str	r3, [r2, #64]
- 308:Core/Src/init.c **** 
- 309:Core/Src/init.c ****     // Останавливаем таймер перед найстройкой
- 310:Core/Src/init.c ****     CLEAR_BIT(TIM2->CR1, TIM_CR1_CEN);
- 1187              		.loc 1 310 5
- 1188 0010 4FF08043 		mov	r3, #1073741824
- 1189 0014 1B68     		ldr	r3, [r3]
- 1190 0016 4FF08042 		mov	r2, #1073741824
- 1191 001a 23F00103 		bic	r3, r3, #1
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 60
+ 298:Core/Src/init.c **** 
+ 299:Core/Src/init.c ****     // Настраиваем порядок опроса: сначала датчик (PA0), за�
+ 300:Core/Src/init.c ****     ADC1->SQR3 = 0;
+ 1146              		.loc 1 300 9
+ 1147 0040 0F4B     		ldr	r3, .L42+8
+ 1148              		.loc 1 300 16
+ 1149 0042 0022     		movs	r2, #0
+ 1150 0044 5A63     		str	r2, [r3, #52]
+ 301:Core/Src/init.c ****     ADC1->SQR3 |= (0U << ADC_SQR3_SQ1_Pos) | (3U << ADC_SQR3_SQ2_Pos);
+ 1151              		.loc 1 301 9
+ 1152 0046 0E4B     		ldr	r3, .L42+8
+ 1153 0048 5B6B     		ldr	r3, [r3, #52]
+ 1154 004a 0D4A     		ldr	r2, .L42+8
+ 1155              		.loc 1 301 16
+ 1156 004c 43F06003 		orr	r3, r3, #96
+ 1157 0050 5363     		str	r3, [r2, #52]
+ 302:Core/Src/init.c **** 
+ 303:Core/Src/init.c ****     // Настраиваем режим сканирование: опрос всех канало
+ 304:Core/Src/init.c ****     ADC1->CR1 = ADC_CR1_SCAN;
+ 1158              		.loc 1 304 9
+ 1159 0052 0B4B     		ldr	r3, .L42+8
+ 1160              		.loc 1 304 15
+ 1161 0054 4FF48072 		mov	r2, #256
+ 1162 0058 5A60     		str	r2, [r3, #4]
+ 305:Core/Src/init.c **** 
+ 306:Core/Src/init.c ****     // Устанавливаем разрешение на работу с DMA и продолже
+ 307:Core/Src/init.c ****     ADC1->CR2 = ADC_CR2_DMA | ADC_CR2_DDS | 
+ 1163              		.loc 1 307 9
+ 1164 005a 094B     		ldr	r3, .L42+8
+ 1165              		.loc 1 307 15
+ 1166 005c 094A     		ldr	r2, .L42+12
+ 1167 005e 9A60     		str	r2, [r3, #8]
+ 308:Core/Src/init.c ****         (6U << ADC_CR2_EXTSEL_Pos)        |     // Запуск преобразования: 0110 
+ 309:Core/Src/init.c ****         ADC_CR2_EXTEN_0;                        // Разрешаем внешний запуск �
+ 310:Core/Src/init.c ****     
+ 311:Core/Src/init.c ****     // Включаем АЦП
+ 312:Core/Src/init.c ****     ADC1->CR2 |= ADC_CR2_ADON;
+ 1168              		.loc 1 312 9
+ 1169 0060 074B     		ldr	r3, .L42+8
+ 1170 0062 9B68     		ldr	r3, [r3, #8]
+ 1171 0064 064A     		ldr	r2, .L42+8
+ 1172              		.loc 1 312 15
+ 1173 0066 43F00103 		orr	r3, r3, #1
+ 1174 006a 9360     		str	r3, [r2, #8]
+ 313:Core/Src/init.c **** }
+ 1175              		.loc 1 313 1
+ 1176 006c 00BF     		nop
+ 1177 006e BD46     		mov	sp, r7
+ 1178              	.LCFI42:
+ 1179              		.cfi_def_cfa_register 13
+ 1180              		@ sp needed
+ 1181 0070 5DF8047B 		ldr	r7, [sp], #4
+ 1182              	.LCFI43:
+ 1183              		.cfi_restore 7
+ 1184              		.cfi_def_cfa_offset 0
+ 1185 0074 7047     		bx	lr
+ 1186              	.L43:
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 60
 
 
- 1192 001e 1360     		str	r3, [r2]
- 311:Core/Src/init.c **** 
- 312:Core/Src/init.c ****     // Настройка предделителя: SYSCLK = 180 МГЦ
- 313:Core/Src/init.c ****     // На APB2 приходит 45 МГц, следовательно, частота TIM2 - 90 �
- 314:Core/Src/init.c ****     // Устанавливаем предделитель на 90, а значение в ARR - 99
- 315:Core/Src/init.c ****     TIM2->PSC = 90 - 1;
- 1193              		.loc 1 315 9
- 1194 0020 4FF08043 		mov	r3, #1073741824
- 1195              		.loc 1 315 15
- 1196 0024 5922     		movs	r2, #89
- 1197 0026 9A62     		str	r2, [r3, #40]
- 316:Core/Src/init.c ****     TIM2->ARR = 1000 - 1;
- 1198              		.loc 1 316 9
- 1199 0028 4FF08043 		mov	r3, #1073741824
- 1200              		.loc 1 316 15
- 1201 002c 40F2E732 		movw	r2, #999
- 1202 0030 DA62     		str	r2, [r3, #44]
- 317:Core/Src/init.c **** 
- 318:Core/Src/init.c ****     // Настраиваем выходной триггер на генерацию событи�
- 319:Core/Src/init.c ****     MODIFY_REG(TIM2->CR2, TIM_CR2_MMS, TIM_CR2_MMS_1);
- 1203              		.loc 1 319 5
- 1204 0032 4FF08043 		mov	r3, #1073741824
- 1205 0036 5B68     		ldr	r3, [r3, #4]
- 1206 0038 23F07003 		bic	r3, r3, #112
- 1207 003c 4FF08042 		mov	r2, #1073741824
- 1208 0040 43F02003 		orr	r3, r3, #32
- 1209 0044 5360     		str	r3, [r2, #4]
- 320:Core/Src/init.c **** 
- 321:Core/Src/init.c ****     // Генерируем программное событие, чтобы установлен�
- 322:Core/Src/init.c ****     // предделителя и ARR подгрузились
- 323:Core/Src/init.c ****     TIM2->EGR |= TIM_EGR_UG;
- 1210              		.loc 1 323 9
- 1211 0046 4FF08043 		mov	r3, #1073741824
- 1212 004a 5B69     		ldr	r3, [r3, #20]
- 1213 004c 4FF08042 		mov	r2, #1073741824
- 1214              		.loc 1 323 15
- 1215 0050 43F00103 		orr	r3, r3, #1
- 1216 0054 5361     		str	r3, [r2, #20]
+ 1187 0076 00BF     		.align	2
+ 1188              	.L42:
+ 1189 0078 00380240 		.word	1073887232
+ 1190 007c 00230140 		.word	1073816320
+ 1191 0080 00200140 		.word	1073815552
+ 1192 0084 00030016 		.word	369099520
+ 1193              		.cfi_endproc
+ 1194              	.LFE135:
+ 1196              		.section	.text.TIM2_Init,"ax",%progbits
+ 1197              		.align	1
+ 1198              		.global	TIM2_Init
+ 1199              		.syntax unified
+ 1200              		.thumb
+ 1201              		.thumb_func
+ 1203              	TIM2_Init:
+ 1204              	.LFB136:
+ 314:Core/Src/init.c **** 
+ 315:Core/Src/init.c **** /**
+ 316:Core/Src/init.c ****  * @brief Настройка таймера TIM2 для запуска преобразований
+ 317:Core/Src/init.c ****  */
+ 318:Core/Src/init.c **** void TIM2_Init(void){
+ 1205              		.loc 1 318 21
+ 1206              		.cfi_startproc
+ 1207              		@ args = 0, pretend = 0, frame = 0
+ 1208              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1209              		@ link register save eliminated.
+ 1210 0000 80B4     		push	{r7}
+ 1211              	.LCFI44:
+ 1212              		.cfi_def_cfa_offset 4
+ 1213              		.cfi_offset 7, -4
+ 1214 0002 00AF     		add	r7, sp, #0
+ 1215              	.LCFI45:
+ 1216              		.cfi_def_cfa_register 7
+ 319:Core/Src/init.c ****     // Включаем тактирование таймера TIM2
+ 320:Core/Src/init.c ****     RCC->APB1ENR |= RCC_APB1ENR_TIM2EN;
+ 1217              		.loc 1 320 8
+ 1218 0004 1A4B     		ldr	r3, .L45
+ 1219 0006 1B6C     		ldr	r3, [r3, #64]
+ 1220 0008 194A     		ldr	r2, .L45
+ 1221              		.loc 1 320 18
+ 1222 000a 43F00103 		orr	r3, r3, #1
+ 1223 000e 1364     		str	r3, [r2, #64]
+ 321:Core/Src/init.c **** 
+ 322:Core/Src/init.c ****     // Останавливаем таймер перед найстройкой
+ 323:Core/Src/init.c ****     CLEAR_BIT(TIM2->CR1, TIM_CR1_CEN);
+ 1224              		.loc 1 323 5
+ 1225 0010 4FF08043 		mov	r3, #1073741824
+ 1226 0014 1B68     		ldr	r3, [r3]
+ 1227 0016 4FF08042 		mov	r2, #1073741824
+ 1228 001a 23F00103 		bic	r3, r3, #1
+ 1229 001e 1360     		str	r3, [r2]
  324:Core/Src/init.c **** 
- 325:Core/Src/init.c ****     // Запуск таймера
- 326:Core/Src/init.c ****     TIM2->CR1 |= TIM_CR1_CEN;
- 1217              		.loc 1 326 9
- 1218 0056 4FF08043 		mov	r3, #1073741824
- 1219 005a 1B68     		ldr	r3, [r3]
- 1220 005c 4FF08042 		mov	r2, #1073741824
- 1221              		.loc 1 326 15
- 1222 0060 43F00103 		orr	r3, r3, #1
- 1223 0064 1360     		str	r3, [r2]
- 327:Core/Src/init.c **** }
- 1224              		.loc 1 327 1
- 1225 0066 00BF     		nop
- 1226 0068 BD46     		mov	sp, r7
- 1227              	.LCFI46:
- 1228              		.cfi_def_cfa_register 13
- 1229              		@ sp needed
- 1230 006a 5DF8047B 		ldr	r7, [sp], #4
- 1231              	.LCFI47:
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 61
+ 325:Core/Src/init.c ****     // Настройка предделителя: SYSCLK = 180 МГЦ
+ 326:Core/Src/init.c ****     // На APB2 приходит 45 МГц, следовательно, частота TIM2 - 90 �
+ 327:Core/Src/init.c ****     // Устанавливаем предделитель на 90, а значение в ARR - 99
+ 328:Core/Src/init.c ****     TIM2->PSC = 90 - 1;
+ 1230              		.loc 1 328 9
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 61
 
 
- 1232              		.cfi_restore 7
- 1233              		.cfi_def_cfa_offset 0
- 1234 006e 7047     		bx	lr
- 1235              	.L46:
- 1236              		.align	2
- 1237              	.L45:
- 1238 0070 00380240 		.word	1073887232
- 1239              		.cfi_endproc
- 1240              	.LFE136:
- 1242              		.text
- 1243              	.Letext0:
- 1244              		.file 3 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
- 1245              		.file 4 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
- 1246              		.file 5 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
- 1247              		.file 6 "Core/Inc/../../CMSIS/Devices/STM32F4xx/Inc/stm32f4xx.h"
- 1248              		.file 7 "Core/Inc/variables.h"
-ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s 			page 62
+ 1231 0020 4FF08043 		mov	r3, #1073741824
+ 1232              		.loc 1 328 15
+ 1233 0024 5922     		movs	r2, #89
+ 1234 0026 9A62     		str	r2, [r3, #40]
+ 329:Core/Src/init.c ****     TIM2->ARR = 1000 - 1;
+ 1235              		.loc 1 329 9
+ 1236 0028 4FF08043 		mov	r3, #1073741824
+ 1237              		.loc 1 329 15
+ 1238 002c 40F2E732 		movw	r2, #999
+ 1239 0030 DA62     		str	r2, [r3, #44]
+ 330:Core/Src/init.c **** 
+ 331:Core/Src/init.c ****     // Настраиваем выходной триггер на генерацию событи�
+ 332:Core/Src/init.c ****     MODIFY_REG(TIM2->CR2, TIM_CR2_MMS, TIM_CR2_MMS_1);
+ 1240              		.loc 1 332 5
+ 1241 0032 4FF08043 		mov	r3, #1073741824
+ 1242 0036 5B68     		ldr	r3, [r3, #4]
+ 1243 0038 23F07003 		bic	r3, r3, #112
+ 1244 003c 4FF08042 		mov	r2, #1073741824
+ 1245 0040 43F02003 		orr	r3, r3, #32
+ 1246 0044 5360     		str	r3, [r2, #4]
+ 333:Core/Src/init.c **** 
+ 334:Core/Src/init.c ****     // Генерируем программное событие, чтобы установлен�
+ 335:Core/Src/init.c ****     // предделителя и ARR подгрузились
+ 336:Core/Src/init.c ****     TIM2->EGR |= TIM_EGR_UG;
+ 1247              		.loc 1 336 9
+ 1248 0046 4FF08043 		mov	r3, #1073741824
+ 1249 004a 5B69     		ldr	r3, [r3, #20]
+ 1250 004c 4FF08042 		mov	r2, #1073741824
+ 1251              		.loc 1 336 15
+ 1252 0050 43F00103 		orr	r3, r3, #1
+ 1253 0054 5361     		str	r3, [r2, #20]
+ 337:Core/Src/init.c **** 
+ 338:Core/Src/init.c ****     // Запуск таймера
+ 339:Core/Src/init.c ****     TIM2->CR1 |= TIM_CR1_CEN;
+ 1254              		.loc 1 339 9
+ 1255 0056 4FF08043 		mov	r3, #1073741824
+ 1256 005a 1B68     		ldr	r3, [r3]
+ 1257 005c 4FF08042 		mov	r2, #1073741824
+ 1258              		.loc 1 339 15
+ 1259 0060 43F00103 		orr	r3, r3, #1
+ 1260 0064 1360     		str	r3, [r2]
+ 340:Core/Src/init.c **** }
+ 1261              		.loc 1 340 1
+ 1262 0066 00BF     		nop
+ 1263 0068 BD46     		mov	sp, r7
+ 1264              	.LCFI46:
+ 1265              		.cfi_def_cfa_register 13
+ 1266              		@ sp needed
+ 1267 006a 5DF8047B 		ldr	r7, [sp], #4
+ 1268              	.LCFI47:
+ 1269              		.cfi_restore 7
+ 1270              		.cfi_def_cfa_offset 0
+ 1271 006e 7047     		bx	lr
+ 1272              	.L46:
+ 1273              		.align	2
+ 1274              	.L45:
+ 1275 0070 00380240 		.word	1073887232
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 62
+
+
+ 1276              		.cfi_endproc
+ 1277              	.LFE136:
+ 1279              		.text
+ 1280              	.Letext0:
+ 1281              		.file 3 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ 1282              		.file 4 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ 1283              		.file 5 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 1284              		.file 6 "Core/Inc/../../CMSIS/Devices/STM32F4xx/Inc/stm32f4xx.h"
+ 1285              		.file 7 "Core/Inc/variables.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s 			page 63
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 init.c
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:21     .text.__NVIC_GetPriorityGrouping:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:26     .text.__NVIC_GetPriorityGrouping:00000000 __NVIC_GetPriorityGrouping
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:61     .text.__NVIC_GetPriorityGrouping:00000018 $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:66     .text.__NVIC_EnableIRQ:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:71     .text.__NVIC_EnableIRQ:00000000 __NVIC_EnableIRQ
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:126    .text.__NVIC_EnableIRQ:00000038 $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:131    .text.__NVIC_SetPriority:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:136    .text.__NVIC_SetPriority:00000000 __NVIC_SetPriority
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:210    .text.__NVIC_SetPriority:0000004c $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:216    .text.NVIC_EncodePriority:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:221    .text.NVIC_EncodePriority:00000000 NVIC_EncodePriority
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:306    .text.RCC_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:312    .text.RCC_Init:00000000 RCC_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:507    .text.RCC_Init:0000014c $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:513    .text.SysTick_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:519    .text.SysTick_Init:00000000 SysTick_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:585    .text.SysTick_Init:0000005c $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:591    .text.GPIO_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:597    .text.GPIO_Init:00000000 GPIO_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:838    .text.GPIO_Init:000001d8 $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:846    .text.DMA_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:852    .text.DMA_Init:00000000 DMA_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:936    .text.DMA_Init:00000060 $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:945    .text.ITR_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:951    .text.ITR_Init:00000000 ITR_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1054   .text.ITR_Init:000000b4 $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1061   .text.ADC_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1067   .text.ADC_Init:00000000 ADC_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1152   .text.ADC_Init:00000078 $d
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1160   .text.TIM2_Init:00000000 $t
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1166   .text.TIM2_Init:00000000 TIM2_Init
-C:\Users\Arthur\AppData\Local\Temp\ccIGgb34.s:1238   .text.TIM2_Init:00000070 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:21     .text.__NVIC_GetPriorityGrouping:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:26     .text.__NVIC_GetPriorityGrouping:00000000 __NVIC_GetPriorityGrouping
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:61     .text.__NVIC_GetPriorityGrouping:00000018 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:66     .text.__NVIC_EnableIRQ:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:71     .text.__NVIC_EnableIRQ:00000000 __NVIC_EnableIRQ
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:126    .text.__NVIC_EnableIRQ:00000038 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:131    .text.__NVIC_SetPriority:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:136    .text.__NVIC_SetPriority:00000000 __NVIC_SetPriority
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:210    .text.__NVIC_SetPriority:0000004c $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:216    .text.NVIC_EncodePriority:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:221    .text.NVIC_EncodePriority:00000000 NVIC_EncodePriority
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:306    .text.RCC_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:312    .text.RCC_Init:00000000 RCC_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:507    .text.RCC_Init:0000014c $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:513    .text.SysTick_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:519    .text.SysTick_Init:00000000 SysTick_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:585    .text.SysTick_Init:0000005c $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:591    .text.GPIO_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:597    .text.GPIO_Init:00000000 GPIO_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:838    .text.GPIO_Init:000001d8 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:846    .text.DMA_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:852    .text.DMA_Init:00000000 DMA_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:936    .text.DMA_Init:00000060 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:945    .text.ITR_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:951    .text.ITR_Init:00000000 ITR_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1091   .text.ITR_Init:000000f8 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1098   .text.ADC_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1104   .text.ADC_Init:00000000 ADC_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1189   .text.ADC_Init:00000078 $d
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1197   .text.TIM2_Init:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1203   .text.TIM2_Init:00000000 TIM2_Init
+C:\Users\Arthur\AppData\Local\Temp\ccgGD6PQ.s:1275   .text.TIM2_Init:00000070 $d
 
 UNDEFINED SYMBOLS
 adc_buf
