@@ -222,21 +222,25 @@ void ITR_Init(void){
     // Больше про этот регистр можно прочитать на странице 294 в мануале
     // а если кратенько, тот внутри каждого такого регистра можно настроить пин
     // одного номера для каждого порта. Короче, проще в мануале посмотреть
-    MODIFY_REG(SYSCFG->EXTICR[3], SYSCFG_EXTICR4_EXTI12_Msk | SYSCFG_EXTICR4_EXTI13_Msk | SYSCFG_EXTICR4_EXTI15_Msk, SYSCFG_EXTICR4_EXTI12_PB | SYSCFG_EXTICR4_EXTI13_PB | SYSCFG_EXTICR4_EXTI15_PB);
- 
+    // Настройка прерывания кнопки PC13 (Manual)
+    MODIFY_REG(SYSCFG->EXTICR[3], SYSCFG_EXTICR4_EXTI13_Msk, SYSCFG_EXTICR4_EXTI13_PC);
+    //Настройка прерываний кнопок PA5 (Mode) и PA6 (Settings)
+    MODIFY_REG(SYSCFG->EXTICR[1], SYSCFG_EXTICR2_EXTI5_Msk | SYSCFG_EXTICR2_EXTI6_Msk, SYSCFG_EXTICR2_EXTI5_PA | SYSCFG_EXTICR2_EXTI6_PA);
 
     // Теперь можно настраивать регистры EXTI
     // Сначала настраивается маскирование в регистре EXTI_IMR для пинов 12, 13, 15
-    SET_BIT(EXTI->IMR, EXTI_IMR_MR12);
+    SET_BIT(EXTI->IMR, EXTI_IMR_MR5);
+    SET_BIT(EXTI->IMR, EXTI_IMR_MR6);
     SET_BIT(EXTI->IMR, EXTI_IMR_MR13);
-    SET_BIT(EXTI->IMR, EXTI_IMR_MR15);
     // Затем настраиваем детектор пока что только для фронта, потому что прерывание будет
     // возникать только при нажатии на кнопку для нивелирования дребезга
-    SET_BIT(EXTI->RTSR, EXTI_RTSR_TR12);
+    SET_BIT(EXTI->RTSR, EXTI_RTSR_TR5);
+    SET_BIT(EXTI->RTSR, EXTI_RTSR_TR6);
     SET_BIT(EXTI->RTSR, EXTI_RTSR_TR13);
-    SET_BIT(EXTI->RTSR, EXTI_RTSR_TR15);
-    //SET_BIT(EXTI->FTSR, EXTI_FTSR_TR13);
+    // Настраиваем кнопку PC13 (Manual) на спад
+    SET_BIT(EXTI->FTSR, EXTI_FTSR_TR13);
 
+    
 
     // После настройки внешнего контроллера прерываний
     // переходим к настройке регистров внутреннего контроллера
@@ -254,13 +258,21 @@ void ITR_Init(void){
     // Применив такую конфигурацию, мы точно можем сказать, что наше прерывание может прервать только прерывания самой
     // системы, которое вызывается самим процессором (?)
     
+    // Настройка прерываний кнопок PA5 (Mode) и PA6 (Settings)
+    NVIC_SetPriority(EXTI9_5_IRQn,
+         NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 1, 0));
+
     // Настройка приоритета DMA2. Считывание данных извне стоит выше по
     // приоритету нежели обработка нажатий кнопки
     NVIC_SetPriority(DMA2_Stream0_IRQn,
          NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
 
+    // Сбрасываем флаги, которые могли появиться при подаче питания
+    EXTI->PR = EXTI_PR_PR5 | EXTI_PR_PR6 | EXTI_PR_PR13;
+
     // Ну и теперь прерывание нужно сделать активным
     NVIC_EnableIRQ(EXTI15_10_IRQn);
+    NVIC_EnableIRQ(EXTI9_5_IRQn);
     NVIC_EnableIRQ(DMA2_Stream0_IRQn);
 
 }
