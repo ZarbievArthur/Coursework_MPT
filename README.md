@@ -136,9 +136,9 @@ code --version
 	- [`Motor_work`](./Media/Motor_work) — здесь демонстрируется корректный режим работы мотора в экономичном режиме:<br><br> Если значение влажности ниже порога:<br> <img src="./Media/Motor_work/Current_Humidity_and_Current_Humidity_Threshold.png" alt="Влажность ниже порога" width="600"><br> то двигатель включается:<br> <img src="./Media/Motor_work/Motor_On.png" alt="Двигатель включен" width="600"><br><br> Если же значение влажности выше порога:<br> <img src="./Media/Motor_work/Detect_humidity.png" alt="Влажность выше порога" width="600"><br> то двигатель выключается:<br> <img src="./Media/Motor_work/Motor_Off.png" alt="Двигатель выключен" width="600">
 	- [Experience_1](./Meedia/Experience_1) и [Experience_2](./Media/Experience_2) - здесь показана корректная работа двигателя при установленных настройках в экономичном режиме. В файле `Settings.png` показаны текущие настройки длительности полива и длительности паузы. В файлах `Time_Of_Pause.png` и `Time_Of_Work.png` показано время паузы и полива соответственно.
 	* [Фото](./Media/Made_scheme.jpg) — фотография собранного макета.
-<img src="./Media/Made_scheme.jpg" alt="Собранный макет системы" width="600">
+<img src="./Media/Made_scheme.jpg" alt="Собранный макет системы" width="600"> <br>
 #### [Demo](./Demo)
-* [Видео](./Demo/Review.mp4) — видеодемонстрация работы системы.
+* [Видео](./Demo/Review.mp4) — видеодемонстрация работы системы. <br>
 ---
 ## Инструкция по работе с репозиторием
 Для развёртывания проекта, сборки прошивки и запуска системы на отладочной плате выполните следующие шаги:
