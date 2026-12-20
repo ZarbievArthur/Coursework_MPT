@@ -77,7 +77,11 @@
 	- [View_current_state_system](./Media/View_current_state_system) - здесь показаны все возможные значения переменной `Mode`
 	- [View_changing_parameter](./Media/View_changing_parameter) - здесь показаны все возможные значения переменной `Parameter`
 	- [Parameter change ranges](./Media/Parameter change ranges) - здесь показаны допустимые диапазоны изменений потенциометра и каждого параметра (длительности паузы, длительности полива, порога влажности)
-	- [Motor_work](./Media/Motor_work) - здесь демонстрируется корректный режим работы мотора в экономичном режиме. 1. Если значение влажности ниже порога: <img src="./Media/Motor_work/Current_Humidity_and_Current_Humidity_Threshold.png" alt="Влажность ниже порога" width="600"> то двигатель включается: <img src="./Media/Motor_work/Motor_On.png" alt="Двигатель включен" width="600"> 2. Если же значение влажности выше порога: <img src="./Media/Motor_work/Detect_humidity.png" alt="Влажность выше порога" width="600"> то двигатель выключается: <img src="./Media/Motor_work/Motor_Off.png" alt="Двигатель выключен" width="600">
+	- [Motor_work](./Media/Motor_work) - здесь демонстрируется корректный режим работы мотора в экономичном режиме. 
+		Если значение влажности ниже порога: <img src="./Media/Motor_work/Current_Humidity_and_Current_Humidity_Threshold.png" alt="Влажность ниже порога" width="600"> 
+		то двигатель включается: <img src="./Media/Motor_work/Motor_On.png" alt="Двигатель включен" width="600"> 
+		Если же значение влажности выше порога: <img src="./Media/Motor_work/Detect_humidity.png" alt="Влажность выше порога" width="600"> 
+		то двигатель выключается: <img src="./Media/Motor_work/Motor_Off.png" alt="Двигатель выключен" width="600">
 	- [Experience_1](./Meedia/Experience_1) и [Experience_2](./Media/Experience_2) - здесь показана корректная работа двигателя при установленных настройках в экономичном режиме. В файле `Settings.png` показаны текущие настройки длительности полива и длительности паузы. В файлах `Time_Of_Pause.png` и `Time_Of_Work.png` показано время паузы и полива соответственно.
 	* [Фото](./Media/Made_scheme.jpg) — фотография собранного макета.
 <img src="./Media/Made_scheme.jpg" alt="Собранный макет системы" width="600">
