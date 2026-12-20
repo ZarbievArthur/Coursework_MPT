@@ -41,7 +41,7 @@
 | **MCUViewer**            | Визуализация переменных и построение графиков в реальном времени | `1.4.0`                       | [GitHub (MCUViewer)](https://github.com/klonyyy/MCUViewer) / [Официальный сайт MCUViewer](https://mcuviewer.com/)                                             |
 | **Git**                  | Система контроля версий                                          | 2.55.0                        | [Официальный сайт Git](https://git-scm.com)                                                                                                                   |
 <br>
-Для просмотра установленной версии в терминале `Windows` используйте следующие команды:
+Для просмотра установленной версии в терминале `Windows` используйте следующие команды:<br>
 ```bash
 arm-none-eabi-gcc --version
 make --version
