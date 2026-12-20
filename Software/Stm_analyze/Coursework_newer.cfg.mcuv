@@ -7,7 +7,7 @@
     "path": "../build_F429ZI/STM32F429ZI.elf"
   },
   "viewer": {
-    "viewport_width_ms": 50000.0
+    "viewport_width_ms": 20000.0
   },
   "trace": {
     "channels": [

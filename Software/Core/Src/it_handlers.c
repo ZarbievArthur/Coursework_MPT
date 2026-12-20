@@ -21,6 +21,7 @@ void ReturnOn(){
 void EXTI9_5_IRQHandler(void){
     if (EXTI->PR & EXTI_PR_PR5){                    // Кнопка Mode (PA5)
         EXTI->PR = EXTI_PR_PR5;
+        SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR15);
         if (HoldingCounterMode > HOLDING_TIME){     // Долгое нажатие, изменяем состояние системы
             if (Status == SYSTEM_ON){
                 Status = SYSTEM_OFF;

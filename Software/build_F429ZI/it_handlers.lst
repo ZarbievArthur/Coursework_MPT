@@ -1,0 +1,1290 @@
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"it_handlers.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/it_handlers.c"
+  20              		.global	HoldingCounterMode
+  21              		.section	.bss.HoldingCounterMode,"aw",%nobits
+  22              		.align	2
+  25              	HoldingCounterMode:
+  26 0000 00000000 		.space	4
+  27              		.global	HoldingCounterSettings
+  28              		.section	.bss.HoldingCounterSettings,"aw",%nobits
+  29              		.align	2
+  32              	HoldingCounterSettings:
+  33 0000 00000000 		.space	4
+  34              		.section	.text.ReturnOn,"ax",%progbits
+  35              		.align	1
+  36              		.global	ReturnOn
+  37              		.syntax unified
+  38              		.thumb
+  39              		.thumb_func
+  41              	ReturnOn:
+  42              	.LFB130:
+   1:Core/Src/it_handlers.c **** // Здесь будут описаны все прерывания, которые мы опред
+   2:Core/Src/it_handlers.c **** #include "it_handlers.h"
+   3:Core/Src/it_handlers.c **** 
+   4:Core/Src/it_handlers.c **** uint32_t HoldingCounterMode = 0;        // Счетчик для счета времени удер
+   5:Core/Src/it_handlers.c **** uint32_t HoldingCounterSettings = 0;    // Счетчик для счета времени удер
+   6:Core/Src/it_handlers.c **** 
+   7:Core/Src/it_handlers.c **** void ReturnOn(){
+  43              		.loc 1 7 16
+  44              		.cfi_startproc
+  45              		@ args = 0, pretend = 0, frame = 0
+  46              		@ frame_needed = 1, uses_anonymous_args = 0
+  47              		@ link register save eliminated.
+  48 0000 80B4     		push	{r7}
+  49              	.LCFI0:
+  50              		.cfi_def_cfa_offset 4
+  51              		.cfi_offset 7, -4
+  52 0002 00AF     		add	r7, sp, #0
+  53              	.LCFI1:
+  54              		.cfi_def_cfa_register 7
+   8:Core/Src/it_handlers.c ****     if (Mode == AUTO_MODE){
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 2
+
+
+  55              		.loc 1 8 14
+  56 0004 164B     		ldr	r3, .L7
+  57 0006 1B78     		ldrb	r3, [r3]
+  58 0008 DBB2     		uxtb	r3, r3
+  59              		.loc 1 8 8
+  60 000a 012B     		cmp	r3, #1
+  61 000c 06D1     		bne	.L2
+   9:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS0);
+  62              		.loc 1 9 9
+  63 000e 154B     		ldr	r3, .L7+4
+  64 0010 9B69     		ldr	r3, [r3, #24]
+  65 0012 144A     		ldr	r2, .L7+4
+  66 0014 43F00103 		orr	r3, r3, #1
+  67 0018 9361     		str	r3, [r2, #24]
+  68 001a 11E0     		b	.L3
+  69              	.L2:
+  10:Core/Src/it_handlers.c ****     } else if (Mode == MANUAL_MODE){
+  70              		.loc 1 10 21
+  71 001c 104B     		ldr	r3, .L7
+  72 001e 1B78     		ldrb	r3, [r3]
+  73 0020 DBB2     		uxtb	r3, r3
+  74              		.loc 1 10 15
+  75 0022 022B     		cmp	r3, #2
+  76 0024 06D1     		bne	.L4
+  11:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS7);
+  77              		.loc 1 11 9
+  78 0026 0F4B     		ldr	r3, .L7+4
+  79 0028 9B69     		ldr	r3, [r3, #24]
+  80 002a 0E4A     		ldr	r2, .L7+4
+  81 002c 43F08003 		orr	r3, r3, #128
+  82 0030 9361     		str	r3, [r2, #24]
+  83 0032 05E0     		b	.L3
+  84              	.L4:
+  12:Core/Src/it_handlers.c ****     } else {
+  13:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS14);
+  85              		.loc 1 13 9
+  86 0034 0B4B     		ldr	r3, .L7+4
+  87 0036 9B69     		ldr	r3, [r3, #24]
+  88 0038 0A4A     		ldr	r2, .L7+4
+  89 003a 43F48043 		orr	r3, r3, #16384
+  90 003e 9361     		str	r3, [r2, #24]
+  91              	.L3:
+  14:Core/Src/it_handlers.c ****     }
+  15:Core/Src/it_handlers.c ****     if (Set_Status == SETTINGS_ON){
+  92              		.loc 1 15 20
+  93 0040 094B     		ldr	r3, .L7+8
+  94 0042 1B78     		ldrb	r3, [r3]
+  95 0044 DBB2     		uxtb	r3, r3
+  96              		.loc 1 15 8
+  97 0046 002B     		cmp	r3, #0
+  98 0048 05D1     		bne	.L6
+  16:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS13);
+  99              		.loc 1 16 9
+ 100 004a 064B     		ldr	r3, .L7+4
+ 101 004c 9B69     		ldr	r3, [r3, #24]
+ 102 004e 054A     		ldr	r2, .L7+4
+ 103 0050 43F40053 		orr	r3, r3, #8192
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 3
+
+
+ 104 0054 9361     		str	r3, [r2, #24]
+ 105              	.L6:
+  17:Core/Src/it_handlers.c ****     }
+  18:Core/Src/it_handlers.c **** }
+ 106              		.loc 1 18 1
+ 107 0056 00BF     		nop
+ 108 0058 BD46     		mov	sp, r7
+ 109              	.LCFI2:
+ 110              		.cfi_def_cfa_register 13
+ 111              		@ sp needed
+ 112 005a 5DF8047B 		ldr	r7, [sp], #4
+ 113              	.LCFI3:
+ 114              		.cfi_restore 7
+ 115              		.cfi_def_cfa_offset 0
+ 116 005e 7047     		bx	lr
+ 117              	.L8:
+ 118              		.align	2
+ 119              	.L7:
+ 120 0060 00000000 		.word	Mode
+ 121 0064 00040240 		.word	1073873920
+ 122 0068 00000000 		.word	Set_Status
+ 123              		.cfi_endproc
+ 124              	.LFE130:
+ 126              		.section	.text.EXTI9_5_IRQHandler,"ax",%progbits
+ 127              		.align	1
+ 128              		.global	EXTI9_5_IRQHandler
+ 129              		.syntax unified
+ 130              		.thumb
+ 131              		.thumb_func
+ 133              	EXTI9_5_IRQHandler:
+ 134              	.LFB131:
+  19:Core/Src/it_handlers.c **** 
+  20:Core/Src/it_handlers.c **** 
+  21:Core/Src/it_handlers.c **** void EXTI9_5_IRQHandler(void){
+ 135              		.loc 1 21 30
+ 136              		.cfi_startproc
+ 137              		@ args = 0, pretend = 0, frame = 0
+ 138              		@ frame_needed = 1, uses_anonymous_args = 0
+ 139 0000 80B5     		push	{r7, lr}
+ 140              	.LCFI4:
+ 141              		.cfi_def_cfa_offset 8
+ 142              		.cfi_offset 7, -8
+ 143              		.cfi_offset 14, -4
+ 144 0002 00AF     		add	r7, sp, #0
+ 145              	.LCFI5:
+ 146              		.cfi_def_cfa_register 7
+  22:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR5){                    // Кнопка Mode (PA5)
+ 147              		.loc 1 22 13
+ 148 0004 894B     		ldr	r3, .L23
+ 149 0006 5B69     		ldr	r3, [r3, #20]
+ 150              		.loc 1 22 18
+ 151 0008 03F02003 		and	r3, r3, #32
+ 152              		.loc 1 22 8
+ 153 000c 002B     		cmp	r3, #0
+ 154 000e 00F09F80 		beq	.L10
+  23:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR5;
+ 155              		.loc 1 23 13
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 4
+
+
+ 156 0012 864B     		ldr	r3, .L23
+ 157              		.loc 1 23 18
+ 158 0014 2022     		movs	r2, #32
+ 159 0016 5A61     		str	r2, [r3, #20]
+  24:Core/Src/it_handlers.c ****         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR15);
+ 160              		.loc 1 24 9
+ 161 0018 854B     		ldr	r3, .L23+4
+ 162 001a 9B69     		ldr	r3, [r3, #24]
+ 163 001c 844A     		ldr	r2, .L23+4
+ 164 001e 43F00043 		orr	r3, r3, #-2147483648
+ 165 0022 9361     		str	r3, [r2, #24]
+  25:Core/Src/it_handlers.c ****         if (HoldingCounterMode > HOLDING_TIME){     // Долгое нажатие, изменяе�
+ 166              		.loc 1 25 32
+ 167 0024 834B     		ldr	r3, .L23+8
+ 168 0026 1B68     		ldr	r3, [r3]
+ 169              		.loc 1 25 12
+ 170 0028 40F2DC52 		movw	r2, #1500
+ 171 002c 9342     		cmp	r3, r2
+ 172 002e 3BD9     		bls	.L11
+  26:Core/Src/it_handlers.c ****             if (Status == SYSTEM_ON){
+ 173              		.loc 1 26 24
+ 174 0030 814B     		ldr	r3, .L23+12
+ 175 0032 1B78     		ldrb	r3, [r3]
+ 176 0034 DBB2     		uxtb	r3, r3
+ 177              		.loc 1 26 16
+ 178 0036 012B     		cmp	r3, #1
+ 179 0038 2AD1     		bne	.L12
+  27:Core/Src/it_handlers.c ****                 Status = SYSTEM_OFF;
+ 180              		.loc 1 27 24
+ 181 003a 7F4B     		ldr	r3, .L23+12
+ 182 003c 0222     		movs	r2, #2
+ 183 003e 1A70     		strb	r2, [r3]
+  28:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS1);
+ 184              		.loc 1 28 17
+ 185 0040 7B4B     		ldr	r3, .L23+4
+ 186 0042 9B69     		ldr	r3, [r3, #24]
+ 187 0044 7A4A     		ldr	r2, .L23+4
+ 188 0046 43F00203 		orr	r3, r3, #2
+ 189 004a 9361     		str	r3, [r2, #24]
+  29:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR0);
+ 190              		.loc 1 29 17
+ 191 004c 784B     		ldr	r3, .L23+4
+ 192 004e 9B69     		ldr	r3, [r3, #24]
+ 193 0050 774A     		ldr	r2, .L23+4
+ 194 0052 43F48033 		orr	r3, r3, #65536
+ 195 0056 9361     		str	r3, [r2, #24]
+  30:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR7);
+ 196              		.loc 1 30 17
+ 197 0058 754B     		ldr	r3, .L23+4
+ 198 005a 9B69     		ldr	r3, [r3, #24]
+ 199 005c 744A     		ldr	r2, .L23+4
+ 200 005e 43F40003 		orr	r3, r3, #8388608
+ 201 0062 9361     		str	r3, [r2, #24]
+  31:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR14);
+ 202              		.loc 1 31 17
+ 203 0064 724B     		ldr	r3, .L23+4
+ 204 0066 9B69     		ldr	r3, [r3, #24]
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 5
+
+
+ 205 0068 714A     		ldr	r2, .L23+4
+ 206 006a 43F08043 		orr	r3, r3, #1073741824
+ 207 006e 9361     		str	r3, [r2, #24]
+  32:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR13);
+ 208              		.loc 1 32 17
+ 209 0070 6F4B     		ldr	r3, .L23+4
+ 210 0072 9B69     		ldr	r3, [r3, #24]
+ 211 0074 6E4A     		ldr	r2, .L23+4
+ 212 0076 43F00053 		orr	r3, r3, #536870912
+ 213 007a 9361     		str	r3, [r2, #24]
+  33:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR15);
+ 214              		.loc 1 33 17
+ 215 007c 6C4B     		ldr	r3, .L23+4
+ 216 007e 9B69     		ldr	r3, [r3, #24]
+ 217 0080 6B4A     		ldr	r2, .L23+4
+ 218 0082 43F00043 		orr	r3, r3, #-2147483648
+ 219 0086 9361     		str	r3, [r2, #24]
+  34:Core/Src/it_handlers.c ****                 BtnManualPressed = 0;
+ 220              		.loc 1 34 34
+ 221 0088 6C4B     		ldr	r3, .L23+16
+ 222 008a 0022     		movs	r2, #0
+ 223 008c 1A70     		strb	r2, [r3]
+ 224 008e 5CE0     		b	.L13
+ 225              	.L12:
+  35:Core/Src/it_handlers.c ****             } else {
+  36:Core/Src/it_handlers.c ****                 Status = SYSTEM_ON;
+ 226              		.loc 1 36 24
+ 227 0090 694B     		ldr	r3, .L23+12
+ 228 0092 0122     		movs	r2, #1
+ 229 0094 1A70     		strb	r2, [r3]
+  37:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR1);
+ 230              		.loc 1 37 17
+ 231 0096 664B     		ldr	r3, .L23+4
+ 232 0098 9B69     		ldr	r3, [r3, #24]
+ 233 009a 654A     		ldr	r2, .L23+4
+ 234 009c 43F40033 		orr	r3, r3, #131072
+ 235 00a0 9361     		str	r3, [r2, #24]
+  38:Core/Src/it_handlers.c ****                 ReturnOn();
+ 236              		.loc 1 38 17
+ 237 00a2 FFF7FEFF 		bl	ReturnOn
+ 238 00a6 50E0     		b	.L13
+ 239              	.L11:
+  39:Core/Src/it_handlers.c ****             } 
+  40:Core/Src/it_handlers.c ****         } else {
+  41:Core/Src/it_handlers.c ****             if (HoldingCounterMode > MINIMUM_TIME){       // Короткое нажатие, ме�
+ 240              		.loc 1 41 36
+ 241 00a8 624B     		ldr	r3, .L23+8
+ 242 00aa 1B68     		ldr	r3, [r3]
+ 243              		.loc 1 41 16
+ 244 00ac 322B     		cmp	r3, #50
+ 245 00ae 4CD9     		bls	.L13
+  42:Core/Src/it_handlers.c ****                 if((Status == SYSTEM_ON) & (Set_Status == SETTINGS_OFF)){
+ 246              		.loc 1 42 42
+ 247 00b0 614B     		ldr	r3, .L23+12
+ 248 00b2 1B78     		ldrb	r3, [r3]
+ 249 00b4 DBB2     		uxtb	r3, r3
+ 250 00b6 012B     		cmp	r3, #1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 6
+
+
+ 251 00b8 0CBF     		ite	eq
+ 252 00ba 0123     		moveq	r3, #1
+ 253 00bc 0023     		movne	r3, #0
+ 254 00be DAB2     		uxtb	r2, r3
+ 255 00c0 5F4B     		ldr	r3, .L23+20
+ 256 00c2 1B78     		ldrb	r3, [r3]
+ 257 00c4 DBB2     		uxtb	r3, r3
+ 258 00c6 012B     		cmp	r3, #1
+ 259 00c8 0CBF     		ite	eq
+ 260 00ca 0123     		moveq	r3, #1
+ 261 00cc 0023     		movne	r3, #0
+ 262 00ce DBB2     		uxtb	r3, r3
+ 263 00d0 1340     		ands	r3, r3, r2
+ 264 00d2 DBB2     		uxtb	r3, r3
+ 265              		.loc 1 42 19
+ 266 00d4 002B     		cmp	r3, #0
+ 267 00d6 38D0     		beq	.L13
+  43:Core/Src/it_handlers.c ****                     if (Mode == AUTO_MODE){
+ 268              		.loc 1 43 30
+ 269 00d8 5A4B     		ldr	r3, .L23+24
+ 270 00da 1B78     		ldrb	r3, [r3]
+ 271 00dc DBB2     		uxtb	r3, r3
+ 272              		.loc 1 43 24
+ 273 00de 012B     		cmp	r3, #1
+ 274 00e0 0FD1     		bne	.L14
+  44:Core/Src/it_handlers.c ****                         Mode = MANUAL_MODE;
+ 275              		.loc 1 44 30
+ 276 00e2 584B     		ldr	r3, .L23+24
+ 277 00e4 0222     		movs	r2, #2
+ 278 00e6 1A70     		strb	r2, [r3]
+  45:Core/Src/it_handlers.c ****                         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR0);
+ 279              		.loc 1 45 25
+ 280 00e8 514B     		ldr	r3, .L23+4
+ 281 00ea 9B69     		ldr	r3, [r3, #24]
+ 282 00ec 504A     		ldr	r2, .L23+4
+ 283 00ee 43F48033 		orr	r3, r3, #65536
+ 284 00f2 9361     		str	r3, [r2, #24]
+  46:Core/Src/it_handlers.c ****                         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS7);
+ 285              		.loc 1 46 25
+ 286 00f4 4E4B     		ldr	r3, .L23+4
+ 287 00f6 9B69     		ldr	r3, [r3, #24]
+ 288 00f8 4D4A     		ldr	r2, .L23+4
+ 289 00fa 43F08003 		orr	r3, r3, #128
+ 290 00fe 9361     		str	r3, [r2, #24]
+ 291 0100 23E0     		b	.L13
+ 292              	.L14:
+  47:Core/Src/it_handlers.c ****                     } else if (Mode == MANUAL_MODE){
+ 293              		.loc 1 47 37
+ 294 0102 504B     		ldr	r3, .L23+24
+ 295 0104 1B78     		ldrb	r3, [r3]
+ 296 0106 DBB2     		uxtb	r3, r3
+ 297              		.loc 1 47 31
+ 298 0108 022B     		cmp	r3, #2
+ 299 010a 0FD1     		bne	.L15
+  48:Core/Src/it_handlers.c ****                         Mode = ECONOMY_MODE;
+ 300              		.loc 1 48 30
+ 301 010c 4D4B     		ldr	r3, .L23+24
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 7
+
+
+ 302 010e 0322     		movs	r2, #3
+ 303 0110 1A70     		strb	r2, [r3]
+  49:Core/Src/it_handlers.c ****                         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR7);
+ 304              		.loc 1 49 25
+ 305 0112 474B     		ldr	r3, .L23+4
+ 306 0114 9B69     		ldr	r3, [r3, #24]
+ 307 0116 464A     		ldr	r2, .L23+4
+ 308 0118 43F40003 		orr	r3, r3, #8388608
+ 309 011c 9361     		str	r3, [r2, #24]
+  50:Core/Src/it_handlers.c ****                         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS14);
+ 310              		.loc 1 50 25
+ 311 011e 444B     		ldr	r3, .L23+4
+ 312 0120 9B69     		ldr	r3, [r3, #24]
+ 313 0122 434A     		ldr	r2, .L23+4
+ 314 0124 43F48043 		orr	r3, r3, #16384
+ 315 0128 9361     		str	r3, [r2, #24]
+ 316 012a 0EE0     		b	.L13
+ 317              	.L15:
+  51:Core/Src/it_handlers.c ****                     } else {
+  52:Core/Src/it_handlers.c ****                         Mode = AUTO_MODE;
+ 318              		.loc 1 52 30
+ 319 012c 454B     		ldr	r3, .L23+24
+ 320 012e 0122     		movs	r2, #1
+ 321 0130 1A70     		strb	r2, [r3]
+  53:Core/Src/it_handlers.c ****                         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR14);
+ 322              		.loc 1 53 25
+ 323 0132 3F4B     		ldr	r3, .L23+4
+ 324 0134 9B69     		ldr	r3, [r3, #24]
+ 325 0136 3E4A     		ldr	r2, .L23+4
+ 326 0138 43F08043 		orr	r3, r3, #1073741824
+ 327 013c 9361     		str	r3, [r2, #24]
+  54:Core/Src/it_handlers.c ****                         SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS0);
+ 328              		.loc 1 54 25
+ 329 013e 3C4B     		ldr	r3, .L23+4
+ 330 0140 9B69     		ldr	r3, [r3, #24]
+ 331 0142 3B4A     		ldr	r2, .L23+4
+ 332 0144 43F00103 		orr	r3, r3, #1
+ 333 0148 9361     		str	r3, [r2, #24]
+ 334              	.L13:
+  55:Core/Src/it_handlers.c ****                     }
+  56:Core/Src/it_handlers.c ****                 }
+  57:Core/Src/it_handlers.c ****             }
+  58:Core/Src/it_handlers.c ****         }
+  59:Core/Src/it_handlers.c ****         HoldingCounterMode = 0;   
+ 335              		.loc 1 59 28
+ 336 014a 3A4B     		ldr	r3, .L23+8
+ 337 014c 0022     		movs	r2, #0
+ 338 014e 1A60     		str	r2, [r3]
+ 339              	.L10:
+  60:Core/Src/it_handlers.c ****     }
+  61:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR6){                    // Кнопка Settings (PA6)
+ 340              		.loc 1 61 13
+ 341 0150 364B     		ldr	r3, .L23
+ 342 0152 5B69     		ldr	r3, [r3, #20]
+ 343              		.loc 1 61 18
+ 344 0154 03F04003 		and	r3, r3, #64
+ 345              		.loc 1 61 8
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 8
+
+
+ 346 0158 002B     		cmp	r3, #0
+ 347 015a 65D0     		beq	.L22
+  62:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR6;
+ 348              		.loc 1 62 13
+ 349 015c 334B     		ldr	r3, .L23
+ 350              		.loc 1 62 18
+ 351 015e 4022     		movs	r2, #64
+ 352 0160 5A61     		str	r2, [r3, #20]
+  63:Core/Src/it_handlers.c ****         if ((HoldingCounterSettings > HOLDING_TIME) & (Status == SYSTEM_ON)){ // Длинное н�
+ 353              		.loc 1 63 53
+ 354 0162 394B     		ldr	r3, .L23+28
+ 355 0164 1B68     		ldr	r3, [r3]
+ 356 0166 40F2DC52 		movw	r2, #1500
+ 357 016a 9342     		cmp	r3, r2
+ 358 016c 8CBF     		ite	hi
+ 359 016e 0123     		movhi	r3, #1
+ 360 0170 0023     		movls	r3, #0
+ 361 0172 DAB2     		uxtb	r2, r3
+ 362 0174 304B     		ldr	r3, .L23+12
+ 363 0176 1B78     		ldrb	r3, [r3]
+ 364 0178 DBB2     		uxtb	r3, r3
+ 365 017a 012B     		cmp	r3, #1
+ 366 017c 0CBF     		ite	eq
+ 367 017e 0123     		moveq	r3, #1
+ 368 0180 0023     		movne	r3, #0
+ 369 0182 DBB2     		uxtb	r3, r3
+ 370 0184 1340     		ands	r3, r3, r2
+ 371 0186 DBB2     		uxtb	r3, r3
+ 372              		.loc 1 63 12
+ 373 0188 002B     		cmp	r3, #0
+ 374 018a 18D0     		beq	.L17
+  64:Core/Src/it_handlers.c ****             if (Set_Status == SETTINGS_OFF){
+ 375              		.loc 1 64 28
+ 376 018c 2C4B     		ldr	r3, .L23+20
+ 377 018e 1B78     		ldrb	r3, [r3]
+ 378 0190 DBB2     		uxtb	r3, r3
+ 379              		.loc 1 64 16
+ 380 0192 012B     		cmp	r3, #1
+ 381 0194 09D1     		bne	.L18
+  65:Core/Src/it_handlers.c ****                 Set_Status = SETTINGS_ON;
+ 382              		.loc 1 65 28
+ 383 0196 2A4B     		ldr	r3, .L23+20
+ 384 0198 0022     		movs	r2, #0
+ 385 019a 1A70     		strb	r2, [r3]
+  66:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS13);
+ 386              		.loc 1 66 17
+ 387 019c 244B     		ldr	r3, .L23+4
+ 388 019e 9B69     		ldr	r3, [r3, #24]
+ 389 01a0 234A     		ldr	r2, .L23+4
+ 390 01a2 43F40053 		orr	r3, r3, #8192
+ 391 01a6 9361     		str	r3, [r2, #24]
+ 392 01a8 3BE0     		b	.L19
+ 393              	.L18:
+  67:Core/Src/it_handlers.c ****             } else {
+  68:Core/Src/it_handlers.c ****                 Set_Status = SETTINGS_OFF;
+ 394              		.loc 1 68 28
+ 395 01aa 254B     		ldr	r3, .L23+20
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 9
+
+
+ 396 01ac 0122     		movs	r2, #1
+ 397 01ae 1A70     		strb	r2, [r3]
+  69:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR13);
+ 398              		.loc 1 69 17
+ 399 01b0 1F4B     		ldr	r3, .L23+4
+ 400 01b2 9B69     		ldr	r3, [r3, #24]
+ 401 01b4 1E4A     		ldr	r2, .L23+4
+ 402 01b6 43F00053 		orr	r3, r3, #536870912
+ 403 01ba 9361     		str	r3, [r2, #24]
+ 404 01bc 31E0     		b	.L19
+ 405              	.L17:
+  70:Core/Src/it_handlers.c ****             }
+  71:Core/Src/it_handlers.c ****         } else {
+  72:Core/Src/it_handlers.c ****             if ((HoldingCounterSettings > MINIMUM_TIME) & (Set_Status == SETTINGS_ON) & (Status == 
+ 406              		.loc 1 72 57
+ 407 01be 224B     		ldr	r3, .L23+28
+ 408 01c0 1B68     		ldr	r3, [r3]
+ 409 01c2 322B     		cmp	r3, #50
+ 410 01c4 8CBF     		ite	hi
+ 411 01c6 0123     		movhi	r3, #1
+ 412 01c8 0023     		movls	r3, #0
+ 413 01ca DAB2     		uxtb	r2, r3
+ 414 01cc 1C4B     		ldr	r3, .L23+20
+ 415 01ce 1B78     		ldrb	r3, [r3]
+ 416 01d0 DBB2     		uxtb	r3, r3
+ 417 01d2 002B     		cmp	r3, #0
+ 418 01d4 0CBF     		ite	eq
+ 419 01d6 0123     		moveq	r3, #1
+ 420 01d8 0023     		movne	r3, #0
+ 421 01da DBB2     		uxtb	r3, r3
+ 422 01dc 1340     		ands	r3, r3, r2
+ 423 01de DBB2     		uxtb	r3, r3
+ 424 01e0 1A46     		mov	r2, r3
+ 425              		.loc 1 72 97
+ 426 01e2 154B     		ldr	r3, .L23+12
+ 427 01e4 1B78     		ldrb	r3, [r3]
+ 428 01e6 DBB2     		uxtb	r3, r3
+ 429 01e8 012B     		cmp	r3, #1
+ 430 01ea 0CBF     		ite	eq
+ 431 01ec 0123     		moveq	r3, #1
+ 432 01ee 0023     		movne	r3, #0
+ 433 01f0 DBB2     		uxtb	r3, r3
+ 434              		.loc 1 72 87
+ 435 01f2 1340     		ands	r3, r3, r2
+ 436              		.loc 1 72 16
+ 437 01f4 002B     		cmp	r3, #0
+ 438 01f6 14D0     		beq	.L19
+  73:Core/Src/it_handlers.c ****                 if (Parameter == HUMIDITY_THRESHOLD){
+ 439              		.loc 1 73 31
+ 440 01f8 144B     		ldr	r3, .L23+32
+ 441 01fa 1B78     		ldrb	r3, [r3]
+ 442 01fc DBB2     		uxtb	r3, r3
+ 443              		.loc 1 73 20
+ 444 01fe 002B     		cmp	r3, #0
+ 445 0200 03D1     		bne	.L20
+  74:Core/Src/it_handlers.c ****                     Parameter = DURATION_WATER;
+ 446              		.loc 1 74 31
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 10
+
+
+ 447 0202 124B     		ldr	r3, .L23+32
+ 448 0204 0122     		movs	r2, #1
+ 449 0206 1A70     		strb	r2, [r3]
+ 450 0208 0BE0     		b	.L19
+ 451              	.L20:
+  75:Core/Src/it_handlers.c ****                 } else if (Parameter == DURATION_WATER){
+ 452              		.loc 1 75 38
+ 453 020a 104B     		ldr	r3, .L23+32
+ 454 020c 1B78     		ldrb	r3, [r3]
+ 455 020e DBB2     		uxtb	r3, r3
+ 456              		.loc 1 75 27
+ 457 0210 012B     		cmp	r3, #1
+ 458 0212 03D1     		bne	.L21
+  76:Core/Src/it_handlers.c ****                     Parameter = DURATION_PAUSE;
+ 459              		.loc 1 76 31
+ 460 0214 0D4B     		ldr	r3, .L23+32
+ 461 0216 0222     		movs	r2, #2
+ 462 0218 1A70     		strb	r2, [r3]
+ 463 021a 02E0     		b	.L19
+ 464              	.L21:
+  77:Core/Src/it_handlers.c ****                 } else {
+  78:Core/Src/it_handlers.c ****                     Parameter = HUMIDITY_THRESHOLD;
+ 465              		.loc 1 78 31
+ 466 021c 0B4B     		ldr	r3, .L23+32
+ 467 021e 0022     		movs	r2, #0
+ 468 0220 1A70     		strb	r2, [r3]
+ 469              	.L19:
+  79:Core/Src/it_handlers.c ****                 }
+  80:Core/Src/it_handlers.c ****             }
+  81:Core/Src/it_handlers.c ****         }
+  82:Core/Src/it_handlers.c ****         HoldingCounterSettings = 0;
+ 470              		.loc 1 82 32
+ 471 0222 094B     		ldr	r3, .L23+28
+ 472 0224 0022     		movs	r2, #0
+ 473 0226 1A60     		str	r2, [r3]
+ 474              	.L22:
+  83:Core/Src/it_handlers.c ****     }
+  84:Core/Src/it_handlers.c **** }
+ 475              		.loc 1 84 1
+ 476 0228 00BF     		nop
+ 477 022a 80BD     		pop	{r7, pc}
+ 478              	.L24:
+ 479              		.align	2
+ 480              	.L23:
+ 481 022c 003C0140 		.word	1073822720
+ 482 0230 00040240 		.word	1073873920
+ 483 0234 00000000 		.word	HoldingCounterMode
+ 484 0238 00000000 		.word	Status
+ 485 023c 00000000 		.word	BtnManualPressed
+ 486 0240 00000000 		.word	Set_Status
+ 487 0244 00000000 		.word	Mode
+ 488 0248 00000000 		.word	HoldingCounterSettings
+ 489 024c 00000000 		.word	Parameter
+ 490              		.cfi_endproc
+ 491              	.LFE131:
+ 493              		.section	.text.EXTI15_10_IRQHandler,"ax",%progbits
+ 494              		.align	1
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 11
+
+
+ 495              		.global	EXTI15_10_IRQHandler
+ 496              		.syntax unified
+ 497              		.thumb
+ 498              		.thumb_func
+ 500              	EXTI15_10_IRQHandler:
+ 501              	.LFB132:
+  85:Core/Src/it_handlers.c **** 
+  86:Core/Src/it_handlers.c **** void EXTI15_10_IRQHandler(void)
+  87:Core/Src/it_handlers.c **** {
+ 502              		.loc 1 87 1
+ 503              		.cfi_startproc
+ 504              		@ args = 0, pretend = 0, frame = 0
+ 505              		@ frame_needed = 1, uses_anonymous_args = 0
+ 506              		@ link register save eliminated.
+ 507 0000 80B4     		push	{r7}
+ 508              	.LCFI6:
+ 509              		.cfi_def_cfa_offset 4
+ 510              		.cfi_offset 7, -4
+ 511 0002 00AF     		add	r7, sp, #0
+ 512              	.LCFI7:
+ 513              		.cfi_def_cfa_register 7
+  88:Core/Src/it_handlers.c ****     if (EXTI->PR & EXTI_PR_PR13) {
+ 514              		.loc 1 88 13
+ 515 0004 204B     		ldr	r3, .L29
+ 516 0006 5B69     		ldr	r3, [r3, #20]
+ 517              		.loc 1 88 18
+ 518 0008 03F40053 		and	r3, r3, #8192
+ 519              		.loc 1 88 8
+ 520 000c 002B     		cmp	r3, #0
+ 521 000e 36D0     		beq	.L28
+  89:Core/Src/it_handlers.c ****         EXTI->PR = EXTI_PR_PR13;
+ 522              		.loc 1 89 13
+ 523 0010 1D4B     		ldr	r3, .L29
+ 524              		.loc 1 89 18
+ 525 0012 4FF40052 		mov	r2, #8192
+ 526 0016 5A61     		str	r2, [r3, #20]
+  90:Core/Src/it_handlers.c ****         if ((Status == SYSTEM_ON) & (Mode == MANUAL_MODE)){
+ 527              		.loc 1 90 35
+ 528 0018 1C4B     		ldr	r3, .L29+4
+ 529 001a 1B78     		ldrb	r3, [r3]
+ 530 001c DBB2     		uxtb	r3, r3
+ 531 001e 012B     		cmp	r3, #1
+ 532 0020 0CBF     		ite	eq
+ 533 0022 0123     		moveq	r3, #1
+ 534 0024 0023     		movne	r3, #0
+ 535 0026 DAB2     		uxtb	r2, r3
+ 536 0028 194B     		ldr	r3, .L29+8
+ 537 002a 1B78     		ldrb	r3, [r3]
+ 538 002c DBB2     		uxtb	r3, r3
+ 539 002e 022B     		cmp	r3, #2
+ 540 0030 0CBF     		ite	eq
+ 541 0032 0123     		moveq	r3, #1
+ 542 0034 0023     		movne	r3, #0
+ 543 0036 DBB2     		uxtb	r3, r3
+ 544 0038 1340     		ands	r3, r3, r2
+ 545 003a DBB2     		uxtb	r3, r3
+ 546              		.loc 1 90 12
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 12
+
+
+ 547 003c 002B     		cmp	r3, #0
+ 548 003e 1ED0     		beq	.L28
+  91:Core/Src/it_handlers.c ****             BtnManualPressed = ~BtnManualPressed;
+ 549              		.loc 1 91 30
+ 550 0040 144B     		ldr	r3, .L29+12
+ 551 0042 1B78     		ldrb	r3, [r3]
+ 552 0044 DBB2     		uxtb	r3, r3
+ 553 0046 DB43     		mvns	r3, r3
+ 554 0048 DAB2     		uxtb	r2, r3
+ 555 004a 124B     		ldr	r3, .L29+12
+ 556 004c 1A70     		strb	r2, [r3]
+  92:Core/Src/it_handlers.c ****             if (BtnManualPressed){
+ 557              		.loc 1 92 17
+ 558 004e 114B     		ldr	r3, .L29+12
+ 559 0050 1B78     		ldrb	r3, [r3]
+ 560 0052 DBB2     		uxtb	r3, r3
+ 561              		.loc 1 92 16
+ 562 0054 002B     		cmp	r3, #0
+ 563 0056 09D0     		beq	.L27
+  93:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BS15);
+ 564              		.loc 1 93 17
+ 565 0058 0F4B     		ldr	r3, .L29+16
+ 566 005a 9B69     		ldr	r3, [r3, #24]
+ 567 005c 0E4A     		ldr	r2, .L29+16
+ 568 005e 43F40043 		orr	r3, r3, #32768
+ 569 0062 9361     		str	r3, [r2, #24]
+  94:Core/Src/it_handlers.c ****                 Manual = MOTOR_ON;
+ 570              		.loc 1 94 24
+ 571 0064 0D4B     		ldr	r3, .L29+20
+ 572 0066 0022     		movs	r2, #0
+ 573 0068 1A70     		strb	r2, [r3]
+  95:Core/Src/it_handlers.c ****             } else {
+  96:Core/Src/it_handlers.c ****                 SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR15);
+  97:Core/Src/it_handlers.c ****                 Manual = MOTOR_OFF;
+  98:Core/Src/it_handlers.c ****             }
+  99:Core/Src/it_handlers.c ****         }
+ 100:Core/Src/it_handlers.c ****     }
+ 101:Core/Src/it_handlers.c **** }
+ 574              		.loc 1 101 1
+ 575 006a 08E0     		b	.L28
+ 576              	.L27:
+  96:Core/Src/it_handlers.c ****                 Manual = MOTOR_OFF;
+ 577              		.loc 1 96 17
+ 578 006c 0A4B     		ldr	r3, .L29+16
+ 579 006e 9B69     		ldr	r3, [r3, #24]
+ 580 0070 094A     		ldr	r2, .L29+16
+ 581 0072 43F00043 		orr	r3, r3, #-2147483648
+ 582 0076 9361     		str	r3, [r2, #24]
+  97:Core/Src/it_handlers.c ****             }
+ 583              		.loc 1 97 24
+ 584 0078 084B     		ldr	r3, .L29+20
+ 585 007a 0122     		movs	r2, #1
+ 586 007c 1A70     		strb	r2, [r3]
+ 587              	.L28:
+ 588              		.loc 1 101 1
+ 589 007e 00BF     		nop
+ 590 0080 BD46     		mov	sp, r7
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 13
+
+
+ 591              	.LCFI8:
+ 592              		.cfi_def_cfa_register 13
+ 593              		@ sp needed
+ 594 0082 5DF8047B 		ldr	r7, [sp], #4
+ 595              	.LCFI9:
+ 596              		.cfi_restore 7
+ 597              		.cfi_def_cfa_offset 0
+ 598 0086 7047     		bx	lr
+ 599              	.L30:
+ 600              		.align	2
+ 601              	.L29:
+ 602 0088 003C0140 		.word	1073822720
+ 603 008c 00000000 		.word	Status
+ 604 0090 00000000 		.word	Mode
+ 605 0094 00000000 		.word	BtnManualPressed
+ 606 0098 00040240 		.word	1073873920
+ 607 009c 00000000 		.word	Manual
+ 608              		.cfi_endproc
+ 609              	.LFE132:
+ 611              		.section	.text.DMA2_Stream0_IRQHandler,"ax",%progbits
+ 612              		.align	1
+ 613              		.global	DMA2_Stream0_IRQHandler
+ 614              		.syntax unified
+ 615              		.thumb
+ 616              		.thumb_func
+ 618              	DMA2_Stream0_IRQHandler:
+ 619              	.LFB133:
+ 102:Core/Src/it_handlers.c **** 
+ 103:Core/Src/it_handlers.c **** void DMA2_Stream0_IRQHandler(void){
+ 620              		.loc 1 103 35
+ 621              		.cfi_startproc
+ 622              		@ args = 0, pretend = 0, frame = 0
+ 623              		@ frame_needed = 1, uses_anonymous_args = 0
+ 624              		@ link register save eliminated.
+ 625 0000 80B4     		push	{r7}
+ 626              	.LCFI10:
+ 627              		.cfi_def_cfa_offset 4
+ 628              		.cfi_offset 7, -4
+ 629 0002 00AF     		add	r7, sp, #0
+ 630              	.LCFI11:
+ 631              		.cfi_def_cfa_register 7
+ 104:Core/Src/it_handlers.c ****     if (READ_BIT(DMA2->LISR, DMA_LISR_TCIF0)){
+ 632              		.loc 1 104 9
+ 633 0004 634B     		ldr	r3, .L40
+ 634 0006 1B68     		ldr	r3, [r3]
+ 635 0008 03F02003 		and	r3, r3, #32
+ 636              		.loc 1 104 8
+ 637 000c 002B     		cmp	r3, #0
+ 638 000e 00F0BC80 		beq	.L39
+ 639              	.LBB2:
+ 105:Core/Src/it_handlers.c ****         DMA2->LIFCR = DMA_LIFCR_CTCIF0;
+ 640              		.loc 1 105 13
+ 641 0012 604B     		ldr	r3, .L40
+ 642              		.loc 1 105 21
+ 643 0014 2022     		movs	r2, #32
+ 644 0016 9A60     		str	r2, [r3, #8]
+ 106:Core/Src/it_handlers.c ****     
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 14
+
+
+ 107:Core/Src/it_handlers.c ****     // Внутренние переменные функции
+ 108:Core/Src/it_handlers.c ****     // static нужен для того, чтобы значения этих переменных
+ 109:Core/Src/it_handlers.c ****     // вызовами прерывания сохранялись и не пересоздава�
+ 110:Core/Src/it_handlers.c ****     static uint8_t first_run = 1;
+ 111:Core/Src/it_handlers.c ****     humidity_unfiltered = adc_buf[0];
+ 645              		.loc 1 111 34
+ 646 0018 5F4B     		ldr	r3, .L40+4
+ 647 001a 1B88     		ldrh	r3, [r3]	@ movhi
+ 648 001c 9AB2     		uxth	r2, r3
+ 649              		.loc 1 111 25
+ 650 001e 5F4B     		ldr	r3, .L40+8
+ 651 0020 1A80     		strh	r2, [r3]	@ movhi
+ 112:Core/Src/it_handlers.c ****     potentiometer_unfiltered = adc_buf[1];
+ 652              		.loc 1 112 39
+ 653 0022 5D4B     		ldr	r3, .L40+4
+ 654 0024 5B88     		ldrh	r3, [r3, #2]	@ movhi
+ 655 0026 9AB2     		uxth	r2, r3
+ 656              		.loc 1 112 30
+ 657 0028 5D4B     		ldr	r3, .L40+12
+ 658 002a 1A80     		strh	r2, [r3]	@ movhi
+ 113:Core/Src/it_handlers.c ****     if (first_run){
+ 659              		.loc 1 113 9
+ 660 002c 5D4B     		ldr	r3, .L40+16
+ 661 002e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 662              		.loc 1 113 8
+ 663 0030 002B     		cmp	r3, #0
+ 664 0032 0DD0     		beq	.L33
+ 114:Core/Src/it_handlers.c ****         humidity_filtered = adc_buf[0];
+ 665              		.loc 1 114 36
+ 666 0034 584B     		ldr	r3, .L40+4
+ 667 0036 1B88     		ldrh	r3, [r3]	@ movhi
+ 668 0038 9AB2     		uxth	r2, r3
+ 669              		.loc 1 114 27
+ 670 003a 5B4B     		ldr	r3, .L40+20
+ 671 003c 1A80     		strh	r2, [r3]	@ movhi
+ 115:Core/Src/it_handlers.c ****         potentiometer_filtered = adc_buf[1];
+ 672              		.loc 1 115 41
+ 673 003e 564B     		ldr	r3, .L40+4
+ 674 0040 5B88     		ldrh	r3, [r3, #2]	@ movhi
+ 675 0042 9AB2     		uxth	r2, r3
+ 676              		.loc 1 115 32
+ 677 0044 594B     		ldr	r3, .L40+24
+ 678 0046 1A80     		strh	r2, [r3]	@ movhi
+ 116:Core/Src/it_handlers.c ****         first_run = 0;
+ 679              		.loc 1 116 19
+ 680 0048 564B     		ldr	r3, .L40+16
+ 681 004a 0022     		movs	r2, #0
+ 682 004c 1A70     		strb	r2, [r3]
+ 683 004e 25E0     		b	.L34
+ 684              	.L33:
+ 117:Core/Src/it_handlers.c ****     } else {
+ 118:Core/Src/it_handlers.c ****         // Фильтр для датчика влажности (K = 64 -> сдвиг на 6)
+ 119:Core/Src/it_handlers.c ****         humidity_filtered = humidity_filtered - (humidity_filtered / 32) + (adc_buf[0] / 32) ;
+ 685              		.loc 1 119 47
+ 686 0050 554B     		ldr	r3, .L40+20
+ 687 0052 1B88     		ldrh	r3, [r3]	@ movhi
+ 688 0054 9AB2     		uxth	r2, r3
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 15
+
+
+ 689 0056 544B     		ldr	r3, .L40+20
+ 690 0058 1B88     		ldrh	r3, [r3]	@ movhi
+ 691 005a 9BB2     		uxth	r3, r3
+ 692 005c 5B09     		lsrs	r3, r3, #5
+ 693 005e 9BB2     		uxth	r3, r3
+ 694 0060 D31A     		subs	r3, r2, r3
+ 695 0062 9AB2     		uxth	r2, r3
+ 696              		.loc 1 119 84
+ 697 0064 4C4B     		ldr	r3, .L40+4
+ 698 0066 1B88     		ldrh	r3, [r3]	@ movhi
+ 699 0068 9BB2     		uxth	r3, r3
+ 700              		.loc 1 119 74
+ 701 006a 5B09     		lsrs	r3, r3, #5
+ 702 006c 9BB2     		uxth	r3, r3
+ 703 006e 1344     		add	r3, r3, r2
+ 704 0070 9AB2     		uxth	r2, r3
+ 705              		.loc 1 119 27
+ 706 0072 4D4B     		ldr	r3, .L40+20
+ 707 0074 1A80     		strh	r2, [r3]	@ movhi
+ 120:Core/Src/it_handlers.c ****         
+ 121:Core/Src/it_handlers.c ****         // Фильтр для потенциометра (K = 32 -> сдвиг на 5)
+ 122:Core/Src/it_handlers.c ****         potentiometer_filtered = potentiometer_filtered - (potentiometer_filtered / 32) + (adc_buf[
+ 708              		.loc 1 122 57
+ 709 0076 4D4B     		ldr	r3, .L40+24
+ 710 0078 1B88     		ldrh	r3, [r3]	@ movhi
+ 711 007a 9AB2     		uxth	r2, r3
+ 712 007c 4B4B     		ldr	r3, .L40+24
+ 713 007e 1B88     		ldrh	r3, [r3]	@ movhi
+ 714 0080 9BB2     		uxth	r3, r3
+ 715 0082 5B09     		lsrs	r3, r3, #5
+ 716 0084 9BB2     		uxth	r3, r3
+ 717 0086 D31A     		subs	r3, r2, r3
+ 718 0088 9AB2     		uxth	r2, r3
+ 719              		.loc 1 122 99
+ 720 008a 434B     		ldr	r3, .L40+4
+ 721 008c 5B88     		ldrh	r3, [r3, #2]	@ movhi
+ 722 008e 9BB2     		uxth	r3, r3
+ 723              		.loc 1 122 89
+ 724 0090 5B09     		lsrs	r3, r3, #5
+ 725 0092 9BB2     		uxth	r3, r3
+ 726 0094 1344     		add	r3, r3, r2
+ 727 0096 9AB2     		uxth	r2, r3
+ 728              		.loc 1 122 32
+ 729 0098 444B     		ldr	r3, .L40+24
+ 730 009a 1A80     		strh	r2, [r3]	@ movhi
+ 731              	.L34:
+ 123:Core/Src/it_handlers.c ****     }
+ 124:Core/Src/it_handlers.c ****     // Если система включена, считываем показания датчик
+ 125:Core/Src/it_handlers.c ****     if (Status == SYSTEM_ON){
+ 732              		.loc 1 125 16
+ 733 009c 444B     		ldr	r3, .L40+28
+ 734 009e 1B78     		ldrb	r3, [r3]
+ 735 00a0 DBB2     		uxtb	r3, r3
+ 736              		.loc 1 125 8
+ 737 00a2 012B     		cmp	r3, #1
+ 738 00a4 09D1     		bne	.L35
+ 126:Core/Src/it_handlers.c ****         true_humidity = humidity_filtered * 100 / MAXIMUM_HUMIDITY_GET ;
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 16
+
+
+ 739              		.loc 1 126 49
+ 740 00a6 404B     		ldr	r3, .L40+20
+ 741 00a8 1B88     		ldrh	r3, [r3]	@ movhi
+ 742 00aa 9BB2     		uxth	r3, r3
+ 743 00ac 002B     		cmp	r3, #0
+ 744 00ae 00DA     		bge	.L36
+ 745 00b0 0F33     		adds	r3, r3, #15
+ 746              	.L36:
+ 747 00b2 1B11     		asrs	r3, r3, #4
+ 748              		.loc 1 126 23
+ 749 00b4 DAB2     		uxtb	r2, r3
+ 750 00b6 3F4B     		ldr	r3, .L40+32
+ 751 00b8 1A70     		strb	r2, [r3]
+ 752              	.L35:
+ 127:Core/Src/it_handlers.c ****     }
+ 128:Core/Src/it_handlers.c ****     // Если система включена и включен режим настроек, то
+ 129:Core/Src/it_handlers.c ****     if ((Status == SYSTEM_ON) & (Set_Status == SETTINGS_ON)){
+ 753              		.loc 1 129 31
+ 754 00ba 3D4B     		ldr	r3, .L40+28
+ 755 00bc 1B78     		ldrb	r3, [r3]
+ 756 00be DBB2     		uxtb	r3, r3
+ 757 00c0 012B     		cmp	r3, #1
+ 758 00c2 0CBF     		ite	eq
+ 759 00c4 0123     		moveq	r3, #1
+ 760 00c6 0023     		movne	r3, #0
+ 761 00c8 DAB2     		uxtb	r2, r3
+ 762 00ca 3B4B     		ldr	r3, .L40+36
+ 763 00cc 1B78     		ldrb	r3, [r3]
+ 764 00ce DBB2     		uxtb	r3, r3
+ 765 00d0 002B     		cmp	r3, #0
+ 766 00d2 0CBF     		ite	eq
+ 767 00d4 0123     		moveq	r3, #1
+ 768 00d6 0023     		movne	r3, #0
+ 769 00d8 DBB2     		uxtb	r3, r3
+ 770 00da 1340     		ands	r3, r3, r2
+ 771 00dc DBB2     		uxtb	r3, r3
+ 772              		.loc 1 129 8
+ 773 00de 002B     		cmp	r3, #0
+ 774 00e0 53D0     		beq	.L39
+ 130:Core/Src/it_handlers.c ****         if (Parameter == HUMIDITY_THRESHOLD){
+ 775              		.loc 1 130 23
+ 776 00e2 364B     		ldr	r3, .L40+40
+ 777 00e4 1B78     		ldrb	r3, [r3]
+ 778 00e6 DBB2     		uxtb	r3, r3
+ 779              		.loc 1 130 12
+ 780 00e8 002B     		cmp	r3, #0
+ 781 00ea 17D1     		bne	.L37
+ 131:Core/Src/it_handlers.c ****             // обновляем порог влажности в любом режиме, есл�
+ 132:Core/Src/it_handlers.c ****             humidity_threshold = (potentiometer_filtered - MINIMUM_ADC_VALUE) * (MAXIMUM_HUMIDITY_T
+ 782              		.loc 1 132 58
+ 783 00ec 2F4B     		ldr	r3, .L40+24
+ 784 00ee 1B88     		ldrh	r3, [r3]	@ movhi
+ 785 00f0 9BB2     		uxth	r3, r3
+ 786 00f2 A3F11F02 		sub	r2, r3, #31
+ 787              		.loc 1 132 79
+ 788 00f6 1346     		mov	r3, r2
+ 789 00f8 1B01     		lsls	r3, r3, #4
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 17
+
+
+ 790 00fa 9B1A     		subs	r3, r3, r2
+ 791 00fc 5B00     		lsls	r3, r3, #1
+ 792              		.loc 1 132 139
+ 793 00fe 304A     		ldr	r2, .L40+44
+ 794 0100 82FB0312 		smull	r1, r2, r2, r3
+ 795 0104 5212     		asrs	r2, r2, #9
+ 796 0106 DB17     		asrs	r3, r3, #31
+ 797 0108 D31A     		subs	r3, r2, r3
+ 798              		.loc 1 132 181
+ 799 010a 3233     		adds	r3, r3, #50
+ 800              		.loc 1 132 32
+ 801 010c 07EE903A 		vmov	s15, r3	@ int
+ 802 0110 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 803 0114 2B4B     		ldr	r3, .L40+48
+ 804 0116 C3ED007A 		vstr.32	s15, [r3]
+ 805              	.LBE2:
+ 133:Core/Src/it_handlers.c ****         } else if (Mode == ECONOMY_MODE) {
+ 134:Core/Src/it_handlers.c ****             if (Parameter == DURATION_WATER) {
+ 135:Core/Src/it_handlers.c ****                 // Обновляем длительность полива, если включе�
+ 136:Core/Src/it_handlers.c ****                 duration_water = (potentiometer_filtered - MINIMUM_ADC_VALUE) * (MAXIMUM_DURATION_W
+ 137:Core/Src/it_handlers.c ****             } else {
+ 138:Core/Src/it_handlers.c ****                 duration_pause = (potentiometer_filtered - MINIMUM_ADC_VALUE) * (MAXIMUM_DURATION_P
+ 139:Core/Src/it_handlers.c ****             }
+ 140:Core/Src/it_handlers.c ****         }
+ 141:Core/Src/it_handlers.c ****     }
+ 142:Core/Src/it_handlers.c ****     }
+ 143:Core/Src/it_handlers.c **** }
+ 806              		.loc 1 143 1
+ 807 011a 36E0     		b	.L39
+ 808              	.L37:
+ 809              	.LBB3:
+ 133:Core/Src/it_handlers.c ****         } else if (Mode == ECONOMY_MODE) {
+ 810              		.loc 1 133 25
+ 811 011c 2A4B     		ldr	r3, .L40+52
+ 812 011e 1B78     		ldrb	r3, [r3]
+ 813 0120 DBB2     		uxtb	r3, r3
+ 133:Core/Src/it_handlers.c ****         } else if (Mode == ECONOMY_MODE) {
+ 814              		.loc 1 133 19
+ 815 0122 032B     		cmp	r3, #3
+ 816 0124 31D1     		bne	.L39
+ 134:Core/Src/it_handlers.c ****                 // Обновляем длительность полива, если включе�
+ 817              		.loc 1 134 27
+ 818 0126 254B     		ldr	r3, .L40+40
+ 819 0128 1B78     		ldrb	r3, [r3]
+ 820 012a DBB2     		uxtb	r3, r3
+ 134:Core/Src/it_handlers.c ****                 // Обновляем длительность полива, если включе�
+ 821              		.loc 1 134 16
+ 822 012c 012B     		cmp	r3, #1
+ 823 012e 16D1     		bne	.L38
+ 136:Core/Src/it_handlers.c ****             } else {
+ 824              		.loc 1 136 58
+ 825 0130 1E4B     		ldr	r3, .L40+24
+ 826 0132 1B88     		ldrh	r3, [r3]	@ movhi
+ 827 0134 9BB2     		uxth	r3, r3
+ 828 0136 1F3B     		subs	r3, r3, #31
+ 136:Core/Src/it_handlers.c ****             } else {
+ 829              		.loc 1 136 79
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 18
+
+
+ 830 0138 4FF49652 		mov	r2, #4800
+ 831 013c 02FB03F3 		mul	r3, r2, r3
+ 136:Core/Src/it_handlers.c ****             } else {
+ 832              		.loc 1 136 131
+ 833 0140 1F4A     		ldr	r2, .L40+44
+ 834 0142 82FB0312 		smull	r1, r2, r2, r3
+ 835 0146 5212     		asrs	r2, r2, #9
+ 836 0148 DB17     		asrs	r3, r3, #31
+ 837 014a D31A     		subs	r3, r2, r3
+ 136:Core/Src/it_handlers.c ****             } else {
+ 838              		.loc 1 136 173
+ 839 014c C833     		adds	r3, r3, #200
+ 136:Core/Src/it_handlers.c ****             } else {
+ 840              		.loc 1 136 32
+ 841 014e 07EE903A 		vmov	s15, r3	@ int
+ 842 0152 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 843 0156 1D4B     		ldr	r3, .L40+56
+ 844 0158 C3ED007A 		vstr.32	s15, [r3]
+ 845              	.LBE3:
+ 846              		.loc 1 143 1
+ 847 015c 15E0     		b	.L39
+ 848              	.L38:
+ 849              	.LBB4:
+ 138:Core/Src/it_handlers.c ****             }
+ 850              		.loc 1 138 58
+ 851 015e 134B     		ldr	r3, .L40+24
+ 852 0160 1B88     		ldrh	r3, [r3]	@ movhi
+ 853 0162 9BB2     		uxth	r3, r3
+ 854 0164 1F3B     		subs	r3, r3, #31
+ 138:Core/Src/it_handlers.c ****             }
+ 855              		.loc 1 138 79
+ 856 0166 4FF44872 		mov	r2, #800
+ 857 016a 02FB03F3 		mul	r3, r2, r3
+ 138:Core/Src/it_handlers.c ****             }
+ 858              		.loc 1 138 131
+ 859 016e 144A     		ldr	r2, .L40+44
+ 860 0170 82FB0312 		smull	r1, r2, r2, r3
+ 861 0174 5212     		asrs	r2, r2, #9
+ 862 0176 DB17     		asrs	r3, r3, #31
+ 863 0178 D31A     		subs	r3, r2, r3
+ 138:Core/Src/it_handlers.c ****             }
+ 864              		.loc 1 138 173
+ 865 017a C833     		adds	r3, r3, #200
+ 138:Core/Src/it_handlers.c ****             }
+ 866              		.loc 1 138 32
+ 867 017c 07EE903A 		vmov	s15, r3	@ int
+ 868 0180 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 869 0184 124B     		ldr	r3, .L40+60
+ 870 0186 C3ED007A 		vstr.32	s15, [r3]
+ 871              	.L39:
+ 872              	.LBE4:
+ 873              		.loc 1 143 1
+ 874 018a 00BF     		nop
+ 875 018c BD46     		mov	sp, r7
+ 876              	.LCFI12:
+ 877              		.cfi_def_cfa_register 13
+ 878              		@ sp needed
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 19
+
+
+ 879 018e 5DF8047B 		ldr	r7, [sp], #4
+ 880              	.LCFI13:
+ 881              		.cfi_restore 7
+ 882              		.cfi_def_cfa_offset 0
+ 883 0192 7047     		bx	lr
+ 884              	.L41:
+ 885              		.align	2
+ 886              	.L40:
+ 887 0194 00640240 		.word	1073898496
+ 888 0198 00000000 		.word	adc_buf
+ 889 019c 00000000 		.word	humidity_unfiltered
+ 890 01a0 00000000 		.word	potentiometer_unfiltered
+ 891 01a4 00000000 		.word	first_run.0
+ 892 01a8 00000000 		.word	humidity_filtered
+ 893 01ac 00000000 		.word	potentiometer_filtered
+ 894 01b0 00000000 		.word	Status
+ 895 01b4 00000000 		.word	true_humidity
+ 896 01b8 00000000 		.word	Set_Status
+ 897 01bc 00000000 		.word	Parameter
+ 898 01c0 753A8820 		.word	545798773
+ 899 01c4 00000000 		.word	humidity_threshold
+ 900 01c8 00000000 		.word	Mode
+ 901 01cc 00000000 		.word	duration_water
+ 902 01d0 00000000 		.word	duration_pause
+ 903              		.cfi_endproc
+ 904              	.LFE133:
+ 906              		.section	.text.SysTick_Handler,"ax",%progbits
+ 907              		.align	1
+ 908              		.global	SysTick_Handler
+ 909              		.syntax unified
+ 910              		.thumb
+ 911              		.thumb_func
+ 913              	SysTick_Handler:
+ 914              	.LFB134:
+ 144:Core/Src/it_handlers.c **** 
+ 145:Core/Src/it_handlers.c **** void SysTick_Handler(void){
+ 915              		.loc 1 145 27
+ 916              		.cfi_startproc
+ 917              		@ args = 0, pretend = 0, frame = 0
+ 918              		@ frame_needed = 1, uses_anonymous_args = 0
+ 919              		@ link register save eliminated.
+ 920 0000 80B4     		push	{r7}
+ 921              	.LCFI14:
+ 922              		.cfi_def_cfa_offset 4
+ 923              		.cfi_offset 7, -4
+ 924 0002 00AF     		add	r7, sp, #0
+ 925              	.LCFI15:
+ 926              		.cfi_def_cfa_register 7
+ 146:Core/Src/it_handlers.c ****     if (READ_BIT(GPIOA->IDR, GPIO_IDR_ID5)){
+ 927              		.loc 1 146 9
+ 928 0004 1C4B     		ldr	r3, .L48
+ 929 0006 1B69     		ldr	r3, [r3, #16]
+ 930 0008 03F02003 		and	r3, r3, #32
+ 931              		.loc 1 146 8
+ 932 000c 002B     		cmp	r3, #0
+ 933 000e 04D0     		beq	.L43
+ 147:Core/Src/it_handlers.c ****         HoldingCounterMode++;
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 20
+
+
+ 934              		.loc 1 147 27
+ 935 0010 1A4B     		ldr	r3, .L48+4
+ 936 0012 1B68     		ldr	r3, [r3]
+ 937 0014 0133     		adds	r3, r3, #1
+ 938 0016 194A     		ldr	r2, .L48+4
+ 939 0018 1360     		str	r3, [r2]
+ 940              	.L43:
+ 148:Core/Src/it_handlers.c ****     }
+ 149:Core/Src/it_handlers.c ****     if (READ_BIT(GPIOA->IDR, GPIO_IDR_ID6)){
+ 941              		.loc 1 149 9
+ 942 001a 174B     		ldr	r3, .L48
+ 943 001c 1B69     		ldr	r3, [r3, #16]
+ 944 001e 03F04003 		and	r3, r3, #64
+ 945              		.loc 1 149 8
+ 946 0022 002B     		cmp	r3, #0
+ 947 0024 04D0     		beq	.L44
+ 150:Core/Src/it_handlers.c ****         HoldingCounterSettings++;
+ 948              		.loc 1 150 31
+ 949 0026 164B     		ldr	r3, .L48+8
+ 950 0028 1B68     		ldr	r3, [r3]
+ 951 002a 0133     		adds	r3, r3, #1
+ 952 002c 144A     		ldr	r2, .L48+8
+ 953 002e 1360     		str	r3, [r2]
+ 954              	.L44:
+ 151:Core/Src/it_handlers.c ****     }
+ 152:Core/Src/it_handlers.c ****     if ((Mode == ECONOMY_MODE) & (Status == SYSTEM_ON)){
+ 955              		.loc 1 152 32
+ 956 0030 144B     		ldr	r3, .L48+12
+ 957 0032 1B78     		ldrb	r3, [r3]
+ 958 0034 DBB2     		uxtb	r3, r3
+ 959 0036 032B     		cmp	r3, #3
+ 960 0038 0CBF     		ite	eq
+ 961 003a 0123     		moveq	r3, #1
+ 962 003c 0023     		movne	r3, #0
+ 963 003e DAB2     		uxtb	r2, r3
+ 964 0040 114B     		ldr	r3, .L48+16
+ 965 0042 1B78     		ldrb	r3, [r3]
+ 966 0044 DBB2     		uxtb	r3, r3
+ 967 0046 012B     		cmp	r3, #1
+ 968 0048 0CBF     		ite	eq
+ 969 004a 0123     		moveq	r3, #1
+ 970 004c 0023     		movne	r3, #0
+ 971 004e DBB2     		uxtb	r3, r3
+ 972 0050 1340     		ands	r3, r3, r2
+ 973 0052 DBB2     		uxtb	r3, r3
+ 974              		.loc 1 152 8
+ 975 0054 002B     		cmp	r3, #0
+ 976 0056 07D0     		beq	.L45
+ 153:Core/Src/it_handlers.c ****         time++;
+ 977              		.loc 1 153 13
+ 978 0058 0C4B     		ldr	r3, .L48+20
+ 979 005a 1B88     		ldrh	r3, [r3]	@ movhi
+ 980 005c 9BB2     		uxth	r3, r3
+ 981 005e 0133     		adds	r3, r3, #1
+ 982 0060 9AB2     		uxth	r2, r3
+ 983 0062 0A4B     		ldr	r3, .L48+20
+ 984 0064 1A80     		strh	r2, [r3]	@ movhi
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 21
+
+
+ 154:Core/Src/it_handlers.c ****     } else {
+ 155:Core/Src/it_handlers.c ****         time = 0;
+ 156:Core/Src/it_handlers.c ****     }
+ 157:Core/Src/it_handlers.c **** }
+ 985              		.loc 1 157 1
+ 986 0066 02E0     		b	.L47
+ 987              	.L45:
+ 155:Core/Src/it_handlers.c ****     }
+ 988              		.loc 1 155 14
+ 989 0068 084B     		ldr	r3, .L48+20
+ 990 006a 0022     		movs	r2, #0
+ 991 006c 1A80     		strh	r2, [r3]	@ movhi
+ 992              	.L47:
+ 993              		.loc 1 157 1
+ 994 006e 00BF     		nop
+ 995 0070 BD46     		mov	sp, r7
+ 996              	.LCFI16:
+ 997              		.cfi_def_cfa_register 13
+ 998              		@ sp needed
+ 999 0072 5DF8047B 		ldr	r7, [sp], #4
+ 1000              	.LCFI17:
+ 1001              		.cfi_restore 7
+ 1002              		.cfi_def_cfa_offset 0
+ 1003 0076 7047     		bx	lr
+ 1004              	.L49:
+ 1005              		.align	2
+ 1006              	.L48:
+ 1007 0078 00000240 		.word	1073872896
+ 1008 007c 00000000 		.word	HoldingCounterMode
+ 1009 0080 00000000 		.word	HoldingCounterSettings
+ 1010 0084 00000000 		.word	Mode
+ 1011 0088 00000000 		.word	Status
+ 1012 008c 00000000 		.word	time
+ 1013              		.cfi_endproc
+ 1014              	.LFE134:
+ 1016              		.section	.data.first_run.0,"aw"
+ 1019              	first_run.0:
+ 1020 0000 01       		.byte	1
+ 1021              		.text
+ 1022              	.Letext0:
+ 1023              		.file 2 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/machine/_default_types.h
+ 1024              		.file 3 "C:/CMPT/Tools/arm-none-eabi-gcc-13.2.1-1.1/arm-none-eabi/include/sys/_stdint.h"
+ 1025              		.file 4 "CMSIS/Devices/STM32F4xx/Inc/STM32F429xx/stm32f429xx.h"
+ 1026              		.file 5 "Core/Inc/variables.h"
+ARM GAS  C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s 			page 22
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 it_handlers.c
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:25     .bss.HoldingCounterMode:00000000 HoldingCounterMode
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:22     .bss.HoldingCounterMode:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:32     .bss.HoldingCounterSettings:00000000 HoldingCounterSettings
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:29     .bss.HoldingCounterSettings:00000000 $d
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:35     .text.ReturnOn:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:41     .text.ReturnOn:00000000 ReturnOn
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:120    .text.ReturnOn:00000060 $d
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:127    .text.EXTI9_5_IRQHandler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:133    .text.EXTI9_5_IRQHandler:00000000 EXTI9_5_IRQHandler
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:481    .text.EXTI9_5_IRQHandler:0000022c $d
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:494    .text.EXTI15_10_IRQHandler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:500    .text.EXTI15_10_IRQHandler:00000000 EXTI15_10_IRQHandler
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:602    .text.EXTI15_10_IRQHandler:00000088 $d
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:612    .text.DMA2_Stream0_IRQHandler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:618    .text.DMA2_Stream0_IRQHandler:00000000 DMA2_Stream0_IRQHandler
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:887    .text.DMA2_Stream0_IRQHandler:00000194 $d
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:1019   .data.first_run.0:00000000 first_run.0
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:907    .text.SysTick_Handler:00000000 $t
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:913    .text.SysTick_Handler:00000000 SysTick_Handler
+C:\Users\Arthur\AppData\Local\Temp\ccUTyYLg.s:1007   .text.SysTick_Handler:00000078 $d
+
+UNDEFINED SYMBOLS
+Mode
+Set_Status
+Status
+BtnManualPressed
+Parameter
+Manual
+adc_buf
+humidity_unfiltered
+potentiometer_unfiltered
+humidity_filtered
+potentiometer_filtered
+true_humidity
+humidity_threshold
+duration_water
+duration_pause
+time

@@ -32,6 +32,8 @@ int main(void) {
                     Led_state = 0;
                 }
             }
+        } else {
+            SET_BIT(GPIOB->BSRR, GPIO_BSRR_BR15);
         }
     }
 }
