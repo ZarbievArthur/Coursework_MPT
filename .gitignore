@@ -11,6 +11,7 @@ build_*/
 *.lst
 *.list
 
+Software/build_F429ZI/
 Software/Stm_analyze/Lab_1.cfg
 Software/Stm_analyze/Lab_2.cfg
 Software/Stm_analyze/Coursework.cfg
