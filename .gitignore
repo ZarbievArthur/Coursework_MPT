@@ -1,0 +1,16 @@
+build/
+build_*/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.list
+
+Software/Stm_analyze/Lab_1.cfg
+Software/Stm_analyze/Lab_2.cfg
+Software/Stm_analyze/Coursework.cfg
