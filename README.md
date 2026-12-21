@@ -189,23 +189,24 @@ code --version
 	- [View_settings_state](./Media/View_settings_state) - здесь показаны все возможные значения переменной `Set_Status`
 	- [View_current_state_system](./Media/View_current_state_system) - здесь показаны все возможные значения переменной `Mode`
 	- [View_changing_parameter](./Media/View_changing_parameter) - здесь показаны все возможные значения переменной `Parameter`
-	- [Parameter change ranges](./Media/Parameter change ranges) - здесь показаны допустимые диапазоны изменений потенциометра и каждого параметра (длительности паузы, длительности полива, порога влажности)
+	- [Parameter change ranges](./Media/Parameter_change_ranges) - здесь показаны допустимые диапазоны изменений потенциометра и каждого параметра (длительности паузы, длительности полива, порога влажности)
 	- [`Motor_work`](./Media/Motor_work) — здесь демонстрируется корректный режим работы мотора в экономичном режиме:<br><br> Если значение влажности ниже порога:<br> <img src="./Media/Motor_work/Current_Humidity_and_Current_Humidity_Threshold.png" alt="Влажность ниже порога" width="600"><br> то двигатель включается:<br> <img src="./Media/Motor_work/Motor_On.png" alt="Двигатель включен" width="600"><br><br> Если же значение влажности выше порога:<br> <img src="./Media/Motor_work/Detect_humidity.png" alt="Влажность выше порога" width="600"><br> то двигатель выключается:<br> <img src="./Media/Motor_work/Motor_Off.png" alt="Двигатель выключен" width="600">
-	- [Experience_1](./Meedia/Experience_1) и [Experience_2](./Media/Experience_2) - здесь показана корректная работа двигателя при установленных настройках в экономичном режиме. В файле `Settings.png` показаны текущие настройки длительности полива и длительности паузы. В файлах `Time_Of_Pause.png` и `Time_Of_Work.png` показано время паузы и полива соответственно.
+	- [Experience_1](./Media/Experience_1) и [Experience_2](./Media/Experience_2) - здесь показана корректная работа двигателя при установленных настройках в экономичном режиме. В файле `Settings.png` показаны текущие настройки длительности полива и длительности паузы. В файлах `Time_Of_Pause.png` и `Time_Of_Work.png` показано время паузы и полива соответственно.
 	* [Фото](./Media/Made_scheme.jpg) — фотография собранного макета.
 <img src="./Media/Made_scheme.jpg" alt="Собранный макет системы" width="600"> <br>
 #### [Demo](./Demo)
-* [Видео](./Demo/Review.mp4) — видеодемонстрация работы системы. <br>
+* [Видео](https://drive.google.com/file/d/1kaXiRb7N6z7e-5v2b9KAarhQBeXWh6EO/view?usp=sharing) — видеодемонстрация работы системы. <br>
 ---
 ## Инструкция по работе с репозиторием <br>
 Для развёртывания проекта, сборки прошивки и запуска системы на отладочной плате выполните следующие шаги:
 
 1. **Клонируйте репозиторий на локальный компьютер:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ZarbievArthur/Coursework_MPT/
+
    ```
 <br>
-   > [!IMPORTANT]
+   > [!NOTE]
    > Клонируйте репозиторий в директорию, полный путь к которой содержит **только латинские буквы** и не имеет пробелов (например, `C:\Projects\Coursework_MPT`). Наличие кириллицы в пути (например, папки `Рабочий стол` или имя пользователя на русском языке) может привести к ошибкам компилятора ARM GCC и утилиты `make` при сборке проекта.
 
 2. **Настройте рабочее окружение:**
