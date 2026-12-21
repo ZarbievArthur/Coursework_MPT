@@ -199,7 +199,7 @@ code --version
 https://github.com
 
 * [Видео 2](./Demo/Checks_humidity_detect.mp4) — проверка изменения влажности и изменения работы системы при превышении заданного порога влажности: <br>
-<video src="https://github.com/ZarbievArthur/Coursework_MPT/blob/main/Demo/Checks_humidity_detect.mp4" controls="controls" style="max-width: 100%;"></video>
+<video src="https://github.com/ZarbievArthur/Coursework_MPT/raw/main/Demo/Checks_humidity_detect.mp4" controls="controls" style="max-width: 100%;"></video>
 ---
 ## Инструкция по работе с репозиторием <br>
 Для развёртывания проекта, сборки прошивки и запуска системы на отладочной плате выполните следующие шаги:
